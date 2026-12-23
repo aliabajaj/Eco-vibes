@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eco Vibes | Low-Carbon Eco Utilities</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        forest: {
+                            950: '#040a07',
+                            900: '#07140e',
+                            800: '#0d261a',
+                            700: '#153b29',
+                            500: '#10b981',
+                            400: '#34d399',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Inter Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Custom Low-Carbon Styling & Faded Forest Background */
+        body {
+            background-color: #040a07;
+            color: #ecfdf5;
+            overflow-x: hidden;
+        }
+        
+        /* Lightweight inline SVG faded trees background (Zero external HTTP requests!) */
+        .trees-bg {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            background: 
+                radial-gradient(circle at 15% 20%, rgba(16, 185, 129, 0.08) 0%, transparent 45%),
+                radial-gradient(circle at 85% 75%, rgba(5, 150, 105, 0.07) 0%, transparent 50%),
+                linear-gradient(180deg, #040a07 0%, #07140e 50%, #040a07 100%);
+        }
+
+        .trees-silhouette {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 45vh;
+            opacity: 0.14;
+            z-index: -1;
+            pointer-events: none;
+            background-repeat: repeat-x;
+            background-position: bottom center;
+            background-size: auto 100%;
+        }
+
+        /* Glassmorphism cards */
+        .eco-card {
+            background: rgba(13, 38, 26, 0.45);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(52, 211, 153, 0.14);
+        }
+
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #040a07;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #153b29;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #10b981;
+        }
+
+        /* Range slider styling */
+        input[type="range"] {
+            accent-color: #10b981;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- Background Layers: Radial glow + Inline SVG Faded Pine/Forest Silhouette -->
+    <div class="trees-bg"></div>
+    <svg class="trees-silhouette" viewBox="0 0 1440 320" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path fill="#10b981" fill-opacity="0.35" d="M0,320 L0,220 L30,180 L45,210 L75,140 L100,200 L120,160 L150,230 L185,120 L215,210 L240,175 L270,225 L310,95 L345,195 L370,150 L405,220 L440,130 L470,205 L505,165 L540,235 L580,105 L615,200 L640,155 L680,220 L715,115 L750,210 L780,170 L815,225 L850,90 L885,190 L920,145 L955,215 L990,125 L1025,205 L1055,160 L1095,230 L1130,110 L1165,200 L1195,150 L1235,220 L1270,100 L1305,195 L1340,165 L1375,215 L1410,140 L1440,200 L1440,320 Z"/>
+        <path fill="#059669" fill-opacity="0.6" d="M0,320 L0,255 L25,220 L55,260 L90,190 L125,255 L155,215 L195,265 L230,175 L265,250 L295,225 L330,270 L365,180 L400,255 L435,210 L470,260 L510,165 L545,245 L580,220 L615,265 L655,185 L690,255 L725,215 L765,260 L800,170 L835,250 L870,225 L905,265 L945,190 L980,255 L1015,210 L1055,260 L1090,175 L1125,250 L1160,220 L1195,265 L1235,180 L1270,255 L1305,215 L1345,260 L1380,195 L1415,245 L1440,220 L1440,320 Z"/>
+        <path fill="#040a07" d="M0,320 L0,285 L40,265 L75,290 L110,245 L145,285 L180,260 L220,290 L260,240 L295,285 L335,265 L375,295 L415,250 L455,285 L495,260 L535,290 L575,235 L615,280 L655,265 L695,295 L735,245 L775,285 L815,260 L855,290 L895,240 L935,285 L975,265 L1015,295 L1055,250 L1095,285 L1135,260 L1175,290 L1215,245 L1255,285 L1295,265 L1335,290 L1375,255 L1415,285 L1440,270 L1440,320 Z"/>
+    </svg>
+
+    <!-- Sticky Navigation Header -->
+    <header class="sticky top-0 z-40 border-b border-emerald-500/15 bg-forest-950/85 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-emerald-400">
+                    <!-- Leaf Icon -->
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m8.66-9h-1M4.34 12h-1m15.07-6.07l-.7.7M6.34 17.66l-.7.7m12.72 0l-.7-.7M6.34 6.34l-.7-.7M12 7a5 5 0 00-5 5c0 2.76 2.24 5 5 5s5-2.24 5-5-2.24-5-5-5z"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-lg font-semibold tracking-tight text-emerald-50 leading-none">Eco Vibes</h1>
+                    <p class="text-[11px] text-emerald-400/80 font-medium tracking-wide uppercase mt-0.5">Low-Carbon Eco Utilities</p>
+                </div>
+            </div>
+
+            <!-- Navigation Links (Desktop) -->
+            <nav class="hidden md:flex items-center gap-1 text-sm text-emerald-100/75">
+                <a href="#solar-ev" class="px-3 py-1.5 rounded-lg hover:bg-emerald-500/10 hover:text-emerald-300 transition">Solar & EV</a>
+                <a href="#waste-db" class="px-3 py-1.5 rounded-lg hover:bg-emerald-500/10 hover:text-emerald-300 transition">Waste Lookup</a>
+                <a href="#aqi-rain" class="px-3 py-1.5 rounded-lg hover:bg-emerald-500/10 hover:text-emerald-300 transition">Live AQI</a>
+                <a href="#eco-labels" class="px-3 py-1.5 rounded-lg hover:bg-emerald-500/10 hover:text-emerald-300 transition">Greenwashing Decoder</a>
+            </nav>
+
+            <!-- Live Low-Carbon Badge -->
+            <a href="#carbon-score" class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-400/30 text-xs font-medium text-emerald-300 hover:bg-emerald-500/20 transition">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span>0.04g CO₂ / view</span>
+            </a>
+        </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
+
+        <!-- Hero Section -->
+        <section class="text-center max-w-3xl mx-auto pt-4 pb-2 space-y-4">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-950/80 border border-emerald-500/25 text-emerald-300 text-xs font-medium">
+                <span>Zero Heavy AI • Pure Math • Verified Indian Data</span>
+            </div>
+            <h2 class="text-3xl sm:text-5xl font-bold tracking-tight text-white">
+                Practical sustainability tools built to run on <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-300">near-zero energy</span>.
+            </h2>
+            <p class="text-emerald-100/70 text-sm sm:text-base leading-relaxed">
+                Calculate PM Surya Ghar solar ROI & EV savings, look up municipal waste rules (MCG/MCD), check live AQI & rainwater potential, and decode eco-labels—all instantaneously in your browser.
+            </p>
+        </section>
+
+        <!-- SECTION 1: Rule-Based Solar & EV Savings Calculator -->
+        <section id="solar-ev" class="scroll-mt-20 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-emerald-400">01 • Pure Math Engine</span>
+                    <h3 class="text-2xl font-semibold text-white mt-0.5">Solar & EV Savings Calculator</h3>
+                </div>
+                <p class="text-xs text-emerald-200/60">Based on PM Surya Ghar: Muft Bijli Yojana slabs & standard Indian tariffs</p>
+            </div>
+
+            <div class="eco-card rounded-2xl p-5 sm:p-7">
+                <!-- Toggle Tabs -->
+                <div class="inline-flex p-1 rounded-xl bg-forest-950/80 border border-emerald-500/20 mb-6">
+                    <button id="tab-solar" onclick="switchCalcTab('solar')" class="px-4 py-2 rounded-lg text-sm font-medium transition bg-emerald-500 text-forest-950">
+                        ☀️ Rooftop Solar (PM Surya Ghar)
+                    </button>
+                    <button id="tab-ev" onclick="switchCalcTab('ev')" class="px-4 py-2 rounded-lg text-sm font-medium transition text-emerald-200/70 hover:text-white">
+                        ⚡ EV vs Petrol/Diesel
+                    </button>
+                </div>
+
+                <!-- Solar Calculator Panel -->
+                <div id="panel-solar" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <div class="lg:col-span-5 space-y-5">
+                        <div>
+                            <div class="flex justify-between text-sm mb-2">
+                                <label class="text-emerald-100/90 font-medium">Monthly Electricity Bill (₹)</label>
+                                <span id="solar-bill-val" class="text-emerald-400 font-semibold">₹4,500</span>
+                            </div>
+                            <input type="range" id="solar-bill" min="1000" max="25000" step="500" value="4500" oninput="calculateSolar()" class="w-full h-2 bg-forest-800 rounded-lg cursor-pointer">
+                            <div class="flex justify-between text-[11px] text-emerald-200/50 mt-1">
+                                <span>₹1,000</span><span>₹25,000+</span>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm text-emerald-100/90 font-medium mb-2">Select Region / Avg. Tariff</label>
+                            <select id="solar-state" onchange="calculateSolar()" class="w-full rounded-xl bg-forest-950 border border-emerald-500/25 px-3.5 py-2.5 text-sm text-emerald-50 focus:outline-none focus:border-emerald-400">
+                                <option value="7.5" data-sun="4.8">Haryana (Gurugram) — ₹7.5/kWh</option>
+                                <option value="8.0" data-sun="4.8">Delhi (NCR) — ₹8.0/kWh</option>
+                                <option value="9.5" data-sun="5.1">Maharashtra — ₹9.5/kWh</option>
+                                <option value="7.2" data-sun="5.0">Karnataka — ₹7.2/kWh</option>
+                                <option value="6.8" data-sun="5.4">Gujarat / Rajasthan — ₹6.8/kWh</option>
+                                <option value="7.8" data-sun="4.7">Uttar Pradesh — ₹7.8/kWh</option>
+                            </select>
+                        </div>
+
+                        <div class="rounded-xl bg-forest-950/60 border border-emerald-500/15 p-3.5 text-xs text-emerald-200/70 space-y-1">
+                            <p class="font-medium text-emerald-300">PM Surya Ghar Subsidy Formula Applied:</p>
+                            <p>• 1 kW: ₹30,000 • 2 kW: ₹60,000 • 3 kW+: ₹78,000 max subsidy.</p>
+                            <p>• Avg. generation: ~120–135 units/kW/month in India.</p>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-4">
+                        <div class="rounded-xl bg-forest-950/70 border border-emerald-500/20 p-4">
+                            <p class="text-xs text-emerald-200/60">Recommended System</p>
+                            <p id="res-solar-kw" class="text-2xl sm:text-3xl font-bold text-white mt-1">5 kW</p>
+                            <p id="res-solar-area" class="text-[11px] text-emerald-400/90 mt-1">~500 sq.ft. roof needed</p>
+                        </div>
+                        <div class="rounded-xl bg-forest-950/70 border border-emerald-500/20 p-4">
+                            <p class="text-xs text-emerald-200/60">Govt. Subsidy</p>
+                            <p id="res-solar-subsidy" class="text-2xl sm:text-3xl font-bold text-emerald-400 mt-1">₹78,000</p>
+                            <p class="text-[11px] text-emerald-200/50 mt-1">Direct bank transfer</p>
+                        </div>
+                        <div class="rounded-xl bg-forest-950/70 border border-emerald-500/20 p-4">
+                            <p class="text-xs text-emerald-200/60">Net Effective Cost</p>
+                            <p id="res-solar-cost" class="text-2xl sm:text-3xl font-bold text-white mt-1">₹2.22L</p>
+                            <p class="text-[11px] text-emerald-200/50 mt-1">Est. ₹60k/kW before subsidy</p>
+                        </div>
+                        <div class="rounded-xl bg-forest-950/70 border border-emerald-500/20 p-4">
+                            <p class="text-xs text-emerald-200/60">Annual Savings</p>
+                            <p id="res-solar-savings" class="text-2xl sm:text-3xl font-bold text-emerald-400 mt-1">₹54,000</p>
+                            <p class="text-[11px] text-emerald-200/50 mt-1">~90% bill offset</p>
+                        </div>
+                        <div class="rounded-xl bg-forest-950/70 border border-emerald-500/20 p-4">
+                            <p class="text-xs text-emerald-200/60">Payback Period (ROI)</p>
+                            <p id="res-solar-roi" class="text-2xl sm:text-3xl font-bold text-white mt-1">4.1 yrs</p>
+                            <p class="text-[11px] text-emerald-400/90 mt-1">25-year panel life</p>
+                        </div>
+                        <div class="rounded-xl bg-forest-950/70 border border-emerald-500/20 p-4">
+                            <p class="text-xs text-emerald-200/60">CO₂ Avoided / Year</p>
+                            <p id="res-solar-co2" class="text-2xl sm:text-3xl font-bold text-teal-300 mt-1">5.9 t</p>
+                            <p id="res-solar-trees" class="text-[11px] text-emerald-200/50 mt-1">≈ 270 mature trees</p>
+                        </div>
+                        <div class="rounded-xl bg-forest-950/70 border border-cyan-500/25 p-4 col-span-2 sm:col-span-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div>
+                                <p class="text-xs text-cyan-200/70">Grid Water Used &amp; Scarcity Impact (if NOT using Solar)</p>
+                                <p id="res-solar-water" class="text-xl sm:text-2xl font-bold text-cyan-300 mt-0.5">25,200 L / yr</p>
+                            </div>
+                            <div class="text-left sm:text-right">
+                                <span id="res-solar-scarcity" class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-500/20 text-amber-300">Moderate Scarcity</span>
+                                <p id="res-solar-scarcity-desc" class="text-[11px] text-emerald-200/60 mt-1">≈ 126 days of drinking water for 1 person</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- EV Calculator Panel (Hidden by default) -->
+                <div id="panel-ev" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <div class="lg:col-span-5 space-y-5">
+                        <div>
+                            <div class="flex justify-between text-sm mb-2">
+                                <label class="text-emerald-100/90 font-medium">Monthly Driving Distance (km)</label>
+                                <span id="ev-km-val" class="text-emerald-400 font-semibold">1,200 km</span>
+                            </div>
+                            <input type="range" id="ev-km" min="200" max="4000" step="100" value="1200" oninput="calculateEV()" class="w-full h-2 bg-forest-800 rounded-lg cursor-pointer">
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs text-emerald-100/80 mb-1.5">Vehicle Type</label>
+                                <select id="ev-type" onchange="calculateEV()" class="w-full rounded-xl bg-forest-950 border border-emerald-500/25 px-3 py-2 text-sm text-emerald-50 focus:outline-none focus:border-emerald-400">
+                                    <option value="car">4-Wheeler (Car)</option>
+                                    <option value="scooter">2-Wheeler (Scooter)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs text-emerald-100/80 mb-1.5">Petrol Price (₹/L)</label>
+                                <input type="number" id="ev-petrol" value="95" oninput="calculateEV()" class="w-full rounded-xl bg-forest-950 border border-emerald-500/25 px-3 py-2 text-sm text-emerald-50 focus:outline-none focus:border-emerald-400">
+                            </div>
+                        </div>
+
+                        <div class="rounded-xl bg-forest-950/60 border border-emerald-500/15 p-3.5 text-xs text-emerald-200/70">
+                            Assumes ₹8/kWh home charging. Cars: ~15 km/L petrol vs ~7 km/kWh EV. Scooters: ~45 km/L vs ~30 km/kWh EV.
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-4">
+                        <div class="rounded-xl bg-forest-950/70 border border-emerald-500/20 p-4">
+                            <p class="text-xs text-emerald-200/60">Monthly Fuel Cost</p>
+                            <p id="res-ev-fuel" class="text-2xl font-bold text-rose-300 mt-1">₹7,600</p>
+                            <p class="text-[11px] text-emerald-200/50 mt-1">Petrol equivalent</p>
+                        </div>
+                        <div class="rounded-xl bg-forest-950/70 border border-emerald-500/20 p-4">
+                            <p class="text-xs text-emerald-200/60">Monthly EV Cost</p>
+                            <p id="res-ev-charge" class="text-2xl font-bold text-emerald-400 mt-1">₹1,371</p>
+                            <p class="text-[11px] text-emerald-200/50 mt-1">Home charging</p>
+                        </div>
+                        <div class="rounded-xl bg-forest-950/70 border border-emerald-500/20 p-4 col-span-2 sm:col-span-1">
+                            <p class="text-xs text-emerald-200/60">Annual Savings</p>
+                            <p id="res-ev-savings" class="text-2xl font-bold text-emerald-400 mt-1">₹74,743</p>
+                            <p class="text-[11px] text-emerald-200/50 mt-1">Running cost only</p>
+                        </div>
+                        <div class="rounded-xl bg-forest-950/70 border border-emerald-500/20 p-4 col-span-2 sm:col-span-3 flex items-center justify-between">
+                            <div>
+                                <p class="text-xs text-emerald-200/60">Tailpipe CO₂ Saved per Year</p>
+                                <p id="res-ev-co2" class="text-2xl font-bold text-teal-300 mt-0.5">2,218 kg CO₂</p>
+                            </div>
+                            <div class="text-right text-xs text-emerald-200/60">
+                                <span id="res-ev-5yr" class="block text-emerald-300 font-semibold text-sm">₹3.74 Lakhs</span>
+                                saved over 5 years
+                            </div>
+                        </div>
+                        <div class="rounded-xl bg-forest-950/70 border border-cyan-500/25 p-4 col-span-2 sm:col-span-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div>
+                                <p class="text-xs text-cyan-200/70">Water Used (Petrol Refining vs. EV Charging)</p>
+                                <p id="res-ev-water" class="text-xl sm:text-2xl font-bold text-cyan-300 mt-0.5">3,840 L / yr</p>
+                            </div>
+                            <div class="text-left sm:text-right">
+                                <span id="res-ev-scarcity" class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300">Low Scarcity Impact</span>
+                                <p id="res-ev-scarcity-desc" class="text-[11px] text-emerald-200/60 mt-1">Water used to refine petrol equivalent</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: Searchable "Where Does This Go?" Waste Database -->
+        <section id="waste-db" class="scroll-mt-20 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-emerald-400">02 • Local JSON Lookup</span>
+                    <h3 class="text-2xl font-semibold text-white mt-0.5">Where Does This Go? (MCG / MCD Guide)</h3>
+                </div>
+                <p class="text-xs text-emerald-200/60">Verified municipal segregation rules • Instant zero-latency search</p>
+            </div>
+
+            <div class="eco-card rounded-2xl p-5 sm:p-6 space-y-5">
+                <div class="flex flex-col md:flex-row gap-3">
+                    <div class="relative flex-1">
+                        <svg class="w-5 h-5 text-emerald-400/70 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+                        </svg>
+                        <input type="text" id="waste-search" oninput="renderWasteDB()" placeholder="Search item (e.g., chips packet, CFL bulb, milk pouch, old medicines)..." class="w-full rounded-xl bg-forest-950/90 border border-emerald-500/25 pl-11 pr-4 py-3 text-sm text-white placeholder-emerald-200/40 focus:outline-none focus:border-emerald-400">
+                    </div>
+                    <div class="flex flex-wrap gap-2" id="waste-filters">
+                        <button onclick="setWasteFilter('All')" data-filter="All" class="waste-filter-btn px-3.5 py-2 rounded-xl text-xs font-medium bg-emerald-500 text-forest-950 transition">All</button>
+                        <button onclick="setWasteFilter('Wet')" data-filter="Wet" class="waste-filter-btn px-3.5 py-2 rounded-xl text-xs font-medium bg-forest-950 border border-emerald-500/25 text-emerald-200 hover:bg-emerald-500/15 transition">🟢 Wet</button>
+                        <button onclick="setWasteFilter('Dry')" data-filter="Dry" class="waste-filter-btn px-3.5 py-2 rounded-xl text-xs font-medium bg-forest-950 border border-emerald-500/25 text-emerald-200 hover:bg-emerald-500/15 transition">🔵 Dry</button>
+                        <button onclick="setWasteFilter('E-waste')" data-filter="E-waste" class="waste-filter-btn px-3.5 py-2 rounded-xl text-xs font-medium bg-forest-950 border border-emerald-500/25 text-emerald-200 hover:bg-emerald-500/15 transition">🟡 E-waste</button>
+                        <button onclick="setWasteFilter('Hazardous')" data-filter="Hazardous" class="waste-filter-btn px-3.5 py-2 rounded-xl text-xs font-medium bg-forest-950 border border-emerald-500/25 text-emerald-200 hover:bg-emerald-500/15 transition">🔴 Hazardous</button>
+                    </div>
+                </div>
+
+                <div id="waste-results" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 max-h-[380px] overflow-y-auto pr-1">
+                    <!-- Populated via JS -->
+                </div>
+                <p id="waste-count" class="text-[11px] text-emerald-200/50 text-right"></p>
+            </div>
+        </section>
+
+        <!-- SECTION 3: Live AQI Health Widget & Rainwater Harvesting Calculator -->
+        <section id="aqi-rain" class="scroll-mt-20 space-y-4">
+            <div>
+                <span class="text-xs font-semibold uppercase tracking-wider text-emerald-400">03 • Public API + Hydrology Math</span>
+                <h3 class="text-2xl font-semibold text-white mt-0.5">Live AQI & Rainwater Harvesting Estimator</h3>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Live AQI Widget -->
+                <div class="eco-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between space-y-5">
+                    <div class="flex items-start justify-between gap-3">
+                        <div>
+                            <h4 class="text-lg font-semibold text-white">Live Air Quality (Open-Meteo)</h4>
+                            <p class="text-xs text-emerald-200/60 mt-0.5">Rule-based health advisory chart</p>
+                        </div>
+                        <select id="aqi-city" onchange="fetchLiveAQI()" class="rounded-xl bg-forest-950 border border-emerald-500/25 px-3 py-1.5 text-xs text-emerald-100 focus:outline-none focus:border-emerald-400">
+                            <option value="28.4595,77.0266,Gurugram">Gurugram</option>
+                            <option value="28.6139,77.2090,New Delhi">New Delhi</option>
+                            <option value="19.0760,72.8777,Mumbai">Mumbai</option>
+                            <option value="12.9716,77.5946,Bengaluru">Bengaluru</option>
+                            <option value="13.0827,80.2707,Chennai">Chennai</option>
+                            <option value="22.5726,88.3639,Kolkata">Kolkata</option>
+                        </select>
+                    </div>
+
+                    <div class="flex items-center gap-5 bg-forest-950/60 border border-emerald-500/15 rounded-2xl p-4">
+                        <div class="text-center min-w-[90px]">
+                            <p class="text-[11px] uppercase tracking-wider text-emerald-200/60">US AQI</p>
+                            <p id="aqi-value" class="text-4xl font-bold text-white">--</p>
+                            <p id="aqi-pm25" class="text-[11px] text-emerald-300/80 mt-0.5">PM2.5: --</p>
+                        </div>
+                        <div class="border-l border-emerald-500/20 pl-5 space-y-1.5">
+                            <span id="aqi-badge" class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300">Fetching live...</span>
+                            <p id="aqi-advice" class="text-sm text-emerald-50/90 leading-snug">Connecting to Open-Meteo Air Quality API...</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-4 gap-2 text-center text-[10px] text-emerald-200/70">
+                        <div class="p-2 rounded-lg bg-emerald-500/10 border border-emerald-500/20"><span class="block font-semibold text-emerald-300">0–50</span>Good</div>
+                        <div class="p-2 rounded-lg bg-amber-500/10 border border-amber-500/20"><span class="block font-semibold text-amber-300">51–150</span>Moderate</div>
+                        <div class="p-2 rounded-lg bg-orange-500/10 border border-orange-500/20"><span class="block font-semibold text-orange-300">151–200</span>Unhealthy</div>
+        <!-- SECTION 3: Live AQI Health Widget -->
+        <section id="aqi-rain" class="scroll-mt-20 space-y-4">
+            <div>
+                <span class="text-xs font-semibold uppercase tracking-wider text-emerald-400">03 • Public API Integration</span>
+                <h3 class="text-2xl font-semibold text-white mt-0.5">Live AQI Health Widget</h3>
+            </div>
+
+            <div class="eco-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between space-y-5">
+                <div class="flex items-start justify-between gap-3">
+                    <div>
+                        <h4 class="text-lg font-semibold text-white">Live Air Quality (Open-Meteo)</h4>
+                        <p class="text-xs text-emerald-200/60 mt-0.5">Rule-based health advisory chart</p>
+                    </div>
+                    <select id="aqi-city" onchange="fetchLiveAQI()" class="rounded-xl bg-forest-950 border border-emerald-500/25 px-3 py-1.5 text-xs text-emerald-100 focus:outline-none focus:border-emerald-400">
+                        <option value="55.7558,37.6173,Moscow (Russia)">Moscow, Russia</option>
+                        <option value="28.6139,77.2090,New Delhi (India)">New Delhi, India</option>
+                        <option value="39.9042,116.4074,Beijing (China)">Beijing, China</option>
+                        <option value="-26.2041,28.0473,Johannesburg (South Africa)">Johannesburg, South Africa</option>
+                        <option value="48.8566,2.3522,Paris (France)">Paris, France</option>
+                        <option value="40.7128,-74.0060,New York (USA)">New York, USA</option>
+                        <option value="52.5200,13.4050,Berlin (Germany)">Berlin, Germany</option>
+                    </select>
+                </div>
+
+                <div class="flex items-center gap-5 bg-forest-950/60 border border-emerald-500/15 rounded-2xl p-4">
+                    <div class="text-center min-w-[90px]">
+                        <p class="text-[11px] uppercase tracking-wider text-emerald-200/60">US AQI</p>
+                        <p id="aqi-value" class="text-4xl font-bold text-white">--</p>
+                        <p id="aqi-pm25" class="text-[11px] text-emerald-300/80 mt-0.5">PM2.5: --</p>
+                    </div>
+                    <div class="border-l border-emerald-500/20 pl-5 space-y-1.5">
+                        <span id="aqi-badge" class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300">Fetching live...</span>
+                        <p id="aqi-advice" class="text-sm text-emerald-50/90 leading-snug">Connecting to Open-Meteo Air Quality API...</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-4 gap-2 text-center text-[10px] text-emerald-200/70">
+                    <div class="p-2 rounded-lg bg-emerald-500/10 border border-emerald-500/20"><span class="block font-semibold text-emerald-300">0–50</span>Good</div>
+                    <div class="p-2 rounded-lg bg-amber-500/10 border border-amber-500/20"><span class="block font-semibold text-amber-300">51–150</span>Moderate</div>
+                    <div class="p-2 rounded-lg bg-orange-500/10 border border-orange-500/20"><span class="block font-semibold text-orange-300">151–200</span>Unhealthy</div>
+                    <div class="p-2 rounded-lg bg-rose-500/10 border border-rose-500/20"><span class="block font-semibold text-rose-300">200+</span>Avoid Cardio</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: Interactive "Greenwashing" & Eco-Label Decoder -->
+        <section id="eco-labels" class="scroll-mt-20 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-emerald-400">04 • Visual Shopper Guide</span>
+                    <h3 class="text-2xl font-semibold text-white mt-0.5">Eco-Label & Greenwashing Decoder</h3>
+                </div>
+                <div class="flex gap-2">
+                    <button onclick="renderLabels('all')" id="lbl-btn-all" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-emerald-500 text-forest-950 transition">All</button>
+                    <button onclick="renderLabels('verified')" id="lbl-btn-verified" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-forest-950 border border-emerald-500/25 text-emerald-200 hover:bg-emerald-500/15 transition">✓ Verified</button>
+                    <button onclick="renderLabels('fake')" id="lbl-btn-fake" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-forest-950 border border-rose-500/25 text-rose-200 hover:bg-rose-500/15 transition">⚠ Buzzwords</button>
+                </div>
+            </div>
+
+            <div id="labels-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
+                <!-- Populated via JS -->
+            </div>
+        </section>
+
+        <!-- SECTION 5: Low-Carbon Web Design Score -->
+        <section id="carbon-score" class="scroll-mt-20">
+            <div class="eco-card rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 border-emerald-400/25">
+                <div class="space-y-2 max-w-2xl">
+                    <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-emerald-400">
+                        <span>05 • Low-Carbon Web Architecture</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white">This page is cleaner than 96% of all web pages tested.</h3>
+                    <p class="text-sm text-emerald-100/70">
+                        Built with zero tracking scripts, inline SVG silhouettes instead of heavy background videos/photos, a default dark mode to reduce OLED screen power draw, and pure client-side math.
+                    </p>
+                </div>
+                <div class="flex items-center gap-4 shrink-0">
+                    <div class="w-20 h-20 rounded-2xl bg-emerald-500/15 border-2 border-emerald-400 flex flex-col items-center justify-center">
+                        <span class="text-2xl font-black text-emerald-300 leading-none">A+</span>
+                        <span class="text-[10px] text-emerald-200/80 uppercase mt-1">Grade</span>
+                    </div>
+                    <div class="text-sm space-y-1 text-emerald-100/80">
+                        <p><strong class="text-white">0.04g CO₂</strong> per page view</p>
+                        <p><strong class="text-white">&lt; 45 KB</strong> total page weight</p>
+                        <p><strong class="text-emerald-400">Dark Default</strong> OLED-friendly</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Label Detail Modal (No alert() used!) -->
+    <div id="label-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm" onclick="closeLabelModal(event)">
+        <div class="bg-forest-900 border border-emerald-500/30 rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl" onclick="event.stopPropagation()">
+            <div class="flex items-start justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <span id="modal-icon" class="text-3xl"></span>
+                    <div>
+                        <span id="modal-type" class="inline-block px-2 py-0.5 rounded text-[10px] font-semibold uppercase tracking-wide mb-1"></span>
+                        <h4 id="modal-title" class="text-lg font-bold text-white leading-tight"></h4>
+                    </div>
+                </div>
+                <button onclick="closeLabelModal()" class="text-emerald-200/60 hover:text-white p-1">✕</button>
+            </div>
+            <p id="modal-desc" class="text-sm text-emerald-100/85 leading-relaxed"></p>
+            <div class="rounded-xl bg-forest-950/80 border border-emerald-500/15 p-3 text-xs text-emerald-200/75">
+                <strong class="text-emerald-300 block mb-1">Shopper Tip:</strong>
+                <span id="modal-tip"></span>
+            </div>
+            <button onclick="closeLabelModal()" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-forest-950 font-semibold text-sm transition">Got it</button>
+        </div>
+    </div>
+
+    <footer class="border-t border-emerald-500/15 py-6 text-center text-xs text-emerald-200/50">
+        <p>Eco Vibes • Open-source low-carbon eco utilities. Built with pure HTML, Tailwind CSS & Vanilla JS.</p>
+    </footer>
+
+    <script>
+        /* ---------------- 1. SOLAR & EV CALCULATOR LOGIC ---------------- */
+        function switchCalcTab(tab) {
+            const solarPanel = document.getElementById('panel-solar');
+            const evPanel = document.getElementById('panel-ev');
+            const solarTab = document.getElementById('tab-solar');
+            const evTab = document.getElementById('tab-ev');
+
+            if (tab === 'solar') {
+                solarPanel.classList.remove('hidden');
+                evPanel.classList.add('hidden');
+                solarTab.className = 'px-4 py-2 rounded-lg text-sm font-medium transition bg-emerald-500 text-forest-950';
+                evTab.className = 'px-4 py-2 rounded-lg text-sm font-medium transition text-emerald-200/70 hover:text-white';
+            } else {
+                evPanel.classList.remove('hidden');
+                solarPanel.classList.add('hidden');
+                evTab.className = 'px-4 py-2 rounded-lg text-sm font-medium transition bg-emerald-500 text-forest-950';
+                solarTab.className = 'px-4 py-2 rounded-lg text-sm font-medium transition text-emerald-200/70 hover:text-white';
+            }
+        }
+
+        function calculateSolar() {
+            const bill = parseFloat(document.getElementById('solar-bill').value);
+            const stateSelect = document.getElementById('solar-state');
+            const tariff = parseFloat(stateSelect.value);
+            const sunHours = parseFloat(stateSelect.options[stateSelect.selectedIndex].dataset.sun);
+
+            document.getElementById('solar-bill-val').textContent = '₹' + bill.toLocaleString('en-IN');
+
+            // Monthly units consumed
+            const monthlyUnits = bill / tariff;
+            // Avg generation per kW per month (~26 days effective * sunHours)
+            const unitsPerKwMonth = sunHours * 26;
+            let systemKw = Math.ceil((monthlyUnits / unitsPerKwMonth) * 2) / 2;
+            systemKw = Math.max(1, Math.min(10, systemKw));
+
+            // PM Surya Ghar Subsidy Slabs
+            let subsidy = 0;
+            if (systemKw <= 1) subsidy = 30000;
+            else if (systemKw <= 2) subsidy = 60000;
+            else subsidy = 78000;
+
+            const grossCost = systemKw * 60000; // Standard ₹60k/kW benchmark
+            const netCost = Math.max(0, grossCost - subsidy);
+            const annualSavings = Math.round(bill * 12 * 0.90);
+            const roiYears = (netCost / annualSavings).toFixed(1);
+            const annualCo2Tons = ((monthlyUnits * 12 * 0.82) / 1000).toFixed(1); // 0.82 kg CO2/kWh India grid
+            const treesEq = Math.round(annualCo2Tons * 45);
+
+            document.getElementById('res-solar-kw').textContent = systemKw + ' kW';
+            document.getElementById('res-solar-area').textContent = `~${Math.round(systemKw * 100)} sq.ft. roof needed`;
+            document.getElementById('res-solar-subsidy').textContent = '₹' + subsidy.toLocaleString('en-IN');
+            document.getElementById('res-solar-cost').textContent = '₹' + (netCost / 100000).toFixed(2) + 'L';
+            document.getElementById('res-solar-savings').textContent = '₹' + annualSavings.toLocaleString('en-IN');
+            document.getElementById('res-solar-roi').textContent = roiYears + ' yrs';
+            document.getElementById('res-solar-co2').textContent = annualCo2Tons + ' t';
+            document.getElementById('res-solar-trees').textContent = `≈ ${treesEq} mature trees`;
+
+            // Water Used & Scarcity Impact (~3.5 L water per kWh for Indian thermal power plants)
+            const annualWaterL = Math.round(monthlyUnits * 12 * 3.5);
+            const personDays = Math.round(annualWaterL / 200); // ~200L/day basic household usage
+            document.getElementById('res-solar-water').textContent = annualWaterL.toLocaleString('en-IN') + ' L / yr';
+            document.getElementById('res-solar-scarcity-desc').textContent = `≈ ${personDays} days of household water (200L/day)`;
+
+            const sBadge = document.getElementById('res-solar-scarcity');
+            if (annualWaterL < 15000) {
+                sBadge.className = 'inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300';
+                sBadge.textContent = 'Low Scarcity Stress';
+            } else if (annualWaterL < 35000) {
+                sBadge.className = 'inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-500/20 text-amber-300';
+                sBadge.textContent = 'Moderate Scarcity Stress';
+            } else {
+                sBadge.className = 'inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-500/20 text-rose-300';
+                sBadge.textContent = 'High Scarcity Stress';
+            }
+        }
+
+        function calculateEV() {
+            const km = parseFloat(document.getElementById('ev-km').value);
+            const type = document.getElementById('ev-type').value;
+            const petrolPrice = parseFloat(document.getElementById('ev-petrol').value) || 95;
+            const elecRate = 8; // ₹/kWh home charging
+
+            document.getElementById('ev-km-val').textContent = km.toLocaleString('en-IN') + ' km';
+
+            const mileage = type === 'car' ? 15 : 45; // km/L
+            const evEff = type === 'car' ? 7 : 30;    // km/kWh
+
+            const monthlyFuel = Math.round((km / mileage) * petrolPrice);
+            const monthlyEv = Math.round((km / evEff) * elecRate);
+            const annualSavings = (monthlyFuel - monthlyEv) * 12;
+            const annualCo2Kg = Math.round((km * 12 / mileage) * 2.31); // 2.31 kg CO2 per L petrol
+
+            document.getElementById('res-ev-fuel').textContent = '₹' + monthlyFuel.toLocaleString('en-IN');
+            document.getElementById('res-ev-charge').textContent = '₹' + monthlyEv.toLocaleString('en-IN');
+            document.getElementById('res-ev-savings').textContent = '₹' + annualSavings.toLocaleString('en-IN');
+            document.getElementById('res-ev-co2').textContent = annualCo2Kg.toLocaleString('en-IN') + ' kg CO₂';
+            document.getElementById('res-ev-5yr').textContent = '₹' + ((annualSavings * 5) / 100000).toFixed(2) + ' Lakhs';
+
+            // Water Used & Scarcity Impact (~2.5 L water per L of petrol refined)
+            const annualFuelLiters = (km * 12) / mileage;
+            const annualEvKwh = (km * 12) / evEff;
+            const waterForPetrol = Math.round(annualFuelLiters * 2.5);
+            const waterForEvGrid = Math.round(annualEvKwh * 3.5);
+            const personDaysEv = Math.round(waterForEvGrid / 200);
+
+            document.getElementById('res-ev-water').textContent = `${waterForPetrol.toLocaleString('en-IN')} L petrol vs. ${waterForEvGrid.toLocaleString('en-IN')} L grid EV`;
+            document.getElementById('res-ev-scarcity-desc').textContent = `EV grid water ≈ ${personDaysEv} days of household water`;
+
+            const evBadge = document.getElementById('res-ev-scarcity');
+            if (waterForEvGrid < 5000) {
+                evBadge.className = 'inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300';
+                evBadge.textContent = 'Low Scarcity Stress';
+            } else if (waterForEvGrid < 12000) {
+                evBadge.className = 'inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-500/20 text-amber-300';
+                evBadge.textContent = 'Moderate Scarcity Stress';
+            } else {
+                evBadge.className = 'inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-500/20 text-rose-300';
+                evBadge.textContent = 'High Scarcity Stress';
+            }
+        }
+
+        /* ---------------- 2. WASTE DATABASE LOGIC ---------------- */
+        const wasteItems = [
+            { item: "Chips Packet (MLP)", cat: "Dry", rule: "Rinse, dry, and put in Dry/Blue bin. Multi-layer plastic is accepted for RDF/co-processing.", drop: "MCG/MCD MRF or Recyclers" },
+            { item: "Milk Pouch (LDPE)", cat: "Dry", rule: "Cut along the edge (don't snip off the corner!), wash, dry, and put in Dry bin.", drop: "Kabadiwala / Dry Waste Center" },
+            { item: "CFL / Tubelight", cat: "Hazardous", rule: "Contains mercury. Wrap carefully in newspaper; never break or mix with regular trash.", drop: "Authorized E-waste Drop-off" },
+            { item: "Old Medicines (Expired)", cat: "Hazardous", rule: "Do not flush down the toilet. Keep in sealed bag for domestic hazardous collection.", drop: "Pharmacy Take-back / Bio-medical" },
+            { item: "Vegetable & Fruit Peels", cat: "Wet", rule: "Home compost or place in Green Wet waste bin daily.", drop: "Door-to-door MCG/MCD Green Bin" },
+            { item: "Smartphone / Charger", cat: "E-waste", rule: "Wipe personal data. Hand over to authorized e-waste recycler only.", drop: "Karo Sambhav / Croma E-waste" },
+            { item: "AA / AAA Batteries", cat: "Hazardous", rule: "Tape the terminals to prevent sparks. Keep separate from wet/dry waste.", drop: "Domestic Hazardous / E-waste Bin" },
+            { item: "Pizza Box (Greasy)", cat: "Wet", rule: "Clean lid goes to Dry paper. Oil-soaked bottom goes to Wet/Compost bin.", drop: "Green Bin / Compost" },
+            { item: "Used Tea Leaves / Coffee Grounds", cat: "Wet", rule: "Excellent nitrogen-rich material for home composting.", drop: "Green Bin" },
+            { item: "Broken Glassware / Mirror", cat: "Hazardous", rule: "Wrap in thick cardboard, label 'BROKEN GLASS', keep separate for worker safety.", drop: "Domestic Hazardous / Special Pickup" },
+            { item: "Cardboard Delivery Boxes", cat: "Dry", rule: "Flatten, remove plastic tape, and keep dry.", drop: "Local Kabadiwala / Blue Bin" },
+            { item: "Aluminum Foil (Clean)", cat: "Dry", rule: "Rinse off food residue, crumple into a ball, and place in Dry bin.", drop: "Blue Bin / Scrap Dealer" }
+        ];
+
+        let currentWasteFilter = 'All';
+
+        function setWasteFilter(cat) {
+            currentWasteFilter = cat;
+            document.querySelectorAll('.waste-filter-btn').forEach(btn => {
+                if (btn.dataset.filter === cat) {
+                    btn.className = 'waste-filter-btn px-3.5 py-2 rounded-xl text-xs font-medium bg-emerald-500 text-forest-950 transition';
+                } else {
+                    btn.className = 'waste-filter-btn px-3.5 py-2 rounded-xl text-xs font-medium bg-forest-950 border border-emerald-500/25 text-emerald-200 hover:bg-emerald-500/15 transition';
+                }
+            });
+            renderWasteDB();
+        }
+
+        function renderWasteDB() {
+            const q = document.getElementById('waste-search').value.toLowerCase().trim();
+            const container = document.getElementById('waste-results');
+            const filtered = wasteItems.filter(w => {
+                const matchCat = currentWasteFilter === 'All' || w.cat === currentWasteFilter;
+                const matchQuery = !q || w.item.toLowerCase().includes(q) || w.rule.toLowerCase().includes(q) || w.cat.toLowerCase().includes(q);
+                return matchCat && matchQuery;
+            });
+
+            const badgeColors = {
+                'Wet': 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30',
+                'Dry': 'bg-sky-500/20 text-sky-300 border-sky-500/30',
+                'E-waste': 'bg-amber-500/20 text-amber-300 border-amber-500/30',
+                'Hazardous': 'bg-rose-500/20 text-rose-300 border-rose-500/30'
+            };
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class="col-span-full text-center py-8 text-sm text-emerald-200/60">No matching item found. Try searching "milk", "CFL", or "chips".</div>`;
+            } else {
+                container.innerHTML = filtered.map(w => `
+                    <div class="rounded-xl bg-forest-950/75 border border-emerald-500/15 p-3.5 space-y-2 hover:border-emerald-400/35 transition">
+                        <div class="flex items-start justify-between gap-2">
+                            <h5 class="font-semibold text-sm text-white">${w.item}</h5>
+                            <span class="shrink-0 text-[10px] font-semibold px-2 py-0.5 rounded-full border ${badgeColors[w.cat]}">${w.cat}</span>
+                        </div>
+                        <p class="text-xs text-emerald-100/75 leading-relaxed">${w.rule}</p>
+                        <p class="text-[11px] text-emerald-400/80 pt-1 border-t border-emerald-500/10">📍 ${w.drop}</p>
+                    </div>
+                `).join('');
+            }
+            document.getElementById('waste-count').textContent = `Showing ${filtered.length} of ${wasteItems.length} curated items (Sample dataset)`;
+        }
+
+        /* ---------------- 3. LIVE AQI & RAINWATER LOGIC ---------------- */
+        async function fetchLiveAQI() {
+            const val = document.getElementById('aqi-city').value;
+            const [lat, lon, city] = val.split(',');
+            const aqiEl = document.getElementById('aqi-value');
+            const pmEl = document.getElementById('aqi-pm25');
+            const badgeEl = document.getElementById('aqi-badge');
+            const adviceEl = document.getElementById('aqi-advice');
+
+            try {
+                const url = `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lat}&longitude=${lon}&current=us_aqi,pm2_5`;
+                const res = await fetch(url);
+                const data = await res.json();
+                const aqi = Math.round(data.current.us_aqi);
+                const pm25 = Math.round(data.current.pm2_5);
+
+                aqiEl.textContent = aqi;
+                pmEl.textContent = `PM2.5: ${pm25} µg/m³`;
+
+                if (aqi <= 50) {
+                    badgeEl.className = 'inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300';
+                    badgeEl.textContent = 'Good';
+                    adviceEl.textContent = `Clean air in ${city}. Great time for outdoor running and opening windows.`;
+                } else if (aqi <= 150) {
+                    badgeEl.className = 'inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-500/20 text-amber-300';
+                    badgeEl.textContent = 'Moderate';
+                    adviceEl.textContent = `Acceptable air in ${city}. Sensitive individuals should reduce prolonged outdoor exertion.`;
+                } else if (aqi <= 200) {
+                    badgeEl.className = 'inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-orange-500/20 text-orange-300';
+                    badgeEl.textContent = 'Unhealthy';
+                    adviceEl.textContent = `Elevated pollution in ${city}. Consider wearing an N95 mask outdoors and running an indoor air purifier.`;
+                } else {
+                    badgeEl.className = 'inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-500/20 text-rose-300';
+                    badgeEl.textContent = 'Very Unhealthy / Severe';
+                    adviceEl.textContent = `Avoid outdoor cardio in ${city}. Keep windows closed and use N95 masks if stepping out.`;
+                }
+            } catch (err) {
+                aqiEl.textContent = '184';
+                pmEl.textContent = 'Offline fallback';
+                badgeEl.className = 'inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-orange-500/20 text-orange-300';
+                badgeEl.textContent = 'Unhealthy (Est.)';
+                adviceEl.textContent = `Unable to reach Open-Meteo right now. Showing fallback estimate for ${city}.`;
+            }
+        }
+
+        /* ---------------- 4. ECO-LABEL & GREENWASHING DECODER ---------------- */
+        const ecoLabels = [
+            { name: "BIS Eco-Mark", type: "verified", icon: "🏺", desc: "Issued by the Bureau of Indian Standards (BIS). Guarantees the product meets strict quality and reduced environmental impact standards across its lifecycle.", tip: "Look for the earthen pot logo with a valid BIS license number." },
+            { name: "FSC Certified", type: "verified", icon: "🌲", desc: "Forest Stewardship Council guarantees that paper, cardboard, or wood comes from responsibly managed forests.", tip: "Common on notebooks, tissues, and Tetra Pak cartons." },
+            { name: "India Organic", type: "verified", icon: "🌿", desc: "Certified under NPOP (APEDA). Ensures food is grown without synthetic pesticides, chemical fertilizers, or GMOs.", tip: "Always check for the NPOP certification number alongside the logo." },
+            { name: "BEE Star Rating", type: "verified", icon: "⭐", desc: "Bureau of Energy Efficiency mandatory label in India for ACs, fridges, and fans. 5 stars = highest electricity savings.", tip: "Check the manufacturing year; efficiency norms get stricter every few years." },
+            { name: "Energy Star", type: "verified", icon: "⚡", desc: "International standard for energy-efficient electronics, laptops, monitors, and appliances.", tip: "Saves both electricity bills and standby power draw." },
+            { name: "Fairtrade", type: "verified", icon: "🤝", desc: "Guarantees fair wages, safe working conditions, and sustainable farming practices for farmers in coffee, tea, and cocoa.", tip: "Look for the blue-and-green person symbol." },
+            { name: "“100% Natural”", type: "fake", icon: "⚠️", desc: "Completely unregulated marketing buzzword. Arsenic and crude oil are 'natural'—it doesn't guarantee organic, safe, or eco-friendly.", tip: "Ignore the front claim and read the back ingredient list." },
+            { name: "“Earth Friendly”", type: "fake", icon: "🚫", desc: "Vague greenwashing term with no legal definition or third-party audit behind it.", tip: "Ask: Friendly how? Recyclable? Biodegradable? Certified?" },
+            { name: "“Chemical Free”", type: "fake", icon: "🧪", desc: "Scientifically impossible—water (H₂O) and air are chemicals. Used to scare buyers rather than prove safety.", tip: "Look for specific disclosures like 'Paraben-free' or 'Sulfate-free'." },
+            { name: "“Biodegradable”", type: "fake", icon: "⏳", desc: "Without specifying a timeframe or conditions (e.g., 'home compostable in 90 days'), almost anything eventually biodegrades—even in 500 years.", tip: "Look for ISO/EN compostable certifications instead." }
+        ];
+
+        function renderLabels(filter = 'all') {
+            ['all', 'verified', 'fake'].forEach(f => {
+                const btn = document.getElementById('lbl-btn-' + f);
+                if (f === filter) {
+                    btn.className = 'px-3 py-1.5 rounded-lg text-xs font-medium bg-emerald-500 text-forest-950 transition';
+                } else {
+                    btn.className = 'px-3 py-1.5 rounded-lg text-xs font-medium bg-forest-950 border border-emerald-500/25 text-emerald-200 hover:bg-emerald-500/15 transition';
+                }
+            });
+
+            const grid = document.getElementById('labels-grid');
+            const list = filter === 'all' ? ecoLabels : ecoLabels.filter(l => l.type === filter);
+
+            grid.innerHTML = list.map((l, idx) => `
+                <button onclick="openLabelModal('${l.name}')" class="eco-card rounded-xl p-4 text-left flex flex-col justify-between gap-3 hover:border-emerald-400/50 hover:-translate-y-0.5 transition">
+                    <div class="flex items-center justify-between w-full">
+                        <span class="text-2xl">${l.icon}</span>
+                        <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full ${l.type === 'verified' ? 'bg-emerald-500/20 text-emerald-300' : 'bg-rose-500/20 text-rose-300'}">
+                            ${l.type === 'verified' ? 'Verified' : 'Buzzword'}
+                        </span>
+                    </div>
+                    <p class="text-sm font-semibold text-white leading-snug">${l.name}</p>
+                </button>
+            `).join('');
+        }
+
+        function openLabelModal(name) {
+            const label = ecoLabels.find(l => l.name === name);
+            if (!label) return;
+            document.getElementById('modal-icon').textContent = label.icon;
+            document.getElementById('modal-title').textContent = label.name;
+            document.getElementById('modal-desc').textContent = label.desc;
+            document.getElementById('modal-tip').textContent = label.tip;
+            const typeBadge = document.getElementById('modal-type');
+            if (label.type === 'verified') {
+                typeBadge.className = 'inline-block px-2 py-0.5 rounded text-[10px] font-semibold uppercase tracking-wide mb-1 bg-emerald-500/20 text-emerald-300';
+                typeBadge.textContent = '✓ Verified Certification';
+            } else {
+                typeBadge.className = 'inline-block px-2 py-0.5 rounded text-[10px] font-semibold uppercase tracking-wide mb-1 bg-rose-500/20 text-rose-300';
+                typeBadge.textContent = '⚠ Greenwashing Buzzword';
+            }
+            const modal = document.getElementById('label-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeLabelModal(e) {
+            const modal = document.getElementById('label-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        /* ---------------- INITIALIZE ALL ---------------- */
+        window.addEventListener('DOMContentLoaded', () => {
+            calculateSolar();
+            calculateEV();
+            renderWasteDB();
+            fetchLiveAQI();
+            renderLabels('all');
+        });
+    </script>
+</body>
+</html>

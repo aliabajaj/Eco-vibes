@@ -12,7 +12,18 @@
     <a href="prithvipulse.html" class="px-3 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-400/30 text-sm text-emerald-300 hover:bg-emerald-500/25 transition">
     Prithvi Pulse
 </a>
-    <style>
+    <style> 
+
+        <section class="hero">
+  <div class="hero-content">
+    <p>Your hero paragraph text is around here...</p>
+
+    <div class="btn-group">
+      <!-- Your other buttons are here -->
+      <a href="prithvipulse.html" class="btn btn-secondary hero-prithvi-btn">PrithviPulse</a>
+    </div>
+  </div>
+</section>
         :root {
             --primary: #10b981; /* Vibrant Emerald */
             --primary-glow: #34d399;
@@ -316,6 +327,8 @@
             justify-content: center;
             gap: 1rem;
             flex-wrap: wrap;
+
+           
         }
 
         .btn {
@@ -358,8 +371,12 @@
             box-shadow: none;
         }
 
-        <a href="prithvipulse.html" class="action-btn">Prithvi Pulse </a>
-
+        .hero .hero-prithvi-btn {
+            position: static;
+            top: auto;
+            left: auto;
+        }
+        
         /* --- Noticeboard with Nature Background --- */
         .noticeboard {
             position: relative;

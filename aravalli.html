@@ -77,6 +77,31 @@
         .animate-pulse-soft {
             animation: pulse-soft 3s infinite ease-in-out;
         }
+        /* Dark Faded Forest Background */
+        body {
+            background-color: #0b140f !important;
+            background-image: linear-gradient(rgba(11, 20, 15, 0.86), rgba(11, 20, 15, 0.94)), url('https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1920&q=80') !important;
+            background-size: cover !important;
+            background-position: center !important;
+            background-attachment: fixed !important;
+        }
+        /* White Boxes with Faded Trees & Mountains (Slightly More Visible) */
+        #report-dashboard > div,
+        aside > div,
+        article {
+            background-color: #ffffff !important;
+            background-image: linear-gradient(rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.84)), url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1400&q=80') !important;
+            background-size: cover !important;
+            background-position: center !important;
+            border-color: rgba(71, 127, 95, 0.22) !important;
+        }
+        #report-dashboard .grid > div {
+            background-color: #ffffff !important;
+            background-image: linear-gradient(rgba(255, 255, 255, 0.76), rgba(255, 255, 255, 0.82)), url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80') !important;
+            background-size: cover !important;
+            background-position: center !important;
+            border-color: rgba(71, 127, 95, 0.22) !important;
+        }
     </style>
 </head>
 <body class="bg-stone-50 text-stone-800 font-sans antialiased transition-colors duration-300 dark:bg-zinc-900 dark:text-zinc-200">
@@ -409,209 +434,4 @@
                             <i data-lucide="hash" class="w-5 h-5"></i>
                         </div>
                         <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-stone-900 dark:text-white mb-4 tracking-tight flex items-center space-x-2">
-                            <span class="text-forest-600 dark:text-forest-400 font-sans text-lg mr-2 font-bold select-none">08</span>
-                            We need to act now
-                        </h2>
-                        <div class="prose prose-stone dark:prose-invert max-w-none text-base sm:text-[1.1rem] text-stone-800 dark:text-zinc-200">
-                            <p class="italic font-medium text-lg text-forest-800 dark:text-forest-300 pl-4 border-l-2 border-forest-400 my-4">
-                                "We must always remember that we are dependent on nature and that the environment doesn’t need us to survive."
-                            </p>
-                            <p>
-                                Humans have been blinded with greed for more money and power that we are not realizing what we are doing to the world, to the environment which gave us survival, which fulfilled all our needs and gave us a place to live. We are doing other things than destroying the Aravalli which is equally destroying the environment which helped us grow and reach so far in life. We must always remember that we are dependent on nature and that the environment doesn’t need us to survive. By destroying the Aravalli’s we are forcing other living beings out of their homes making them homeless and destroying natural beauty.
-                            </p>
-                        </div>
-                    </section>
-
-                </div>
-
-                <!-- Footer within container -->
-                <footer class="pt-8 mt-12 border-t border-stone-200 dark:border-zinc-700 flex flex-col sm:flex-row items-center justify-between text-xs text-stone-500 dark:text-zinc-400">
-                    <p>© 2026 Alia Bajaj | Aravalli Conservation Project</p>
-                    <div class="flex space-x-4 mt-4 sm:mt-0">
-                        <button onclick="shareLink()" class="flex items-center space-x-1 hover:text-forest-600 transition">
-                            <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
-                            <span>Copy Link</span>
-                        </button>
-                        <button onclick="window.print()" class="flex items-center space-x-1 hover:text-forest-600 transition">
-                            <i data-lucide="printer" class="w-3.5 h-3.5"></i>
-                            <span>Print Report</span>
-                        </button>
-                    </div>
-                </footer>
-            </article>
-
-        </div>
-    </main>
-
-    <!-- Floating Back To Top Button -->
-    <button id="back-to-top" onclick="scrollToTop()" class="fixed bottom-6 right-6 p-3 bg-forest-600 text-white rounded-full shadow-lg hover:bg-forest-500 hover:scale-105 active:scale-95 transition-all opacity-0 pointer-events-none z-50">
-        <i data-lucide="arrow-up" class="w-5 h-5"></i>
-    </button>
-
-    <!-- Custom Notification/Message Box -->
-    <div id="custom-toast" class="fixed bottom-6 left-6 px-4 py-3 bg-stone-900 text-stone-100 dark:bg-white dark:text-stone-900 rounded-xl shadow-2xl flex items-center space-x-2 opacity-0 translate-y-4 pointer-events-none transition-all duration-300 z-50 text-sm">
-        <i data-lucide="info" class="w-4 h-4 text-emerald-400"></i>
-        <span id="toast-message">Copied to Clipboard!</span>
-    </div>
-
-    <script>
-        // Initialize Lucide Icons
-        lucide.createIcons();
-
-        // 1. Interactive Theme Switcher Logic
-        function setTheme(theme) {
-            const htmlEl = document.documentElement;
-            // Clean current classes
-            htmlEl.classList.remove('dark');
-            document.body.className = document.body.className.replace(/\bbg-\S+/g, '');
-            document.body.className = document.body.className.replace(/\btext-\S+/g, '');
-            
-            // Remove active style classes from buttons
-            document.querySelectorAll("[id^='theme-btn-']").forEach(btn => {
-                btn.classList.remove('bg-white', 'shadow-xs', 'dark:bg-zinc-700');
-            });
-
-            if (theme === 'dark') {
-                htmlEl.classList.add('dark');
-                document.body.classList.add('bg-zinc-900', 'text-zinc-200');
-                document.getElementById('theme-btn-dark').classList.add('bg-zinc-700', 'shadow-xs');
-                localStorage.setItem('aravalli-theme', 'dark');
-            } else if (theme === 'forest') {
-                htmlEl.classList.remove('dark');
-                document.body.classList.add('bg-emerald-50/40', 'text-stone-800');
-                document.getElementById('theme-btn-forest').classList.add('bg-white', 'shadow-xs');
-                localStorage.setItem('aravalli-theme', 'forest');
-            } else {
-                htmlEl.classList.remove('dark');
-                document.body.classList.add('bg-stone-50', 'text-stone-800');
-                document.getElementById('theme-btn-light').classList.add('bg-white', 'shadow-xs');
-                localStorage.setItem('aravalli-theme', 'light');
-            }
-        }
-
-        // Initialize preferred theme on load
-        const storedTheme = localStorage.getItem('aravalli-theme') || 'light';
-        setTheme(storedTheme);
-
-        // 2. Reading Progress Tracker Logic
-        window.addEventListener('scroll', () => {
-            const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
-            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-            const scrolled = (winScroll / height) * 100;
-            document.getElementById("progress-bar").style.width = scrolled + "%";
-
-            // Show/Hide back-to-top button
-            const backToTopBtn = document.getElementById('back-to-top');
-            if (winScroll > 300) {
-                backToTopBtn.classList.remove('opacity-0', 'pointer-events-none');
-                backToTopBtn.classList.add('opacity-100');
-            } else {
-                backToTopBtn.classList.add('opacity-0', 'pointer-events-none');
-                backToTopBtn.classList.remove('opacity-100');
-            }
-
-            // Highlight Active Section in Table of Contents (TOC)
-            detectActiveSection();
-        });
-
-        // 3. Dynamic Section Highlighting in Sidebar TOC
-        const sections = document.querySelectorAll('.section-card');
-        const tocLinks = document.querySelectorAll('.toc-link');
-
-        function detectActiveSection() {
-            let activeId = '';
-            sections.forEach(sec => {
-                const rect = sec.getBoundingClientRect();
-                // If section is in the upper half of screen view
-                if (rect.top <= 160 && rect.bottom >= 160) {
-                    activeId = sec.getAttribute('id');
-                }
-            });
-
-            tocLinks.forEach(link => {
-                link.classList.remove('border-forest-600', 'text-forest-700', 'bg-forest-50/70', 'dark:text-emerald-400', 'dark:bg-zinc-700/60');
-                if (link.getAttribute('href') === `#${activeId}`) {
-                    link.classList.add('border-forest-600', 'text-forest-700', 'bg-forest-50/70', 'dark:text-emerald-400', 'dark:bg-zinc-700/60');
-                }
-            });
-        }
-
-        // 4. Font Size Customization Engine
-        let baseFontSize = 1.1; // rem
-        function adjustFontSize(dir) {
-            baseFontSize += (dir * 0.05);
-            // Lock bounds to protect layout integrity
-            if(baseFontSize < 0.9) baseFontSize = 0.9;
-            if(baseFontSize > 1.4) baseFontSize = 1.4;
-
-            const contentParas = document.querySelectorAll('#editorial-body p');
-            contentParas.forEach(p => {
-                p.style.fontSize = `${baseFontSize}rem`;
-            });
-            showToast(`Font size adjusted to ${Math.round(baseFontSize * 100)}%`);
-        }
-
-        function resetFontSize() {
-            baseFontSize = 1.1;
-            const contentParas = document.querySelectorAll('#editorial-body p');
-            contentParas.forEach(p => {
-                p.style.fontSize = `1.1rem`;
-            });
-            showToast(`Font size reset to default`);
-        }
-
-        // 5. Back to Top Animation Handler
-        function scrollToTop() {
-            window.scrollTo({
-                top: 0,
-                behavior: 'smooth'
-            });
-        }
-
-        // 6. Native Clipboard Handler utilizing document.execCommand with dynamic visual toast
-        function shareLink() {
-            const dummy = document.createElement('input'),
-            text = window.location.href;
-            document.body.appendChild(dummy);
-            dummy.value = text;
-            dummy.select();
-            document.execCommand('copy');
-            document.body.removeChild(dummy);
-            showToast("Report link successfully copied to clipboard!");
-        }
-
-        // Custom non-blocking visual Toast Notification
-        function showToast(message) {
-            const toast = document.getElementById('custom-toast');
-            const toastText = document.getElementById('toast-message');
-            toastText.innerText = message;
-            
-            // Trigger animation
-            toast.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
-            toast.classList.add('opacity-100', 'translate-y-0');
-
-            setTimeout(() => {
-                toast.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
-                toast.classList.remove('opacity-100', 'translate-y-0');
-            }, 3000);
-        }
-
-        // 7. Dynamic Instant Filter / Search
-        function filterContent() {
-            const query = document.getElementById('document-search').value.toLowerCase();
-            const sectionCards = document.querySelectorAll('.section-card');
-
-            sectionCards.forEach(card => {
-                const cardText = card.innerText.toLowerCase();
-                if (cardText.includes(query)) {
-                    card.style.display = 'block';
-                    card.style.opacity = '1';
-                } else {
-                    card.style.display = 'none';
-                    card.style.opacity = '0';
-                }
-            });
-        }
-    </script>
-</body>
-</html>
+                            <span class="text-forest-600 dark:text-forest-400 font-sans text-lg mr-2 font-b

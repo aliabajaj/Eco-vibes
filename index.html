@@ -8,7 +8,29 @@
     <!-- Premium Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS for Prithvi Pulse view -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        forest: {
+                            950: '#050b07',
+                            900: '#0a140d',
+                            800: '#112217',
+                            700: '#1b3524',
+                            500: '#2e6f40',
+                            400: '#4ade80',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
     <style>
         :root {
             --primary: #10b981; /* Vibrant Emerald */
@@ -994,31 +1016,29 @@
                 display: block;
             }
 
-            .menu-toggle.active span:nth-child(1) {
-                transform: rotate(45deg) translate(5px, 5px);
-            }
+        /* --- View Switching --- */
+        .page-view {
+            display: none;
+        }
+        .page-view.active-view {
+            display: block;
+        }
 
-            .menu-toggle.active span:nth-child(2) {
-                opacity: 0;
-            }
-
-            .menu-toggle.active span:nth-child(3) {
-                transform: rotate(-45deg) translate(5px, -5px);
-            }
-
-            .about-grid {
-                grid-template-columns: 1fr;
-                gap: 3.5rem;
-            }
-
-            .about-image {
-                height: 320px;
-            }
-
-            .about-image-wrapper::before {
-                top: 15px;
-                left: -15px;
-            }
+        /* --- Prithvi Pulse Styles --- */
+        .glass-card {
+            background: rgba(10, 20, 13, 0.78);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(74, 222, 128, 0.14);
+        }
+        .pulse-dot {
+            box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7);
+            animation: ppulse 2s infinite;
+        }
+        @keyframes ppulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(74, 222, 128, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
         }
     </style>
 </head>
@@ -1030,7 +1050,7 @@
     <!-- Header / Navigation -->
     <header>
         <nav class="container">
-            <a href="index.html" class="logo">
+            <a href="#home" class="logo" onclick="showView('eco-vibes'); return false;">
                 <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
                 </svg>
@@ -1046,11 +1066,13 @@
             <ul class="nav-links" id="navLinks">
                 <li><a href="index.html" class="active">Home</a></li>
                 <li><a href="articles.html">Articles</a></li>
-                <li><a href="prithvi-pulse.html">Prithvi Pulse</a></li>
+                <li><a href="prithvipulse.html">Prithvi Pulse</a></li>
             </ul>
         </nav>
     </header>
 
+    <!-- ==================== VIEW 1: ECO VIBES HOME ==================== -->
+    <div id="eco-vibes-view" class="page-view active-view">
     <!-- Hero Section -->
     <section class="hero">
         <div class="nature-particles" aria-hidden="true">
@@ -1073,7 +1095,7 @@
                     Read Our Articles
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
                 </a>
-                <a href="prithvi-pulse.html" class="btn btn-secondary">
+                <a href="prithvipulse.html" class="btn btn-secondary">
                     Prithvi Pulse
                 </a>
                 <a href="#objectives" class="btn btn-secondary">Our Core Mission</a>
@@ -1239,6 +1261,274 @@
             </div>
         </div>
     </section>
+    </div>
+
+    <!-- ==================== VIEW 2: PRITHVI PULSE ==================== -->
+    <div id="prithvi-pulse-view" class="page-view relative min-h-screen antialiased text-slate-200 selection:bg-emerald-500/30 selection:text-emerald-200">
+        <!-- Prithvi Pulse Sub-header -->
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 flex items-center justify-between flex-wrap gap-3">
+            <button type="button" onclick="showView('eco-vibes')" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-950/70 border border-emerald-500/30 text-emerald-300 text-sm font-medium hover:bg-emerald-900/70 transition cursor-pointer">
+                ← Back to Eco Vibes
+            </button>
+            <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-950/60 border border-emerald-500/20 text-xs text-emerald-300">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 pulse-dot"></span>
+                <span>Live Monitor</span>
+            </div>
+        </div>
+
+        <!-- Hero Section -->
+        <section class="relative z-10 pt-10 pb-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto text-center">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 text-xs sm:text-sm font-medium mb-6">
+                <span>Monitoring Earth's Vital Signs</span>
+            </div>
+            <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-white mb-6 leading-tight">
+                Prithvi <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 to-teal-400">Pulse</span>
+            </h1>
+            <p class="max-w-2xl mx-auto text-base sm:text-lg text-slate-300 leading-relaxed">
+                Every kilowatt of electricity consumes hidden water at power plants. Discover your water impact, calculate your paper footprint, and master sustainable waste disposal.
+            </p>
+        </section>
+
+        <!-- SECTION 1: Electricity Bill to Water Waste Calculator -->
+        <section id="calculator" class="relative z-10 py-8 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto w-full">
+            <div class="glass-card rounded-3xl p-6 sm:p-10 shadow-2xl shadow-emerald-950/40">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8 border-b border-emerald-500/15 pb-6">
+                    <div>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-white flex items-center gap-3">
+                            <svg class="w-7 h-7 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+                            </svg>
+                            Electricity-to-Water Footprint Calculator
+                        </h2>
+                        <p class="text-slate-400 text-sm mt-1">Estimate how much water is consumed/evaporated to generate your monthly electricity.</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                    <div class="space-y-5">
+                        <div>
+                            <label for="currency" class="block text-sm font-medium text-slate-300 mb-2">Currency / Region Average Rate</label>
+                            <select id="currency" class="w-full rounded-xl bg-forest-950/90 border border-emerald-500/30 text-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-emerald-400 transition">
+                                <option value="INR" data-rate="7.5" data-symbol="₹">India (₹ INR) — Avg ₹7.5 / kWh</option>
+                                <option value="USD" data-rate="0.16" data-symbol="$">USA ($ USD) — Avg $0.16 / kWh</option>
+                                <option value="EUR" data-rate="0.30" data-symbol="€">Europe (€ EUR) — Avg €0.30 / kWh</option>
+                                <option value="CNY" data-rate="0.56" data-symbol="¥">China (¥ CNY) — Avg ¥0.56 / kWh</option>
+                                <option value="RUB" data-rate="5.5" data-symbol="₽">Russia (₽ RUB) — Avg ₽5.5 / kWh</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="billAmount" class="block text-sm font-medium text-slate-300 mb-2">Monthly Electricity Bill</label>
+                            <div class="relative">
+                                <span id="currencySymbol" class="absolute left-4 top-1/2 -translate-y-1/2 text-emerald-400 font-semibold text-lg">₹</span>
+                                <input type="number" id="billAmount" min="0" step="any" placeholder="e.g. 2500" value="2500" class="w-full rounded-xl bg-forest-950/90 border border-emerald-500/30 text-white pl-10 pr-4 py-3.5 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-emerald-400 transition">
+                            </div>
+                        </div>
+
+                        <button id="calculateBtn" class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-cyan-600 to-emerald-600 hover:from-cyan-500 hover:to-emerald-500 text-white font-semibold shadow-lg shadow-emerald-900/50 transition transform active:scale-[0.98] cursor-pointer">
+                            Calculate Water Footprint
+                        </button>
+
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            *Based on global thermal power generation averages (~2.1 liters of water evaporated/consumed per kWh).
+                        </p>
+                    </div>
+
+                    <div class="rounded-2xl bg-forest-950/80 border border-emerald-500/20 p-6 sm:p-8 flex flex-col justify-between space-y-6">
+                        <div class="text-center">
+                            <span class="text-xs uppercase tracking-widest text-cyan-400 font-semibold">Estimated Hidden Water Used</span>
+                            <div class="mt-2 flex items-baseline justify-center gap-2">
+                                <span id="waterResult" class="text-5xl sm:text-6xl font-extrabold text-white tracking-tight">700</span>
+                                <span class="text-xl text-cyan-300 font-medium">Liters</span>
+                            </div>
+                        </div>
+                        <div class="space-y-3 pt-4 border-t border-emerald-500/15">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div class="bg-forest-900/60 rounded-xl p-3.5 text-center">
+                                    <div class="text-xs text-slate-400 mb-1">Estimated Usage</div>
+                                    <div class="text-lg font-bold text-emerald-300"><span id="kwhResult">333</span> <span class="text-xs font-normal">kWh</span></div>
+                                </div>
+                                <div class="bg-forest-900/60 rounded-xl p-3.5 text-center">
+                                    <div class="text-xs text-slate-400 mb-1">Equivalent Showers</div>
+                                    <div class="text-lg font-bold text-cyan-300"><span id="showerResult">11</span> <span class="text-xs font-normal">showers</span></div>
+                                </div>
+                                <div class="bg-forest-900/60 rounded-xl p-3.5 text-center sm:col-span-2">
+                                    <div class="text-xs text-slate-400 mb-1">1-Liter Water Bottles</div>
+                                    <div class="text-lg font-bold text-teal-300"><span id="bottleResult">700</span> <span class="text-xs font-normal">bottles</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: Paper to Trees Impact Calculator -->
+        <section id="paper-impact" class="relative z-10 py-10 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto w-full">
+            <div class="glass-card rounded-3xl p-6 sm:p-10 shadow-2xl shadow-emerald-950/40">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8 border-b border-emerald-500/15 pb-6">
+                    <div>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-white flex items-center gap-3">
+                            <span class="text-2xl">🌳</span>
+                            Paper-to-Trees Impact Tracker
+                        </h2>
+                        <p class="text-slate-400 text-sm mt-1">See how many trees are sacrificed for your paper usage and what those trees could have done for Earth.</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                    <div class="space-y-5">
+                        <div>
+                            <label for="paperPages" class="block text-sm font-medium text-slate-300 mb-2">Number of A4 Pages Used</label>
+                            <input type="number" id="paperPages" min="0" step="any" placeholder="e.g. 5000" value="8333" class="w-full rounded-xl bg-forest-950/90 border border-emerald-500/30 text-white px-4 py-3.5 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-emerald-400 transition">
+                        </div>
+
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" data-pages="500" class="preset-pages-btn px-3 py-1.5 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/25 text-emerald-300 text-xs font-medium transition cursor-pointer">500 (1 Ream)</button>
+                            <button type="button" data-pages="2500" class="preset-pages-btn px-3 py-1.5 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/25 text-emerald-300 text-xs font-medium transition cursor-pointer">2,500 Pages</button>
+                            <button type="button" data-pages="8333" class="preset-pages-btn px-3 py-1.5 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/25 text-emerald-300 text-xs font-medium transition cursor-pointer">8,333 (~1 Tree)</button>
+                            <button type="button" data-pages="50000" class="preset-pages-btn px-3 py-1.5 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/25 text-emerald-300 text-xs font-medium transition cursor-pointer">50,000 (Office/Yr)</button>
+                        </div>
+
+                        <button id="calcPaperBtn" class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-emerald-600 to-green-600 hover:from-emerald-500 hover:to-green-500 text-white font-semibold shadow-lg shadow-emerald-900/50 transition transform active:scale-[0.98] cursor-pointer">
+                            Calculate Tree Impact
+                        </button>
+
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            *Based on standard forestry estimates: 1 mature pine tree yields ~8,333 sheets of standard A4 paper (80 gsm).
+                        </p>
+                    </div>
+
+                    <div class="rounded-2xl bg-forest-950/80 border border-emerald-500/20 p-6 sm:p-8 flex flex-col justify-between space-y-6">
+                        <div class="text-center">
+                            <span class="text-xs uppercase tracking-widest text-emerald-400 font-semibold">Estimated Trees Cut Down</span>
+                            <div class="mt-2 flex items-baseline justify-center gap-2">
+                                <span id="treesResult" class="text-5xl sm:text-6xl font-extrabold text-white tracking-tight">1.00</span>
+                                <span class="text-xl text-emerald-300 font-medium">Trees</span>
+                            </div>
+                        </div>
+
+                        <div class="space-y-3 pt-4 border-t border-emerald-500/15">
+                            <p class="text-xs uppercase tracking-wider text-slate-400 font-semibold text-center mb-2">What those trees could have done (per year):</p>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div class="bg-forest-900/60 rounded-xl p-3.5 text-center">
+                                    <div class="text-xs text-slate-400 mb-1">Oxygen Produced</div>
+                                    <div class="text-lg font-bold text-emerald-300"><span id="oxygenPeopleResult">2.0</span> <span class="text-xs font-normal">people's air</span></div>
+                                </div>
+                                <div class="bg-forest-900/60 rounded-xl p-3.5 text-center">
+                                    <div class="text-xs text-slate-400 mb-1">CO₂ Absorbed</div>
+                                    <div class="text-lg font-bold text-teal-300"><span id="co2Result">22</span> <span class="text-xs font-normal">kg / year</span></div>
+                                </div>
+                                <div class="bg-forest-900/60 rounded-xl p-3.5 text-center sm:col-span-2">
+                                    <div class="text-xs text-slate-400 mb-1">Paper Production Water Footprint</div>
+                                    <div class="text-lg font-bold text-cyan-300"><span id="paperWaterResult">83,330</span> <span class="text-xs font-normal">Liters (~10L per sheet)</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: Waste Disposal Categories -->
+        <section id="waste" class="relative z-10 py-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <h2 class="text-2xl sm:text-3xl font-bold text-white">Waste Disposal Categories</h2>
+                <p class="text-slate-300 text-sm mt-2">Proper segregation prevents landfill overflow, protects groundwater, and enables recycling.</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="glass-card rounded-2xl p-6 border-t-4 border-t-emerald-500 flex flex-col">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center mb-4 text-2xl">🍃</div>
+                    <h3 class="text-lg font-bold text-white mb-1">Biodegradable (Wet)</h3>
+                    <span class="text-xs font-medium text-emerald-400 mb-4">Green Bin</span>
+                    <ul class="space-y-2 text-sm text-slate-300 flex-grow">
+                        <li class="flex items-start gap-2"><span class="text-emerald-400">•</span> Fruit & vegetable peels</li>
+                        <li class="flex items-start gap-2"><span class="text-emerald-400">•</span> Leftover cooked food</li>
+                        <li class="flex items-start gap-2"><span class="text-emerald-400">•</span> Coffee grounds & tea bags</li>
+                        <li class="flex items-start gap-2"><span class="text-emerald-400">•</span> Eggshells & garden leaves</li>
+                    </ul>
+                </div>
+                <div class="glass-card rounded-2xl p-6 border-t-4 border-t-blue-500 flex flex-col">
+                    <div class="w-12 h-12 rounded-xl bg-blue-500/15 text-blue-400 flex items-center justify-center mb-4 text-2xl">♻️</div>
+                    <h3 class="text-lg font-bold text-white mb-1">Recyclable (Dry)</h3>
+                    <span class="text-xs font-medium text-blue-400 mb-4">Blue Bin</span>
+                    <ul class="space-y-2 text-sm text-slate-300 flex-grow">
+                        <li class="flex items-start gap-2"><span class="text-blue-400">•</span> Clean plastic bottles & jars</li>
+                        <li class="flex items-start gap-2"><span class="text-blue-400">•</span> Newspapers, cardboard, paper</li>
+                        <li class="flex items-start gap-2"><span class="text-blue-400">•</span> Aluminum cans & tin foil</li>
+                        <li class="flex items-start gap-2"><span class="text-blue-400">•</span> Glass bottles & containers</li>
+                    </ul>
+                </div>
+                <div class="glass-card rounded-2xl p-6 border-t-4 border-t-amber-500 flex flex-col">
+                    <div class="w-12 h-12 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center mb-4 text-2xl">🔋</div>
+                    <h3 class="text-lg font-bold text-white mb-1">E-Waste</h3>
+                    <span class="text-xs font-medium text-amber-400 mb-4">Authorized Drop-off</span>
+                    <ul class="space-y-2 text-sm text-slate-300 flex-grow">
+                        <li class="flex items-start gap-2"><span class="text-amber-400">•</span> Old smartphones & laptops</li>
+                        <li class="flex items-start gap-2"><span class="text-amber-400">•</span> Batteries & power banks</li>
+                        <li class="flex items-start gap-2"><span class="text-amber-400">•</span> Chargers, cables & earphones</li>
+                        <li class="flex items-start gap-2"><span class="text-amber-400">•</span> CFL bulbs & LED tubes</li>
+                    </ul>
+                </div>
+                <div class="glass-card rounded-2xl p-6 border-t-4 border-t-rose-500 flex flex-col">
+                    <div class="w-12 h-12 rounded-xl bg-rose-500/15 text-rose-400 flex items-center justify-center mb-4 text-2xl">⚠️</div>
+                    <h3 class="text-lg font-bold text-white mb-1">Hazardous Waste</h3>
+                    <span class="text-xs font-medium text-rose-400 mb-4">Red Bin / Special Handling</span>
+                    <ul class="space-y-2 text-sm text-slate-300 flex-grow">
+                        <li class="flex items-start gap-2"><span class="text-rose-400">•</span> Expired medicines & syrups</li>
+                        <li class="flex items-start gap-2"><span class="text-rose-400">•</span> Paint cans, thinners, solvents</li>
+                        <li class="flex items-start gap-2"><span class="text-rose-400">•</span> Pesticides & harsh cleaners</li>
+                        <li class="flex items-start gap-2"><span class="text-rose-400">•</span> Aerosol spray cans</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: Actionable Tips -->
+        <section id="solutions" class="relative z-10 py-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full pb-16">
+            <div class="glass-card rounded-3xl p-6 sm:p-10">
+                <div class="text-center max-w-2xl mx-auto mb-10">
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white">How You Can Make a Difference</h2>
+                    <p class="text-slate-300 text-sm mt-2">Small daily habits lead to massive reductions in water waste, air pollution, and landfill strain.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-lg bg-yellow-500/15 text-yellow-400 flex items-center justify-center text-xl">⚡</div>
+                            <h3 class="text-lg font-bold text-white">Save Electricity</h3>
+                        </div>
+                        <ul class="space-y-3 text-sm text-slate-300 leading-relaxed">
+                            <li class="p-3 rounded-xl bg-forest-950/60 border border-emerald-500/10">Switch to <strong class="text-white">LED bulbs</strong> to cut lighting energy use by up to 75%.</li>
+                            <li class="p-3 rounded-xl bg-forest-950/60 border border-emerald-500/10">Set your AC to <strong class="text-white">24°C–26°C</strong>; each degree higher saves ~6% electricity.</li>
+                            <li class="p-3 rounded-xl bg-forest-950/60 border border-emerald-500/10">Unplug <strong class="text-white">vampire devices</strong> when not in use.</li>
+                        </ul>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-lg bg-cyan-500/15 text-cyan-400 flex items-center justify-center text-xl">💧</div>
+                            <h3 class="text-lg font-bold text-white">Save Water</h3>
+                        </div>
+                        <ul class="space-y-3 text-sm text-slate-300 leading-relaxed">
+                            <li class="p-3 rounded-xl bg-forest-950/60 border border-emerald-500/10">Fix <strong class="text-white">leaky taps & toilets</strong> quickly.</li>
+                            <li class="p-3 rounded-xl bg-forest-950/60 border border-emerald-500/10">Turn off the tap while brushing teeth to save up to <strong class="text-white">8 liters/min</strong>.</li>
+                            <li class="p-3 rounded-xl bg-forest-950/60 border border-emerald-500/10">Reuse RO reject water for plants and cleaning floors.</li>
+                        </ul>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-lg bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-xl">🌱</div>
+                            <h3 class="text-lg font-bold text-white">Better Waste Disposal</h3>
+                        </div>
+                        <ul class="space-y-3 text-sm text-slate-300 leading-relaxed">
+                            <li class="p-3 rounded-xl bg-forest-950/60 border border-emerald-500/10">Practice <strong class="text-white">at-home composting</strong> with kitchen wet waste.</li>
+                            <li class="p-3 rounded-xl bg-forest-950/60 border border-emerald-500/10">Carry a <strong class="text-white">reusable cloth bag</strong> and steel water bottle.</li>
+                            <li class="p-3 rounded-xl bg-forest-950/60 border border-emerald-500/10">Drop off old electronics at certified e-waste centers.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
 
     <!-- Toast Notification -->
     <div class="toast" id="toast">
@@ -1247,6 +1537,34 @@
 
     <!-- Scripts -->
     <script>
+        // Instant View Switcher (Eco Vibes <-> Prithvi Pulse)
+        function showView(viewId) {
+            const ecoView = document.getElementById('eco-vibes-view');
+            const pulseView = document.getElementById('prithvi-pulse-view');
+            const navHome = document.getElementById('navHome');
+            const navPulse = document.getElementById('navPulse');
+
+            if (viewId === 'prithvi-pulse') {
+                ecoView.classList.remove('active-view');
+                pulseView.classList.add('active-view');
+                if (navHome) navHome.classList.remove('active');
+                if (navPulse) navPulse.classList.add('active');
+            } else {
+                pulseView.classList.remove('active-view');
+                ecoView.classList.add('active-view');
+                if (navPulse) navPulse.classList.remove('active');
+                if (navHome) navHome.classList.add('active');
+            }
+
+            // Close mobile menu if open
+            const menuToggleEl = document.getElementById('menuToggle');
+            const navLinksEl = document.getElementById('navLinks');
+            if (menuToggleEl) menuToggleEl.classList.remove('active');
+            if (navLinksEl) navLinksEl.classList.remove('active');
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
         // Mobile Menu Toggle
         const menuToggle = document.getElementById('menuToggle');
         const navLinks = document.getElementById('navLinks');
@@ -1371,6 +1689,91 @@
                 toast.classList.remove('show');
             }, 4000);
         }
+
+        // Prithvi Pulse Calculators
+        const currencySelect = document.getElementById('currency');
+        const currencySymbolEl = document.getElementById('currencySymbol');
+        const billAmountInput = document.getElementById('billAmount');
+        const calculateBtn = document.getElementById('calculateBtn');
+        const waterResultEl = document.getElementById('waterResult');
+        const kwhResultEl = document.getElementById('kwhResult');
+        const showerResultEl = document.getElementById('showerResult');
+        const bottleResultEl = document.getElementById('bottleResult');
+
+        function calculateWaterFootprint() {
+            const selectedOption = currencySelect.options[currencySelect.selectedIndex];
+            const ratePerKwh = parseFloat(selectedOption.getAttribute('data-rate'));
+            currencySymbolEl.textContent = selectedOption.getAttribute('data-symbol');
+
+            const billValue = parseFloat(billAmountInput.value);
+            if (isNaN(billValue) || billValue < 0) {
+                waterResultEl.textContent = '0';
+                kwhResultEl.textContent = '0';
+                showerResultEl.textContent = '0';
+                bottleResultEl.textContent = '0';
+                return;
+            }
+            const estimatedKwh = billValue / ratePerKwh;
+            const waterWastedLiters = estimatedKwh * 2.1;
+            const equivalentShowers = waterWastedLiters / 65;
+
+            waterResultEl.textContent = Math.round(waterWastedLiters).toLocaleString();
+            kwhResultEl.textContent = Math.round(estimatedKwh).toLocaleString();
+            showerResultEl.textContent = equivalentShowers < 1 && equivalentShowers > 0
+                ? equivalentShowers.toFixed(1)
+                : Math.round(equivalentShowers).toLocaleString();
+            bottleResultEl.textContent = Math.round(waterWastedLiters).toLocaleString();
+        }
+
+        if (currencySelect && billAmountInput && calculateBtn) {
+            currencySelect.addEventListener('change', calculateWaterFootprint);
+            billAmountInput.addEventListener('input', calculateWaterFootprint);
+            calculateBtn.addEventListener('click', calculateWaterFootprint);
+        }
+
+        const paperPagesInput = document.getElementById('paperPages');
+        const calcPaperBtn = document.getElementById('calcPaperBtn');
+        const presetButtons = document.querySelectorAll('.preset-pages-btn');
+        const treesResultEl = document.getElementById('treesResult');
+        const oxygenPeopleResultEl = document.getElementById('oxygenPeopleResult');
+        const co2ResultEl = document.getElementById('co2Result');
+        const paperWaterResultEl = document.getElementById('paperWaterResult');
+
+        function calculatePaperImpact() {
+            const pages = parseFloat(paperPagesInput.value);
+            if (isNaN(pages) || pages < 0) {
+                treesResultEl.textContent = '0.00';
+                oxygenPeopleResultEl.textContent = '0.0';
+                co2ResultEl.textContent = '0';
+                paperWaterResultEl.textContent = '0';
+                return;
+            }
+            const treesCut = pages / 8333;
+            const oxygenPeople = treesCut * 2;
+            const co2Lost = treesCut * 22;
+            const waterUsed = pages * 10;
+
+            treesResultEl.textContent = treesCut < 0.01 && treesCut > 0 ? treesCut.toFixed(4) : treesCut.toFixed(2);
+            oxygenPeopleResultEl.textContent = oxygenPeople < 0.1 && oxygenPeople > 0 ? oxygenPeople.toFixed(2) : oxygenPeople.toFixed(1);
+            co2ResultEl.textContent = co2Lost < 1 && co2Lost > 0 ? co2Lost.toFixed(1) : Math.round(co2Lost).toLocaleString();
+            paperWaterResultEl.textContent = Math.round(waterUsed).toLocaleString();
+        }
+
+        if (paperPagesInput && calcPaperBtn) {
+            paperPagesInput.addEventListener('input', calculatePaperImpact);
+            calcPaperBtn.addEventListener('click', calculatePaperImpact);
+            presetButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    paperPagesInput.value = btn.getAttribute('data-pages');
+                    calculatePaperImpact();
+                });
+            });
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            calculateWaterFootprint();
+            calculatePaperImpact();
+        });
     </script>
 </body>
 </html>

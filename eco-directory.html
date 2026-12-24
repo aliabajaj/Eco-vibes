@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eco-Directory: India's Conservation Timeline & Hub Map</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Playfair Display for editorial forest aesthetic -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          },
+          colors: {
+            forest: {
+              950: '#070e0b',
+              900: '#0d1914',
+              800: '#14261f',
+              700: '#1d362c',
+              600: '#2a4d3f',
+              400: '#5e8c76',
+              300: '#8ab49f',
+              200: '#b7d4c5',
+              100: '#ddebe3',
+            },
+            ambermoss: {
+              400: '#d4a359',
+              500: '#b8863d',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Pastel Light Green Forest Atmosphere & Scrollbar */
+    body {
+      background-color: #dfece3;
+      color: #1c3329;
+      background-image: 
+        radial-gradient(circle at 15% 10%, rgba(169, 209, 182, 0.55) 0%, transparent 45%),
+        radial-gradient(circle at 85% 30%, rgba(188, 222, 198, 0.5) 0%, transparent 50%),
+        radial-gradient(circle at 50% 85%, rgba(155, 199, 169, 0.45) 0%, transparent 60%);
+      background-attachment: fixed;
+    }
+
+    /* Subtle misty gradient over forest trees */
+    .mist-overlay {
+      background-image: linear-gradient(180deg, rgba(223, 236, 227, 0.15) 0%, rgba(223, 236, 227, 0.65) 82%, #dfece3 100%);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #dfece3;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #8ab49f;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #5e8c76;
+    }
+
+    /* Soft frosted card styling for pastel theme */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(42, 77, 63, 0.18);
+    }
+
+    .glass-card:hover {
+      border-color: rgba(42, 77, 63, 0.38);
+      background: rgba(255, 255, 255, 0.88);
+    }
+
+    /* Timeline Center Line */
+    .timeline-line {
+      background: linear-gradient(to bottom, transparent, #6d9e87 8%, #2a4d3f 50%, #6d9e87 92%, transparent);
+    }
+
+    /* Modal Fade */
+    .modal-enter {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.96); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-forest-600 selection:text-white min-h-screen flex flex-col">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-40 border-b border-forest-700/15 bg-[#dfece3]/85 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-9 h-9 rounded-full bg-forest-700 border border-forest-600/40 flex items-center justify-center text-forest-100 group-hover:bg-forest-800 transition">
+          <i class="fa-solid fa-leaf"></i>
+        </div>
+        <div>
+          <span class="font-serif text-lg tracking-wide text-forest-900 block leading-none font-semibold">Eco-Directory</span>
+          <span class="text-[10px] uppercase tracking-[0.2em] text-forest-600 font-medium">India Conservation Map</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-forest-800">
+        <a href="#timeline" class="hover:text-forest-600 transition">Timeline</a>
+        <a href="#hub-map" class="hover:text-forest-600 transition">Map</a>
+      </nav>
+
+      <a href="#hub-map" class="px-4 py-2 rounded-full text-xs font-semibold bg-forest-700 hover:bg-forest-800 text-forest-100 transition shadow-sm">
+        View Map <i class="fa-solid fa-arrow-right ml-1.5 text-[10px]"></i>
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero Section with Faded Pastel Forest Trees Backdrop -->
+  <section class="relative overflow-hidden border-b border-forest-700/15">
+    <!-- Subtle SVG Faded Forest Trees Silhouette -->
+    <div class="absolute inset-0 opacity-45 pointer-events-none flex items-end justify-center overflow-hidden">
+      <svg viewBox="0 0 1440 320" class="w-full h-full object-cover" preserveAspectRatio="xMidYMax slice">
+        <!-- Rolling forest hills -->
+        <path fill="#b7d4c5" d="M0,256L48,229.3C96,203,192,149,288,154.7C384,160,480,224,576,218.7C672,213,768,139,864,128C960,117,1056,171,1152,197.3C1248,224,1344,224,1392,224L1440,224L1440,320L0,320Z"></path>
+        <!-- Pine tree silhouettes -->
+        <g fill="#7fa892">
+          <polygon points="40,255 68,175 96,255" />
+          <polygon points="80,250 105,180 130,250" />
+          <polygon points="110,255 140,165 170,255" />
+          <polygon points="150,255 172,195 194,255" />
+          <polygon points="260,260 290,170 320,260" />
+          <polygon points="300,260 325,190 350,260" />
+          <polygon points="480,250 510,160 540,250" />
+          <polygon points="525,255 552,185 579,255" />
+          <polygon points="860,245 892,150 924,245" />
+          <polygon points="910,250 938,175 966,250" />
+          <polygon points="1110,250 1142,160 1174,250" />
+          <polygon points="1155,255 1185,180 1215,255" />
+          <polygon points="1290,260 1325,165 1360,260" />
+          <polygon points="1340,260 1370,190 1400,260" />
+        </g>
+        <path fill="#9bc4ae" d="M0,288L60,266.7C120,245,240,203,360,208C480,213,600,267,720,256C840,245,960,171,1080,165.3C1200,160,1320,224,1380,256L1440,288L1440,320L0,320Z"></path>
+      </svg>
+    </div>
+    <div class="absolute inset-0 mist-overlay pointer-events-none"></div>
+
+    <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-24 text-center">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/70 border border-forest-700/20 text-forest-800 text-xs font-medium tracking-wider uppercase mb-6">
+        <span class="w-1.5 h-1.5 rounded-full bg-forest-600"></span>
+        Eco-Directory • India
+      </div>
+
+      <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-semibold text-forest-900 tracking-tight leading-tight mb-6">
+        Eco-Directory: India's<br class="hidden sm:block" />
+        <span class="italic text-forest-700 font-normal">Conservation Timeline &amp; Hub Map</span>
+      </h1>
+
+      <p class="max-w-2xl mx-auto text-forest-800 text-base sm:text-lg leading-relaxed mb-10 font-normal">
+        India's environmental milestones, protected forest corridors, Ramsar wetlands, and recycling &amp; renewable energy hubs.
+      </p>
+
+      <!-- Quick Stats Bar -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 max-w-3xl mx-auto">
+        <div class="glass-card rounded-xl p-4 text-center">
+          <div class="font-serif text-2xl sm:text-3xl text-forest-900 font-semibold">1972</div>
+          <div class="text-xs text-forest-700 mt-1 uppercase tracking-wider">Wildlife Act</div>
+        </div>
+        <div class="glass-card rounded-xl p-4 text-center">
+          <div class="font-serif text-2xl sm:text-3xl text-forest-900 font-semibold">10</div>
+          <div class="text-xs text-forest-700 mt-1 uppercase tracking-wider">Milestones</div>
+        </div>
+        <div class="glass-card rounded-xl p-4 text-center">
+          <div class="font-serif text-2xl sm:text-3xl text-forest-900 font-semibold">25+</div>
+          <div class="text-xs text-forest-700 mt-1 uppercase tracking-wider">Mapped Hubs</div>
+        </div>
+        <div class="glass-card rounded-xl p-4 text-center">
+          <div class="font-serif text-2xl sm:text-3xl text-forest-900 font-semibold">5</div>
+          <div class="text-xs text-forest-700 mt-1 uppercase tracking-wider">Categories</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Conservation Timeline Section -->
+  <main class="flex-grow">
+    <section id="timeline" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs uppercase tracking-[0.22em] text-forest-700 font-semibold">Timeline</span>
+        <h2 class="font-serif text-3xl sm:text-4xl text-forest-900 mt-2 mb-4">India's Environmental Milestones &amp; Protected Corridors</h2>
+        <p class="text-sm sm:text-base text-forest-800/85 font-normal">
+          Filter by category or click any card to view connected map locations.
+        </p>
+      </div>
+
+      <!-- Interactive Timeline Filter Pills -->
+      <div class="flex flex-wrap justify-center gap-2 mb-14" id="timeline-filters">
+        <button data-filter="all" class="timeline-filter-btn active px-4 py-2 rounded-full text-xs font-medium transition border border-forest-700 bg-forest-700 text-white shadow-sm">
+          All Milestones (10)
+        </button>
+        <button data-filter="forests" class="timeline-filter-btn px-4 py-2 rounded-full text-xs font-medium transition border border-forest-700/25 bg-white/70 text-forest-800 hover:bg-white">
+          <i class="fa-solid fa-tree mr-1.5 text-emerald-700"></i>Wildlife &amp; Forests
+        </button>
+        <button data-filter="wetlands" class="timeline-filter-btn px-4 py-2 rounded-full text-xs font-medium transition border border-forest-700/25 bg-white/70 text-forest-800 hover:bg-white">
+          <i class="fa-solid fa-water mr-1.5 text-sky-700"></i>Wetlands &amp; Policy
+        </button>
+        <button data-filter="energy" class="timeline-filter-btn px-4 py-2 rounded-full text-xs font-medium transition border border-forest-700/25 bg-white/70 text-forest-800 hover:bg-white">
+          <i class="fa-solid fa-solar-panel mr-1.5 text-amber-700"></i>Energy &amp; Waste
+        </button>
+      </div>
+
+      <!-- Vertical Timeline Container -->
+      <div class="relative">
+        <!-- Vertical Line (Left on mobile, center on desktop) -->
+        <div class="absolute left-5 md:left-1/2 top-0 bottom-0 w-0.5 md:-translate-x-1/2 timeline-line"></div>
+
+        <!-- Timeline Items injected by JS -->
+        <div id="timeline-container" class="space-y-10 md:space-y-12"></div>
+      </div>
+    </section>
+
+    <!-- Proper India Sustainability & Eco-Directory Map Section -->
+    <section id="hub-map" class="border-t border-forest-700/15 bg-[#d3e4d8]/65 py-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="text-xs uppercase tracking-[0.22em] text-forest-700 font-semibold">Hub Directory</span>
+          <h2 class="font-serif text-3xl sm:text-4xl text-forest-900 mt-2 mb-3">India's Eco-Directory Hubs</h2>
+          <p class="text-sm text-forest-800/85">Explore the recycling centers, nurseries, forests, waste facilities, and solar parks across India.</p>
+        </div>
+
+        <!-- Search & Category Filter Controls -->
+        <div class="flex flex-col md:flex-row items-center justify-between gap-4 mb-8">
+          <div class="relative w-full md:w-80">
+            <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-forest-600 text-xs"></i>
+            <input 
+              type="text" 
+              id="hub-search" 
+              placeholder="Search hub, city, or state..." 
+              class="w-full pl-10 pr-4 py-2.5 rounded-full bg-white/80 border border-forest-700/20 text-sm text-forest-900 placeholder-forest-600/70 focus:outline-none focus:border-forest-600 shadow-sm"
+            />
+          </div>
+
+          <div class="flex flex-wrap justify-center gap-2" id="hub-filters">
+            <button data-hub-filter="all" class="hub-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium transition border border-forest-700 bg-forest-700 text-white shadow-sm">
+              All Hubs
+            </button>
+            <button data-hub-filter="recycling" class="hub-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium transition border border-forest-700/25 bg-white/75 text-forest-800 hover:bg-white">
+              <i class="fa-solid fa-recycle mr-1 text-sky-700"></i>Recycling
+            </button>
+            <button data-hub-filter="nursery" class="hub-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium transition border border-forest-700/25 bg-white/75 text-forest-800 hover:bg-white">
+              <i class="fa-solid fa-seedling mr-1 text-rose-700"></i>Nurseries
+            </button>
+            <button data-hub-filter="forest" class="hub-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium transition border border-forest-700/25 bg-white/75 text-forest-800 hover:bg-white">
+              <i class="fa-solid fa-tree mr-1 text-emerald-700"></i>Forests &amp; Wetlands
+            </button>
+            <button data-hub-filter="waste" class="hub-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium transition border border-forest-700/25 bg-white/75 text-forest-800 hover:bg-white">
+              <i class="fa-solid fa-dumpster mr-1 text-amber-900"></i>Waste &amp; Bio-CNG
+            </button>
+            <button data-hub-filter="energy" class="hub-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium transition border border-forest-700/25 bg-white/75 text-forest-800 hover:bg-white">
+              <i class="fa-solid fa-solar-panel mr-1 text-amber-600"></i>Clean Energy
+            </button>
+          </div>
+        </div>
+
+        <!-- Improved Hub Cards Grid -->
+        <div id="hub-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        <p id="hub-empty" class="hidden text-center text-sm text-forest-700 py-10">No hubs match your search.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Milestone Detail Modal -->
+  <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-forest-950/50 backdrop-blur-sm">
+    <div class="glass-card modal-enter w-full max-w-lg rounded-2xl p-6 sm:p-8 relative shadow-2xl border border-forest-700/25 bg-white/95">
+      <button id="close-modal" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-forest-100 hover:bg-forest-200 text-forest-800 flex items-center justify-center transition">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div id="modal-year" class="inline-block px-3 py-1 rounded-full bg-forest-700 text-white text-xs font-semibold tracking-wider mb-3"></div>
+      <h3 id="modal-title" class="font-serif text-2xl sm:text-3xl text-forest-900 mb-3"></h3>
+      <p id="modal-impact" class="text-forest-800 text-sm sm:text-base leading-relaxed mb-5"></p>
+      <div class="border-t border-forest-700/15 pt-4">
+        <span class="text-[11px] uppercase tracking-widest text-forest-600 font-semibold block mb-2">Connected Locations on Map</span>
+        <div id="modal-locations" class="flex flex-wrap gap-2"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Copyright Footer -->
+  <footer class="border-t border-forest-700/15 bg-[#c9ddd0] py-10 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-full bg-forest-700 flex items-center justify-center text-white">
+          <i class="fa-solid fa-seedling text-sm"></i>
+        </div>
+        <div>
+          <p class="text-sm font-serif font-semibold text-forest-900">Eco-Directory</p>
+          <p class="text-xs text-forest-700">India's Environmental, Recycling, &amp; Green Energy Hubs</p>
+        </div>
+      </div>
+
+      <div class="text-xs text-forest-800 space-y-1 sm:text-right">
+        <p>&copy; <span id="current-year">2026</span> Eco-Directory. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Script -->
+  <script>
+    // Set current year dynamically
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+
+    // 1. Timeline Data (exact milestones from user prompt)
+    const milestones = [
+      {
+        year: "1972",
+        title: "Wildlife Protection Act",
+        impact: "Established legal protection for wildlife habitats across India, including Gir National Park (Gujarat) and Kaziranga National Park (Assam).",
+        category: "forests",
+        locations: ["Gir National Park (Gujarat)", "Kaziranga National Park (Assam)"],
+        icon: "fa-paw"
+      },
+      {
+        year: "1973",
+        title: "Project Tiger",
+        impact: "Launched at Jim Corbett National Park (Uttarakhand), creating a nationwide network of protected tiger reserves and forest corridors.",
+        category: "forests",
+        locations: ["Jim Corbett National Park (Uttarakhand)"],
+        icon: "fa-tree"
+      },
+      {
+        year: "1981",
+        title: "First Ramsar Wetlands",
+        impact: "Chilika Lake (Odisha) was designated among India's first Wetlands of International Importance to protect migratory bird habitats.",
+        category: "wetlands",
+        locations: ["Chilika Lake Wetland (Odisha)"],
+        icon: "fa-dove"
+      },
+      {
+        year: "1986",
+        title: "Environment Protection Act",
+        impact: "Enacted umbrella environmental legislation to regulate industrial pollution, hazardous waste, and ecologically sensitive zones.",
+        category: "wetlands",
+        locations: ["Nationwide Legal Framework"],
+        icon: "fa-scale-balanced"
+      },
+      {
+        year: "1987–1989",
+        title: "Sundarbans & Nilgiri Biosphere Reserves",
+        impact: "Protected the world's largest mangrove forest delta in West Bengal and key Western Ghats ecosystems in Tamil Nadu and Kerala.",
+        category: "forests",
+        locations: ["Sundarbans Biosphere Reserve (WB)", "Nilgiri / Ooty (TN & Kerala)"],
+        icon: "fa-leaf"
+      },
+      {
+        year: "2002",
+        title: "Biological Diversity Act & Vembanad Listing",
+        impact: "Strengthened local biodiversity conservation and recognized Vembanad-Kol Wetland (Kerala) as a Ramsar site.",
+        category: "wetlands",
+        locations: ["Vembanad Lake & Kumarakom (Kerala)"],
+        icon: "fa-water"
+      },
+      {
+        year: "2010–2011",
+        title: "National Solar Mission & Aravalli Restoration",
+        impact: "Accelerated large-scale solar parks (Bhadla, Pavagada) alongside urban forest revival at Aravalli Biodiversity Park in Gurugram.",
+        category: "energy",
+        locations: ["Bhadla Solar Park (Jodhpur)", "Pavagada Solar Park (Tumakuru)", "Aravalli Biodiversity Park (Gurugram)"],
+        icon: "fa-solar-panel"
+      },
+      {
+        year: "2016",
+        title: "Solid Waste & E-Waste Rules",
+        impact: "Mandated waste segregation across cities and introduced Extended Producer Responsibility (EPR) for certified e-waste recyclers.",
+        category: "energy",
+        locations: ["Namo eWaste (Faridabad)", "Attero Recycling (Roorkee)", "Saahas Zero Waste (Bengaluru)"],
+        icon: "fa-recycle"
+      },
+      {
+        year: "2021",
+        title: "Sultanpur Ramsar Designation",
+        impact: "Recognized Gurugram's Sultanpur National Park as a Wetland of International Importance, safeguarding NCR's urban wetlands.",
+        category: "wetlands",
+        locations: ["Sultanpur National Park (Haryana)"],
+        icon: "fa-feather"
+      },
+      {
+        year: "2022–2026",
+        title: "Bio-CNG & Mega Solar Expansion",
+        impact: "Scaled waste-to-energy hubs like Indore's Bio-CNG plant alongside major renewable parks in Rajasthan, Karnataka, and Kutch.",
+        category: "energy",
+        locations: ["Indore Bio-CNG Plant (MP)", "Khavda Renewable Energy Park (Kutch)", "Bhadla Solar Park"],
+        icon: "fa-bolt"
+      }
+    ];
+
+    // Render Timeline
+    const timelineContainer = document.getElementById('timeline-container');
+    function renderTimeline(filter = 'all') {
+      const filtered = filter === 'all' ? milestones : milestones.filter(m => m.category === filter);
+      timelineContainer.innerHTML = filtered.map((item, idx) => {
+        const isEven = idx % 2 === 0;
+        return `
+          <div class="relative flex flex-col md:flex-row items-start md:items-center ${isEven ? 'md:flex-row-reverse' : ''}">
+            <!-- Spacer for opposite side on desktop -->
+            <div class="hidden md:block md:w-1/2"></div>
+
+            <!-- Timeline Dot -->
+            <div class="absolute left-5 md:left-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-forest-700 border-2 border-[#dfece3] flex items-center justify-center text-white z-10 shadow-md">
+              <i class="fa-solid ${item.icon} text-xs"></i>
+            </div>
+
+            <!-- Card -->
+            <div class="pl-14 md:pl-0 w-full md:w-1/2 ${isEven ? 'md:pr-12' : 'md:pl-12'}">
+              <div 
+                onclick='openModal(${JSON.stringify(item).replace(/'/g, "&#39;")})'
+                class="glass-card rounded-2xl p-6 cursor-pointer transition-all duration-300 hover:-translate-y-1 shadow-sm group"
+              >
+                <div class="flex items-center justify-between gap-2 mb-2.5">
+                  <span class="px-3 py-1 rounded-full bg-forest-700 text-white text-xs font-semibold tracking-wider">
+                    ${item.year}
+                  </span>
+                  <span class="text-[11px] text-forest-700 group-hover:text-forest-900 transition flex items-center gap-1">
+                    Details <i class="fa-solid fa-up-right-from-square text-[9px]"></i>
+                  </span>
+                </div>
+                <h3 class="font-serif text-xl sm:text-2xl text-forest-900 mb-2 font-semibold">
+                  ${item.title}
+                </h3>
+                <p class="text-sm text-forest-800/90 leading-relaxed mb-4">
+                  ${item.impact}
+                </p>
+                <div class="flex flex-wrap gap-1.5">
+                  ${item.locations.map(loc => `
+                    <span class="text-[11px] px-2.5 py-0.5 rounded-md bg-[#dfece3] border border-forest-700/15 text-forest-800">
+                      <i class="fa-solid fa-location-dot mr-1 text-forest-600 text-[9px]"></i>${loc}
+                    </span>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Timeline Filter Buttons
+    document.querySelectorAll('.timeline-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.timeline-filter-btn').forEach(b => {
+          b.classList.remove('bg-forest-700', 'text-white', 'border-forest-700', 'shadow-sm');
+          b.classList.add('bg-white/70', 'text-forest-800', 'border-forest-700/25');
+        });
+        btn.classList.add('bg-forest-700', 'text-white', 'border-forest-700', 'shadow-sm');
+        btn.classList.remove('bg-white/70', 'text-forest-800', 'border-forest-700/25');
+        renderTimeline(btn.dataset.filter);
+      });
+    });
+
+    // Modal Logic
+    const modal = document.getElementById('detail-modal');
+    const closeModalBtn = document.getElementById('close-modal');
+
+    function openModal(item) {
+      document.getElementById('modal-year').textContent = item.year;
+      document.getElementById('modal-title').textContent = item.title;
+      document.getElementById('modal-impact').textContent = item.impact;
+      document.getElementById('modal-locations').innerHTML = item.locations.map(loc => `
+        <span class="px-3 py-1 rounded-lg bg-[#dfece3] border border-forest-700/20 text-forest-800 text-xs">
+          <i class="fa-solid fa-location-dot mr-1.5 text-forest-600"></i>${loc}
+        </span>
+      `).join('');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    closeModalBtn.addEventListener('click', () => {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    });
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    });
+
+    // Initial Render
+    renderTimeline();
+
+    // 2. Eco-Directory Hubs Data (from India Sustainability & Eco-Directory Map)
+    const hubs = [
+      // Recycling & E-Waste Hubs
+      { name: "Namo eWaste", location: "Faridabad, Haryana", category: "recycling", type: "Recycling & E-Waste", icon: "fa-recycle", badge: "bg-sky-100 text-sky-800 border-sky-200" },
+      { name: "Attero Recycling", location: "Roorkee, Uttarakhand", category: "recycling", type: "Recycling & E-Waste", icon: "fa-recycle", badge: "bg-sky-100 text-sky-800 border-sky-200" },
+      { name: "Ramky E-Waste Recycling", location: "Hyderabad, Telangana", category: "recycling", type: "Recycling & E-Waste", icon: "fa-recycle", badge: "bg-sky-100 text-sky-800 border-sky-200" },
+      { name: "Saahas Zero Waste", location: "Bengaluru, Karnataka", category: "recycling", type: "Recycling & E-Waste", icon: "fa-recycle", badge: "bg-sky-100 text-sky-800 border-sky-200" },
+      { name: "E-Parisaraa Recycling", location: "Bengaluru, Karnataka", category: "recycling", type: "Recycling & E-Waste", icon: "fa-recycle", badge: "bg-sky-100 text-sky-800 border-sky-200" },
+
+      // Native Plant Nurseries & Botanical Centers
+      { name: "Sunder Nursery", location: "Delhi", category: "nursery", type: "Nursery & Botanical", icon: "fa-seedling", badge: "bg-rose-100 text-rose-800 border-rose-200" },
+      { name: "Tau Devi Lal Nursery", location: "Gurugram, Haryana", category: "nursery", type: "Nursery & Botanical", icon: "fa-seedling", badge: "bg-rose-100 text-rose-800 border-rose-200" },
+      { name: "AJC Bose Botanic Garden", location: "Kolkata, West Bengal", category: "nursery", type: "Nursery & Botanical", icon: "fa-seedling", badge: "bg-rose-100 text-rose-800 border-rose-200" },
+      { name: "Lalbagh Botanical Nursery", location: "Bengaluru, Karnataka", category: "nursery", type: "Nursery & Botanical", icon: "fa-seedling", badge: "bg-rose-100 text-rose-800 border-rose-200" },
+      { name: "Government Botanical Garden", location: "Ooty, Tamil Nadu", category: "nursery", type: "Nursery & Botanical", icon: "fa-seedling", badge: "bg-rose-100 text-rose-800 border-rose-200" },
+
+      // Forests, National Parks & Water Bodies
+      { name: "Sultanpur National Park", location: "Gurugram, Haryana", category: "forest", type: "Forest & Wetland", icon: "fa-tree", badge: "bg-emerald-100 text-emerald-800 border-emerald-200" },
+      { name: "Aravalli Biodiversity Park", location: "Gurugram, Haryana", category: "forest", type: "Forest & Wetland", icon: "fa-tree", badge: "bg-emerald-100 text-emerald-800 border-emerald-200" },
+      { name: "Jim Corbett National Park", location: "Uttarakhand", category: "forest", type: "Forest & Wetland", icon: "fa-tree", badge: "bg-emerald-100 text-emerald-800 border-emerald-200" },
+      { name: "Kaziranga National Park", location: "Assam", category: "forest", type: "Forest & Wetland", icon: "fa-tree", badge: "bg-emerald-100 text-emerald-800 border-emerald-200" },
+      { name: "Gir National Park", location: "Gujarat", category: "forest", type: "Forest & Wetland", icon: "fa-tree", badge: "bg-emerald-100 text-emerald-800 border-emerald-200" },
+      { name: "Sundarbans Biosphere Reserve", location: "West Bengal", category: "forest", type: "Forest & Wetland", icon: "fa-tree", badge: "bg-emerald-100 text-emerald-800 border-emerald-200" },
+      { name: "Chilika Lake Wetland", location: "Odisha", category: "forest", type: "Forest & Wetland", icon: "fa-water", badge: "bg-emerald-100 text-emerald-800 border-emerald-200" },
+      { name: "Sanjay Gandhi National Park", location: "Mumbai, Maharashtra", category: "forest", type: "Forest & Wetland", icon: "fa-tree", badge: "bg-emerald-100 text-emerald-800 border-emerald-200" },
+      { name: "Vembanad Lake & Kumarakom", location: "Kerala", category: "forest", type: "Forest & Wetland", icon: "fa-water", badge: "bg-emerald-100 text-emerald-800 border-emerald-200" },
+
+      // Waste Management & Bio-CNG Sites
+      { name: "Bandhwari Waste Plant", location: "Gurugram, Haryana", category: "waste", type: "Waste & Bio-CNG", icon: "fa-dumpster", badge: "bg-stone-200 text-stone-800 border-stone-300" },
+      { name: "Indore Bio-CNG Plant", location: "Indore, Madhya Pradesh", category: "waste", type: "Waste & Bio-CNG", icon: "fa-fire-flame-simple", badge: "bg-stone-200 text-stone-800 border-stone-300" },
+      { name: "Deonar Waste Facility", location: "Mumbai, Maharashtra", category: "waste", type: "Waste & Bio-CNG", icon: "fa-dumpster", badge: "bg-stone-200 text-stone-800 border-stone-300" },
+      { name: "Perungudi Waste Remediation", location: "Chennai, Tamil Nadu", category: "waste", type: "Waste & Bio-CNG", icon: "fa-dumpster", badge: "bg-stone-200 text-stone-800 border-stone-300" },
+
+      // Clean Energy & Solar Parks
+      { name: "National Institute of Solar Energy", location: "Gurugram, Haryana", category: "energy", type: "Clean Energy & Solar", icon: "fa-solar-panel", badge: "bg-amber-100 text-amber-800 border-amber-200" },
+      { name: "Bhadla Solar Park", location: "Jodhpur, Rajasthan", category: "energy", type: "Clean Energy & Solar", icon: "fa-solar-panel", badge: "bg-amber-100 text-amber-800 border-amber-200" },
+      { name: "Khavda Renewable Energy Park", location: "Kutch, Gujarat", category: "energy", type: "Clean Energy & Solar", icon: "fa-solar-panel", badge: "bg-amber-100 text-amber-800 border-amber-200" },
+      { name: "Pavagada Solar Park", location: "Tumakuru, Karnataka", category: "energy", type: "Clean Energy & Solar", icon: "fa-solar-panel", badge: "bg-amber-100 text-amber-800 border-amber-200" }
+    ];
+
+    const hubGrid = document.getElementById('hub-grid');
+    const hubEmpty = document.getElementById('hub-empty');
+    const hubSearch = document.getElementById('hub-search');
+    let currentHubFilter = 'all';
+
+    function renderHubs() {
+      const query = hubSearch.value.trim().toLowerCase();
+      const filtered = hubs.filter(h => {
+        const matchesCat = currentHubFilter === 'all' || h.category === currentHubFilter;
+        const matchesQuery = h.name.toLowerCase().includes(query) || h.location.toLowerCase().includes(query) || h.type.toLowerCase().includes(query);
+        return matchesCat && matchesQuery;
+      });
+
+      if (filtered.length === 0) {
+        hubGrid.innerHTML = '';
+        hubEmpty.classList.remove('hidden');
+        return;
+      }
+
+      hubEmpty.classList.add('hidden');
+      hubGrid.innerHTML = filtered.map(h => `
+        <div class="glass-card rounded-2xl p-5 flex items-start gap-4 transition-all duration-200 hover:-translate-y-0.5 shadow-sm">
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 border ${h.badge}">
+            <i class="fa-solid ${h.icon} text-sm"></i>
+          </div>
+          <div class="min-w-0">
+            <span class="inline-block text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full border ${h.badge} mb-1.5">
+              ${h.type}
+            </span>
+            <h3 class="font-serif text-base font-semibold text-forest-900 leading-snug">${h.name}</h3>
+            <p class="text-xs text-forest-700 mt-1 flex items-center gap-1.5">
+              <i class="fa-solid fa-location-dot text-forest-500 text-[10px]"></i>${h.location}
+            </p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    document.querySelectorAll('.hub-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.hub-filter-btn').forEach(b => {
+          b.classList.remove('bg-forest-700', 'text-white', 'border-forest-700', 'shadow-sm');
+          b.classList.add('bg-white/75', 'text-forest-800', 'border-forest-700/25');
+        });
+        btn.classList.add('bg-forest-700', 'text-white', 'border-forest-700', 'shadow-sm');
+        btn.classList.remove('bg-white/75', 'text-forest-800', 'border-forest-700/25');
+        currentHubFilter = btn.dataset.hubFilter;
+        renderHubs();
+      });
+    });
+
+    hubSearch.addEventListener('input', renderHubs);
+    renderHubs();
+  </script>
+</body>
+</html>

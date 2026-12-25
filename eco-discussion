@@ -1,0 +1,1355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eco vibes — Eco-Community Forum</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Fraunces', 'serif'],
+                    },
+                    colors: {
+                        cream: {
+                            DEFAULT: '#FBF8F1',
+                            warm: '#F5EFE1',
+                            soft: '#FDFBF7',
+                        },
+                        sage: {
+                            50: '#F4F7F4',
+                            100: '#E5EDE5',
+                            200: '#CBDACA',
+                            300: '#A6BFA5',
+                            400: '#7D9E7B',
+                            500: '#5D805B',
+                            600: '#496647',
+                            700: '#3B523A',
+                            800: '#314230',
+                            900: '#273526',
+                        },
+                        earth: {
+                            100: '#EDE6DB',
+                            200: '#DDD1BD',
+                            500: '#8F7A61',
+                            700: '#5E4F3D',
+                            800: '#473B2D',
+                            900: '#33291F',
+                        },
+                        terracotta: {
+                            50: '#FCF3EE',
+                            100: '#F6E1D5',
+                            200: '#EAC2AC',
+                            600: '#B55D3A',
+                            700: '#96492B',
+                        }
+                    },
+                    boxShadow: {
+                        soft: '0 4px 20px -2px rgba(49, 66, 48, 0.06), 0 2px 6px -1px rgba(49, 66, 48, 0.04)',
+                        card: '0 12px 32px -4px rgba(49, 66, 48, 0.12), 0 4px 12px -2px rgba(49, 66, 48, 0.06)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FBF8F1;
+            color: #273526;
+        }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #F5EFE1; }
+        ::-webkit-scrollbar-thumb { background: #CBDACA; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #A6BFA5; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-sage-200 selection:text-sage-900">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-30 bg-cream/90 backdrop-blur-md border-b border-sage-200/70">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-3">
+            <!-- Brand -->
+            <button onclick="switchTab('discussions'); closeThreadDetail();" class="flex items-center gap-2.5 shrink-0 text-left cursor-pointer">
+                <div class="w-9 h-9 rounded-2xl bg-sage-700 text-cream flex items-center justify-center shadow-sm">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 21c-4.5-3-7-7-7-11a7 7 0 0114 0c0 4-2.5 8-7 11z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 21V9"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="font-serif text-lg sm:text-xl font-bold text-sage-900 leading-none tracking-tight">Eco vibes</h1>
+                    <p class="text-[10px] font-medium text-earth-500 tracking-wide uppercase mt-0.5 hidden sm:block">Community Forum</p>
+                </div>
+            </button>
+
+            <!-- Navigation Tabs -->
+            <nav class="flex items-center gap-1 bg-sage-100/80 p-1 rounded-2xl border border-sage-200/60">
+                <button id="tab-discussions" onclick="switchTab('discussions')" class="px-3 sm:px-4 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer">
+                    Discussions
+                </button>
+                <button id="tab-winners" onclick="switchTab('winners')" class="px-3 sm:px-4 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer">
+                    Winners Board
+                </button>
+            </nav>
+
+            <!-- Right Controls (Sticky Notes toggle, Owner Tools, User Badge, Sign Out) -->
+            <div id="header-controls" class="flex items-center gap-1.5 sm:gap-2 shrink-0"></div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+
+        <!-- Official Announcements Section (Guests see latest 1) -->
+        <section class="bg-white rounded-3xl p-5 sm:p-6 shadow-soft border border-sage-200/70">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-8 h-8 rounded-xl bg-earth-100 text-earth-700 flex items-center justify-center">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"/>
+                        </svg>
+                    </span>
+                    <div>
+                        <h2 class="font-serif text-lg font-bold text-sage-900">Official Announcements</h2>
+                        <p class="text-[11px] text-earth-500">Published exclusively by Alia B. (Owner)</p>
+                    </div>
+                </div>
+                <button id="btn-new-announcement" onclick="openAnnouncementModal()" class="hidden px-3.5 py-2 rounded-xl bg-sage-700 hover:bg-sage-800 text-cream text-xs font-semibold shadow-sm transition-colors cursor-pointer">
+                    + New Announcement
+                </button>
+            </div>
+            <div id="announcements-container" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+        </section>
+
+        <!-- TAB 1: DISCUSSIONS -->
+        <section id="view-discussions" class="space-y-6">
+
+            <!-- GUEST VIEW (Not Signed In): Latest 3-4 Comments + Frosted Glass Blur Overlay -->
+            <div id="guest-discussions-view" class="hidden">
+                <div class="relative rounded-3xl overflow-hidden border border-sage-200/80 bg-white shadow-soft min-h-[430px]">
+                    <!-- Preview Content Behind Blur -->
+                    <div class="p-5 sm:p-6 space-y-3.5 select-none pointer-events-none">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-serif text-lg font-bold text-sage-900">Latest Community Comments</h3>
+                            <span class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-sage-100 text-sage-700">Preview</span>
+                        </div>
+                        <div id="guest-preview-comments" class="space-y-3"></div>
+                    </div>
+
+                    <!-- Frosted Glass Blur Overlay with Sign-In / Owner Entry Card -->
+                    <div class="absolute inset-0 backdrop-blur-md bg-cream/65 flex items-center justify-center p-4 sm:p-6 z-10">
+                        <div class="w-full max-w-md bg-white/95 rounded-3xl p-6 sm:p-7 shadow-card border border-sage-200/90 text-center">
+                            <div class="w-12 h-12 mx-auto mb-3 rounded-2xl bg-sage-100 text-sage-700 flex items-center justify-center">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                                </svg>
+                            </div>
+                            <h3 class="font-serif text-2xl font-bold text-sage-900 mb-1">Join Eco vibes</h3>
+                            <p class="text-xs text-earth-700 mb-4 leading-relaxed">Sign in with your Eco-Nickname and a 4-digit PIN to browse separate discussion threads, post comments & replies, and access your private Sticky Notes.</p>
+
+                            <div id="guest-signin-error" class="hidden mb-3 p-2.5 rounded-xl bg-red-50 border border-red-200 text-red-800 text-xs font-medium text-left"></div>
+
+                            <form id="guest-signin-form" class="space-y-2.5 text-left">
+                                <input id="guest-signin-nickname" type="text" maxlength="24" placeholder="Eco-Nickname (e.g., GreenFern)" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-sage-200 text-sm text-sage-900 placeholder:text-earth-500/70 focus:outline-none focus:ring-2 focus:ring-sage-500">
+                                <input id="guest-signin-pin" type="password" inputmode="numeric" maxlength="4" placeholder="4-Digit PIN" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-sage-200 text-sm tracking-[0.25em] font-semibold text-sage-900 placeholder:tracking-normal placeholder:font-normal placeholder:text-earth-500/70 focus:outline-none focus:ring-2 focus:ring-sage-500">
+                                <button type="submit" class="w-full py-2.5 rounded-xl bg-sage-700 hover:bg-sage-800 text-cream text-sm font-semibold shadow-sm transition-colors cursor-pointer">
+                                    Sign In / Create Account
+                                </button>
+                            </form>
+
+                            <div class="mt-4 pt-3.5 border-t border-sage-100 flex items-center justify-center">
+                                <button onclick="openOwnerModal()" class="text-xs font-semibold text-earth-700 hover:text-sage-900 underline underline-offset-2 cursor-pointer">
+                                    Owner Entry (Alia B.)
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AUTHENTICATED VIEW (Signed-In User & Owner) -->
+            <div id="auth-discussions-view" class="hidden space-y-5">
+
+                <!-- THREADS LIST VIEW -->
+                <div id="threads-list-view" class="space-y-5">
+                    <!-- Search Bar + Create Thread Button -->
+                    <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
+                        <div class="relative flex-1">
+                            <svg class="w-4 h-4 text-sage-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+                            </svg>
+                            <input id="thread-search-input" type="text" oninput="renderThreadsList()" placeholder="Search discussion threads by title or description..." class="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-white border border-sage-200 text-sm text-sage-900 shadow-sm focus:outline-none focus:ring-2 focus:ring-sage-500">
+                        </div>
+                        <button id="btn-new-thread" onclick="openThreadModal()" class="hidden px-4 py-2.5 rounded-2xl bg-sage-700 hover:bg-sage-800 text-cream text-xs sm:text-sm font-semibold shadow-sm transition-colors cursor-pointer shrink-0">
+                            + New Thread
+                        </button>
+                    </div>
+
+                    <!-- Winner Privilege Banner / Create Next Discussion Thread -->
+                    <div id="winner-create-banner" class="hidden bg-amber-50/90 rounded-3xl p-4 sm:p-5 border border-amber-200 shadow-soft flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <span class="text-2xl">🏆</span>
+                            <div>
+                                <h3 class="font-serif text-base font-bold text-amber-900">Create Next Discussion Thread Unlocked!</h3>
+                                <p class="text-[11px] text-amber-800/80">You won <strong>Most Informative Content</strong> on a previous thread. Start the next eco topic!</p>
+                            </div>
+                        </div>
+                        <button onclick="openThreadModal()" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold transition-colors cursor-pointer shrink-0">
+                            Create Next Discussion Thread
+                        </button>
+                    </div>
+
+                    <!-- Threads Grid -->
+                    <div id="threads-container" class="grid grid-cols-1 gap-4"></div>
+                </div>
+
+                <!-- DEDICATED THREAD DETAIL VIEW -->
+                <div id="thread-detail-view" class="hidden space-y-5">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <button onclick="closeThreadDetail()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white border border-sage-200 hover:bg-sage-50 text-sage-800 text-xs font-semibold shadow-sm transition-colors cursor-pointer">
+                            &larr; Back to All Threads
+                        </button>
+                        <div id="thread-detail-owner-actions" class="flex items-center gap-2"></div>
+                    </div>
+
+                    <!-- Thread Header Card -->
+                    <div id="thread-detail-header" class="bg-white rounded-3xl p-5 sm:p-6 shadow-soft border border-sage-200/70"></div>
+
+                    <!-- Comments Card -->
+                    <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-soft border border-sage-200/70 space-y-5">
+                        <div class="flex items-center justify-between border-b border-sage-100 pb-3">
+                            <h3 class="font-serif text-lg font-bold text-sage-900">Thread Discussion</h3>
+                            <span id="thread-detail-comment-count" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-sage-100 text-sage-800">0 comments</span>
+                        </div>
+
+                        <div id="thread-comments-list" class="space-y-3.5"></div>
+
+                        <!-- Comment Composer for Active Thread -->
+                        <form id="thread-comment-form" onsubmit="submitComment(event)" class="pt-4 border-t border-sage-100 space-y-2">
+                            <label class="block text-xs font-semibold text-sage-800">Add a comment to this thread <span class="font-normal text-earth-500">(open to Owner &amp; all signed-in writers)</span></label>
+                            <div id="thread-comment-error" class="hidden p-2.5 rounded-xl bg-red-50 border border-red-200 text-red-800 text-xs font-medium"></div>
+                            <textarea id="thread-comment-input" rows="3" maxlength="1000" oninput="updateCounter('thread-comment-input','thread-comment-counter')" placeholder="Share your eco insights on this thread (max 1,000 characters)..." class="w-full px-4 py-3 rounded-2xl bg-cream border border-sage-200 text-sm text-sage-900 focus:outline-none focus:ring-2 focus:ring-sage-500 resize-none"></textarea>
+                            <div class="flex items-center justify-between">
+                                <span id="thread-comment-counter" class="text-[11px] text-earth-500">0 / 1000</span>
+                                <button type="submit" class="px-5 py-2 rounded-xl bg-sage-700 hover:bg-sage-800 text-cream text-xs font-semibold shadow-sm transition-colors cursor-pointer">
+                                    Post Comment
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: TOPIC WINNERS BOARD -->
+        <section id="view-winners" class="hidden space-y-6">
+            <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-soft border border-sage-200/70">
+                <h2 class="font-serif text-lg font-bold text-sage-900 mb-3">Awards & Privileges Guide</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="p-4 rounded-2xl bg-amber-50/80 border border-amber-200">
+                        <div class="flex items-center gap-2 mb-1.5">
+                            <span class="text-xl">🏆</span>
+                            <h3 class="font-semibold text-sm text-amber-900">Most Informative Content</h3>
+                        </div>
+                        <p class="text-xs text-amber-900/80 leading-relaxed">1 winner per thread. Auto-pins their winning comment to the top of the thread and unlocks the ability to <strong>Create Next Discussion Thread</strong>.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-sage-50 border border-sage-200">
+                        <div class="flex items-center gap-2 mb-1.5">
+                            <span class="text-xl">🌟</span>
+                            <h3 class="font-semibold text-sm text-sage-900">Highly Appreciated Effort</h3>
+                        </div>
+                        <p class="text-xs text-sage-800/80 leading-relaxed">Up to 3 winners per thread. Grants the privilege to <strong>pin 1 comment</strong> of their choice inside that specific thread.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="winners-board-container" class="space-y-4"></div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-6 text-center text-[11px] text-earth-500 border-t border-sage-200/60 mt-10">
+        Eco vibes &middot; Separate eco-discussion threads kept respectful, clean, and environment-focused.
+    </footer>
+
+    <!-- Collapsible Side Drawer: Private Per-User Sticky Notes -->
+    <aside id="sticky-notes-drawer" class="hidden fixed inset-y-0 right-0 z-40 w-[calc(100vw-2rem)] max-w-sm bg-white shadow-card border-l border-sage-200 flex flex-col">
+        <div class="px-5 py-4 bg-sage-700 text-cream flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                </svg>
+                <span class="font-semibold text-sm">My Private Sticky Notes</span>
+            </div>
+            <button onclick="toggleStickyDrawer(false)" class="text-cream/80 hover:text-cream text-xl leading-none cursor-pointer">&times;</button>
+        </div>
+        <div class="p-4 border-b border-sage-100 bg-cream-soft">
+            <p class="text-[11px] text-earth-500 mb-2">Strictly private to your account on this device.</p>
+            <form id="sticky-form" class="space-y-2.5">
+                <input id="sticky-edit-id" type="hidden">
+                <textarea id="sticky-input" rows="3" placeholder="Write a private note..." class="w-full px-3 py-2 rounded-xl bg-white border border-sage-200 text-xs text-sage-900 focus:outline-none focus:ring-2 focus:ring-sage-500 resize-none"></textarea>
+                <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-1.5" title="Choose note color">
+                        <button type="button" onclick="selectStickyColor('sage')" data-scolor="sage" class="sticky-color-btn w-5 h-5 rounded-full bg-sage-100 border border-sage-300 cursor-pointer" title="Sage"></button>
+                        <button type="button" onclick="selectStickyColor('cream')" data-scolor="cream" class="sticky-color-btn w-5 h-5 rounded-full bg-cream-warm border border-earth-200 cursor-pointer" title="Cream"></button>
+                        <button type="button" onclick="selectStickyColor('terracotta')" data-scolor="terracotta" class="sticky-color-btn w-5 h-5 rounded-full bg-terracotta-100 border border-terracotta-200 cursor-pointer" title="Terracotta"></button>
+                        <button type="button" onclick="selectStickyColor('sky')" data-scolor="sky" class="sticky-color-btn w-5 h-5 rounded-full bg-sky-100 border border-sky-200 cursor-pointer" title="Sky"></button>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <button id="sticky-cancel-edit" type="button" onclick="resetStickyForm()" class="hidden px-2.5 py-1.5 rounded-xl bg-sage-100 text-sage-800 text-[11px] font-semibold cursor-pointer">Cancel</button>
+                        <button id="sticky-submit-btn" type="submit" class="px-3.5 py-1.5 rounded-xl bg-sage-700 hover:bg-sage-800 text-cream text-[11px] font-semibold cursor-pointer">Add Note</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+        <div id="sticky-notes-list" class="flex-1 overflow-y-auto p-4 space-y-2.5 bg-cream/40"></div>
+    </aside>
+
+    <!-- MODAL: Sign In / Join -->
+    <div id="signin-modal" class="hidden fixed inset-0 z-50 bg-sage-900/40 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="w-full max-w-sm bg-white rounded-3xl p-6 shadow-card border border-sage-200">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="font-serif text-xl font-bold text-sage-900">Sign In / Join</h3>
+                <button onclick="closeModal('signin-modal')" class="text-earth-500 hover:text-sage-900 text-xl leading-none cursor-pointer">&times;</button>
+            </div>
+            <div id="signin-error" class="hidden mb-3 p-2.5 rounded-xl bg-red-50 border border-red-200 text-red-800 text-xs font-medium"></div>
+            <form id="signin-form" class="space-y-3">
+                <input id="signin-nickname" type="text" maxlength="24" placeholder="Eco-Nickname" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-sage-200 text-sm focus:outline-none focus:ring-2 focus:ring-sage-500">
+                <input id="signin-pin" type="password" inputmode="numeric" maxlength="4" placeholder="4-Digit PIN" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-sage-200 text-sm tracking-[0.25em] font-semibold focus:outline-none focus:ring-2 focus:ring-sage-500">
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-sage-700 hover:bg-sage-800 text-cream text-sm font-semibold cursor-pointer">
+                    Continue
+                </button>
+            </form>
+            <div class="mt-4 pt-3 border-t border-sage-100 text-center">
+                <button onclick="closeModal('signin-modal'); openOwnerModal();" class="text-xs font-semibold text-earth-700 hover:text-sage-900 underline underline-offset-2 cursor-pointer">
+                    Owner Entry (Alia B.)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Owner Entry -->
+    <div id="owner-modal" class="hidden fixed inset-0 z-50 bg-sage-900/40 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="w-full max-w-sm bg-white rounded-3xl p-6 shadow-card border border-sage-200">
+            <div class="flex items-center justify-between mb-2">
+                <h3 class="font-serif text-xl font-bold text-sage-900">Owner Entry</h3>
+                <button onclick="closeModal('owner-modal')" class="text-earth-500 hover:text-sage-900 text-xl leading-none cursor-pointer">&times;</button>
+            </div>
+            <p class="text-xs text-earth-600 mb-4">Enter your secret code to sign in automatically as <strong>Alia B. (Owner)</strong>.</p>
+            <div id="owner-error" class="hidden mb-3 p-2.5 rounded-xl bg-red-50 border border-red-200 text-red-800 text-xs font-medium"></div>
+            <form id="owner-form" class="space-y-3">
+                <input id="owner-code-input" type="password" placeholder="Secret Owner Code" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-sage-200 text-sm focus:outline-none focus:ring-2 focus:ring-sage-500">
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-earth-800 hover:bg-earth-900 text-cream text-sm font-semibold cursor-pointer">
+                    Unlock Owner Mode
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: Owner Tools / Manage Users & Restrictions -->
+    <div id="owner-tools-modal" class="hidden fixed inset-0 z-50 bg-sage-900/40 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="w-full max-w-md bg-white rounded-3xl p-6 shadow-card border border-sage-200 space-y-4">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h3 class="font-serif text-xl font-bold text-sage-900">Manage Users / Restrictions</h3>
+                    <p class="text-[11px] text-earth-500">Restrict (ban) or unrestrict any Eco-Nickname.</p>
+                </div>
+                <button onclick="closeModal('owner-tools-modal')" class="text-earth-500 hover:text-sage-900 text-xl leading-none cursor-pointer">&times;</button>
+            </div>
+            <form id="restrict-user-form" class="flex gap-2">
+                <input id="restrict-nickname-input" type="text" maxlength="24" placeholder="Enter Eco-Nickname..." class="flex-1 px-3.5 py-2 rounded-xl bg-cream border border-sage-200 text-xs text-sage-900 focus:outline-none focus:ring-2 focus:ring-sage-500">
+                <button type="submit" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-semibold cursor-pointer shrink-0">
+                    Restrict
+                </button>
+            </form>
+            <div class="space-y-2">
+                <h4 class="text-xs font-semibold text-sage-800">Currently Restricted</h4>
+                <div id="restricted-users-list" class="flex flex-wrap gap-2"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Announcement Composer (Owner Only) -->
+    <div id="announcement-modal" class="hidden fixed inset-0 z-50 bg-sage-900/40 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="w-full max-w-md bg-white rounded-3xl p-6 shadow-card border border-sage-200">
+            <div class="flex items-center justify-between mb-4">
+                <h3 id="announcement-modal-title" class="font-serif text-xl font-bold text-sage-900">New Announcement</h3>
+                <button onclick="closeModal('announcement-modal')" class="text-earth-500 hover:text-sage-900 text-xl leading-none cursor-pointer">&times;</button>
+            </div>
+            <form id="announcement-form" class="space-y-3">
+                <input id="announcement-edit-id" type="hidden">
+                <input id="announcement-title-input" type="text" required maxlength="120" placeholder="Announcement title..." class="w-full px-4 py-2.5 rounded-xl bg-cream border border-sage-200 text-sm focus:outline-none focus:ring-2 focus:ring-sage-500">
+                <textarea id="announcement-body-input" rows="4" required maxlength="1000" placeholder="Share an update with the community..." class="w-full px-4 py-2.5 rounded-xl bg-cream border border-sage-200 text-sm focus:outline-none focus:ring-2 focus:ring-sage-500 resize-none"></textarea>
+                <div class="flex justify-end gap-2">
+                    <button type="button" onclick="closeModal('announcement-modal')" class="px-4 py-2 rounded-xl bg-sage-100 text-sage-800 text-xs font-semibold cursor-pointer">Cancel</button>
+                    <button type="submit" class="px-4 py-2 rounded-xl bg-sage-700 hover:bg-sage-800 text-cream text-xs font-semibold cursor-pointer">Publish</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: Create / Edit Thread (Owner or Most Informative Content Winner) -->
+    <div id="thread-modal" class="hidden fixed inset-0 z-50 bg-sage-900/40 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="w-full max-w-md bg-white rounded-3xl p-6 shadow-card border border-sage-200">
+            <div class="flex items-center justify-between mb-4">
+                <h3 id="thread-modal-title" class="font-serif text-xl font-bold text-sage-900">Create Discussion Thread</h3>
+                <button onclick="closeModal('thread-modal')" class="text-earth-500 hover:text-sage-900 text-xl leading-none cursor-pointer">&times;</button>
+            </div>
+            <div id="thread-modal-error" class="hidden mb-3 p-2.5 rounded-xl bg-red-50 border border-red-200 text-red-800 text-xs font-medium"></div>
+            <form id="thread-form" class="space-y-3">
+                <input id="thread-edit-id" type="hidden">
+                <input id="thread-title-input" type="text" required maxlength="120" placeholder="Thread title (eco/environment topic)..." class="w-full px-4 py-2.5 rounded-xl bg-cream border border-sage-200 text-sm focus:outline-none focus:ring-2 focus:ring-sage-500">
+                <div>
+                    <textarea id="thread-desc-input" rows="4" required maxlength="1000" oninput="updateCounter('thread-desc-input','thread-desc-counter')" placeholder="Describe the discussion prompt (must be environment-focused)..." class="w-full px-4 py-2.5 rounded-xl bg-cream border border-sage-200 text-sm focus:outline-none focus:ring-2 focus:ring-sage-500 resize-none"></textarea>
+                    <div class="flex justify-end text-[11px] text-earth-500 mt-0.5"><span id="thread-desc-counter">0 / 1000</span></div>
+                </div>
+                <div class="flex justify-end gap-2">
+                    <button type="button" onclick="closeModal('thread-modal')" class="px-4 py-2 rounded-xl bg-sage-100 text-sage-800 text-xs font-semibold cursor-pointer">Cancel</button>
+                    <button id="thread-submit-btn" type="submit" class="px-4 py-2 rounded-xl bg-sage-700 hover:bg-sage-800 text-cream text-xs font-semibold cursor-pointer">Create Thread</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="hidden fixed top-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-2xl bg-sage-900 text-cream text-xs font-semibold shadow-card"></div>
+
+    <script>
+        // Secret Owner Code
+        const OWNER_CODE = "vibeseco-K&A";
+        const OWNER_NAME = "Alia B.";
+
+        // Fresh v7 Storage Keys (Zero fake/pre-populated data)
+        const STORAGE_KEY = "ecovibes_v7_data";
+        const SESSION_KEY = "ecovibes_v7_session";
+
+        // Strict Moderation Rules
+        const PROFANITY_LIST = [
+            "fuck", "shit", "bitch", "asshole", "bastard", "damn", "dick", "piss",
+            "slut", "whore", "idiot", "stupid", "moron", "retard", "kill yourself", "kys"
+        ];
+        const ECO_KEYWORDS = [
+            "sustainability", "sustainable", "climate", "recycling", "recycle", "wildlife",
+            "renewable", "energy", "conservation", "zero-waste", "zero waste", "compost",
+            "ocean", "forest", "water", "solar", "eco", "green", "carbon", "pollution",
+            "biodiversity", "soil", "garden", "plastic", "nature", "tree", "reuse", "organic", "earth"
+        ];
+        const ARTICLE_REQUEST_PATTERNS = [
+            "request an article", "write an article", "write an article about",
+            "article request", "make an article", "cover an article", "please write an article"
+        ];
+
+        let currentSession = null;
+        let activeTab = "discussions";
+        let activeThreadId = null;
+        let selectedStickyColor = "sage";
+        let toastTimer = null;
+
+        // Data Helpers
+        function getDefaultData() {
+            return {
+                users: {},          // { [lowercaseNick]: { nickname, pin } }
+                announcements: [],  // [{ id, title, body, createdAt }]
+                threads: [],        // [{ id, title, desc, author, isOwnerAuthor, createdAt, awards: { mostInfo: null, effort: [] }, effortPins: {}, comments: [] }]
+                restricted: [],     // [nickname, ...]
+                stickyNotes: {}     // { ["nick::pin" | "OWNER"]: [{ id, text, color, updatedAt }] }
+            };
+        }
+        function loadData() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) {
+                    const fresh = getDefaultData();
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(fresh));
+                    return fresh;
+                }
+                return { ...getDefaultData(), ...JSON.parse(raw) };
+            } catch {
+                return getDefaultData();
+            }
+        }
+        function saveData(data) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        }
+        function loadSession() {
+            try {
+                const raw = localStorage.getItem(SESSION_KEY);
+                return raw ? JSON.parse(raw) : null;
+            } catch {
+                return null;
+            }
+        }
+        function saveSession(session) {
+            currentSession = session;
+            if (session) localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+            else localStorage.removeItem(SESSION_KEY);
+        }
+
+        // Utilities
+        function escapeHTML(str) {
+            return String(str || "").replace(/[&<>"']/g, m => ({
+                "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+            }[m]));
+        }
+        function formatDate(iso) {
+            if (!iso) return "";
+            return new Date(iso).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
+        }
+        function uid() {
+            return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+        }
+        function showToast(msg) {
+            const el = document.getElementById("toast");
+            el.textContent = msg;
+            el.classList.remove("hidden");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => el.classList.add("hidden"), 2800);
+        }
+        function openModal(id) { document.getElementById(id).classList.remove("hidden"); }
+        function closeModal(id) { document.getElementById(id).classList.add("hidden"); }
+        function updateCounter(inputId, counterId) {
+            const el = document.getElementById(inputId);
+            const c = document.getElementById(counterId);
+            if (el && c) c.textContent = `${el.value.length} / 1000`;
+        }
+
+        // Strict Real-Time Moderation
+        function validateContent(text) {
+            const clean = (text || "").trim();
+            if (!clean) return "Please enter some text before submitting.";
+            if (clean.length > 1000) return "Content exceeds the 1,000-character hard limit.";
+
+            const lower = clean.toLowerCase();
+            if (PROFANITY_LIST.some(w => lower.includes(w))) {
+                return "Inappropriate or harmful language detected. Please keep Eco vibes respectful.";
+            }
+            if (ARTICLE_REQUEST_PATTERNS.some(p => lower.includes(p))) {
+                return "Article requests are not allowed inside the forum. Please keep posts focused on discussion.";
+            }
+            if (!ECO_KEYWORDS.some(k => lower.includes(k))) {
+                return "Please keep discussions focused on the environment (e.g., sustainability, climate, recycling, wildlife, renewable energy, conservation, zero-waste, or eco-living).";
+            }
+            return null;
+        }
+
+        function isRestricted(nickname) {
+            if (!nickname) return false;
+            return loadData().restricted.some(n => n.toLowerCase() === nickname.trim().toLowerCase());
+        }
+        function hasMostInfoAward() {
+            if (!currentSession || currentSession.role === "owner") return false;
+            return loadData().threads.some(t => t.awards.mostInfo && t.awards.mostInfo.author.toLowerCase() === currentSession.nickname.toLowerCase());
+        }
+        function canCreateThread() {
+            return currentSession && (currentSession.role === "owner" || hasMostInfoAward());
+        }
+
+        // Navigation Tabs
+        function switchTab(tab) {
+            activeTab = tab;
+            const isDisc = tab === "discussions";
+            document.getElementById("view-discussions").classList.toggle("hidden", !isDisc);
+            document.getElementById("view-winners").classList.toggle("hidden", isDisc);
+
+            const tDisc = document.getElementById("tab-discussions");
+            const tWin = document.getElementById("tab-winners");
+            if (isDisc) {
+                tDisc.className = "px-3 sm:px-4 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-sage-900 shadow-sm cursor-pointer";
+                tWin.className = "px-3 sm:px-4 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-sage-700 hover:text-sage-900 cursor-pointer";
+            } else {
+                tWin.className = "px-3 sm:px-4 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-sage-900 shadow-sm cursor-pointer";
+                tDisc.className = "px-3 sm:px-4 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-sage-700 hover:text-sage-900 cursor-pointer";
+            }
+        }
+
+        // Header Rendering
+        function renderHeader() {
+            const box = document.getElementById("header-controls");
+            if (!currentSession) {
+                box.innerHTML = `
+                    <button onclick="openOwnerModal()" class="hidden sm:inline-flex px-3 py-1.5 rounded-xl bg-earth-100 hover:bg-earth-200 text-earth-800 text-xs font-semibold transition-colors cursor-pointer">
+                        Owner Entry
+                    </button>
+                    <button onclick="openModal('signin-modal')" class="px-3.5 py-1.5 rounded-xl bg-sage-700 hover:bg-sage-800 text-cream text-xs font-semibold shadow-sm transition-colors cursor-pointer">
+                        Sign In
+                    </button>
+                `;
+            } else {
+                const isOwner = currentSession.role === "owner";
+                box.innerHTML = `
+                    <button onclick="toggleStickyDrawer()" class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-sage-100 hover:bg-sage-200 text-sage-800 text-xs font-semibold transition-colors cursor-pointer" title="My Private Sticky Notes">
+                        Notes
+                    </button>
+                    ${isOwner ? `
+                    <button onclick="openOwnerTools()" class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-earth-100 hover:bg-earth-200 text-earth-800 text-xs font-semibold transition-colors cursor-pointer">
+                        Owner Tools
+                    </button>` : ""}
+                    <span class="hidden md:inline-flex px-2.5 py-1 rounded-full ${isOwner ? "bg-earth-800 text-cream" : "bg-sage-100 text-sage-800"} text-[11px] font-semibold">
+                        ${isOwner ? "Alia B. (Owner)" : escapeHTML(currentSession.nickname)}
+                    </span>
+                    <button onclick="signOut()" class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-white border border-sage-200 hover:bg-sage-50 text-sage-800 text-xs font-semibold transition-colors cursor-pointer">
+                        Sign Out
+                    </button>
+                `;
+            }
+        }
+
+        // Auth Logic
+        function handleUserSignIn(nickname, pin, errEl) {
+            if (nickname.length < 2) {
+                errEl.textContent = "Please enter an Eco-Nickname (at least 2 characters).";
+                errEl.classList.remove("hidden");
+                return false;
+            }
+            if (!/^\d{4}$/.test(pin)) {
+                errEl.textContent = "Please enter a valid 4-digit numeric PIN.";
+                errEl.classList.remove("hidden");
+                return false;
+            }
+            if (nickname.toLowerCase() === OWNER_NAME.toLowerCase()) {
+                errEl.textContent = "Reserved name. Please use Owner Entry with the secret code.";
+                errEl.classList.remove("hidden");
+                return false;
+            }
+            if (isRestricted(nickname)) {
+                errEl.textContent = "Your access has been restricted by Alia B. (Owner).";
+                errEl.classList.remove("hidden");
+                return false;
+            }
+
+            const data = loadData();
+            const key = nickname.toLowerCase();
+            if (data.users[key]) {
+                if (data.users[key].pin !== pin) {
+                    errEl.textContent = "Incorrect PIN for this Eco-Nickname.";
+                    errEl.classList.remove("hidden");
+                    return false;
+                }
+                saveSession({ role: "user", nickname: data.users[key].nickname, pin });
+            } else {
+                data.users[key] = { nickname, pin };
+                saveData(data);
+                saveSession({ role: "user", nickname, pin });
+            }
+            errEl.classList.add("hidden");
+            showToast(`Welcome, ${currentSession.nickname}!`);
+            refreshAll();
+            return true;
+        }
+
+        document.getElementById("signin-form").addEventListener("submit", e => {
+            e.preventDefault();
+            if (handleUserSignIn(
+                document.getElementById("signin-nickname").value.trim(),
+                document.getElementById("signin-pin").value.trim(),
+                document.getElementById("signin-error")
+            )) {
+                closeModal("signin-modal");
+                document.getElementById("signin-pin").value = "";
+            }
+        });
+
+        document.getElementById("guest-signin-form").addEventListener("submit", e => {
+            e.preventDefault();
+            if (handleUserSignIn(
+                document.getElementById("guest-signin-nickname").value.trim(),
+                document.getElementById("guest-signin-pin").value.trim(),
+                document.getElementById("guest-signin-error")
+            )) {
+                document.getElementById("guest-signin-nickname").value = "";
+                document.getElementById("guest-signin-pin").value = "";
+            }
+        });
+
+        function openOwnerModal() {
+            document.getElementById("owner-error").classList.add("hidden");
+            document.getElementById("owner-code-input").value = "";
+            openModal("owner-modal");
+        }
+
+        document.getElementById("owner-form").addEventListener("submit", e => {
+            e.preventDefault();
+            const code = document.getElementById("owner-code-input").value.trim();
+            const err = document.getElementById("owner-error");
+            if (code !== OWNER_CODE) {
+                err.textContent = "Invalid Owner code.";
+                err.classList.remove("hidden");
+                return;
+            }
+            err.classList.add("hidden");
+            saveSession({ role: "owner", nickname: OWNER_NAME, pin: "OWNER" });
+            closeModal("owner-modal");
+            showToast("Signed in as Alia B. (Owner)");
+            refreshAll();
+        });
+
+        function signOut() {
+            activeThreadId = null;
+            toggleStickyDrawer(false);
+            saveSession(null);
+            showToast("Signed out");
+            refreshAll();
+        }
+
+        // Owner Tools / Restrictions
+        function openOwnerTools() {
+            renderRestrictions();
+            openModal("owner-tools-modal");
+        }
+        function restrictUser(nickname) {
+            if (!currentSession || currentSession.role !== "owner") return;
+            const clean = nickname.trim();
+            if (!clean || clean.toLowerCase() === OWNER_NAME.toLowerCase()) return;
+            const data = loadData();
+            if (!data.restricted.some(n => n.toLowerCase() === clean.toLowerCase())) {
+                data.restricted.push(clean);
+                saveData(data);
+                showToast(`Restricted ${clean}`);
+            }
+            renderRestrictions();
+        }
+        function unrestrictUser(nickname) {
+            if (!currentSession || currentSession.role !== "owner") return;
+            const data = loadData();
+            data.restricted = data.restricted.filter(n => n.toLowerCase() !== nickname.toLowerCase());
+            saveData(data);
+            showToast(`Unrestricted ${nickname}`);
+            renderRestrictions();
+        }
+        document.getElementById("restrict-user-form").addEventListener("submit", e => {
+            e.preventDefault();
+            const inp = document.getElementById("restrict-nickname-input");
+            restrictUser(inp.value);
+            inp.value = "";
+        });
+        function renderRestrictions() {
+            const list = loadData().restricted;
+            const el = document.getElementById("restricted-users-list");
+            if (list.length === 0) {
+                el.innerHTML = `<span class="text-[11px] text-earth-500">No restricted users right now.</span>`;
+                return;
+            }
+            el.innerHTML = list.map(n => `
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-red-50 border border-red-200 text-xs font-medium text-red-700">
+                    ${escapeHTML(n)}
+                    <button onclick="unrestrictUser('${escapeHTML(n)}')" class="text-sage-700 hover:text-sage-900 font-bold cursor-pointer" title="Unrestrict">&times;</button>
+                </span>
+            `).join("");
+        }
+
+        // Announcements (Owner CRUD)
+        function openAnnouncementModal(editId = "") {
+            const data = loadData();
+            document.getElementById("announcement-edit-id").value = editId;
+            if (editId) {
+                const a = data.announcements.find(x => x.id === editId);
+                if (!a) return;
+                document.getElementById("announcement-modal-title").textContent = "Edit Announcement";
+                document.getElementById("announcement-title-input").value = a.title;
+                document.getElementById("announcement-body-input").value = a.body;
+            } else {
+                document.getElementById("announcement-modal-title").textContent = "New Announcement";
+                document.getElementById("announcement-title-input").value = "";
+                document.getElementById("announcement-body-input").value = "";
+            }
+            openModal("announcement-modal");
+        }
+        document.getElementById("announcement-form").addEventListener("submit", e => {
+            e.preventDefault();
+            if (!currentSession || currentSession.role !== "owner") return;
+            const editId = document.getElementById("announcement-edit-id").value;
+            const title = document.getElementById("announcement-title-input").value.trim();
+            const body = document.getElementById("announcement-body-input").value.trim();
+            if (!title || !body) return;
+            const data = loadData();
+            if (editId) {
+                const a = data.announcements.find(x => x.id === editId);
+                if (a) { a.title = title; a.body = body; }
+                showToast("Announcement updated");
+            } else {
+                data.announcements.unshift({ id: uid(), title, body, createdAt: new Date().toISOString() });
+                showToast("Announcement published");
+            }
+            saveData(data);
+            closeModal("announcement-modal");
+            renderAnnouncements();
+        });
+        function deleteAnnouncement(id) {
+            if (!currentSession || currentSession.role !== "owner") return;
+            const data = loadData();
+            data.announcements = data.announcements.filter(a => a.id !== id);
+            saveData(data);
+            showToast("Announcement deleted");
+            renderAnnouncements();
+        }
+        function renderAnnouncements() {
+            const data = loadData();
+            const isOwner = currentSession && currentSession.role === "owner";
+            document.getElementById("btn-new-announcement").classList.toggle("hidden", !isOwner);
+            const box = document.getElementById("announcements-container");
+            if (data.announcements.length === 0) {
+                box.innerHTML = `<p class="text-xs text-earth-500 col-span-2">${isOwner ? "No announcements yet. Click \"+ New Announcement\" to post your first update." : "No official announcements yet."}</p>`;
+                return;
+            }
+            const list = currentSession ? data.announcements : data.announcements.slice(0, 1);
+            box.innerHTML = list.map(a => `
+                <article class="p-4 rounded-2xl bg-cream border border-sage-200/80 flex flex-col justify-between gap-2">
+                    <div>
+                        <div class="flex items-start justify-between gap-2 mb-1">
+                            <h3 class="font-semibold text-sm text-sage-900">${escapeHTML(a.title)}</h3>
+                            <span class="text-[10px] text-earth-500 shrink-0">${formatDate(a.createdAt)}</span>
+                        </div>
+                        <p class="text-xs text-earth-800 leading-relaxed whitespace-pre-line">${escapeHTML(a.body)}</p>
+                    </div>
+                    ${isOwner ? `
+                    <div class="flex items-center gap-3 pt-2 border-t border-sage-100">
+                        <button onclick="openAnnouncementModal('${a.id}')" class="text-[11px] font-semibold text-sage-700 hover:underline cursor-pointer">Edit</button>
+                        <button onclick="deleteAnnouncement('${a.id}')" class="text-[11px] font-semibold text-red-600 hover:underline cursor-pointer">Delete</button>
+                    </div>` : ""}
+                </article>
+            `).join("");
+        }
+
+        // Separate Discussion Threads CRUD
+        function openThreadModal(editId = "") {
+            if (!canCreateThread()) return;
+            document.getElementById("thread-modal-error").classList.add("hidden");
+            document.getElementById("thread-edit-id").value = editId;
+            if (editId) {
+                const t = loadData().threads.find(x => x.id === editId);
+                if (!t) return;
+                document.getElementById("thread-modal-title").textContent = "Edit Discussion Thread";
+                document.getElementById("thread-submit-btn").textContent = "Save Changes";
+                document.getElementById("thread-title-input").value = t.title;
+                document.getElementById("thread-desc-input").value = t.desc;
+            } else {
+                document.getElementById("thread-modal-title").textContent = "Create Discussion Thread";
+                document.getElementById("thread-submit-btn").textContent = "Create Thread";
+                document.getElementById("thread-title-input").value = "";
+                document.getElementById("thread-desc-input").value = "";
+            }
+            updateCounter("thread-desc-input", "thread-desc-counter");
+            openModal("thread-modal");
+        }
+        document.getElementById("thread-form").addEventListener("submit", e => {
+            e.preventDefault();
+            if (!canCreateThread()) return;
+            const editId = document.getElementById("thread-edit-id").value;
+            const title = document.getElementById("thread-title-input").value.trim();
+            const desc = document.getElementById("thread-desc-input").value.trim();
+            const err = validateContent(`${title} ${desc}`);
+            const errEl = document.getElementById("thread-modal-error");
+            if (err) {
+                errEl.textContent = err;
+                errEl.classList.remove("hidden");
+                return;
+            }
+            const data = loadData();
+            if (editId && currentSession.role === "owner") {
+                const t = data.threads.find(x => x.id === editId);
+                if (t) { t.title = title; t.desc = desc; }
+                showToast("Thread updated");
+            } else {
+                data.threads.unshift({
+                    id: uid(), title, desc,
+                    author: currentSession.nickname,
+                    isOwnerAuthor: currentSession.role === "owner",
+                    createdAt: new Date().toISOString(),
+                    awards: { mostInfo: null, effort: [] },
+                    effortPins: {},
+                    comments: []
+                });
+                showToast("Discussion thread created!");
+            }
+            saveData(data);
+            closeModal("thread-modal");
+            renderDiscussions();
+            renderWinnersBoard();
+        });
+        function deleteThread(threadId) {
+            if (!currentSession || currentSession.role !== "owner") return;
+            const data = loadData();
+            data.threads = data.threads.filter(t => t.id !== threadId);
+            saveData(data);
+            if (activeThreadId === threadId) activeThreadId = null;
+            showToast("Thread deleted");
+            renderDiscussions();
+            renderWinnersBoard();
+        }
+        function openThreadDetail(threadId) {
+            activeThreadId = threadId;
+            renderDiscussions();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+        function closeThreadDetail() {
+            activeThreadId = null;
+            renderDiscussions();
+        }
+
+        // Guest Preview (latest 3-4 comments across threads behind blur)
+        function renderGuestPreview() {
+            const box = document.getElementById("guest-preview-comments");
+            const data = loadData();
+            const all = [];
+            data.threads.forEach(t => t.comments.forEach(c => all.push({ threadTitle: t.title, comment: c })));
+            all.sort((a, b) => new Date(b.comment.createdAt) - new Date(a.comment.createdAt));
+            const preview = all.slice(0, 4);
+
+            if (preview.length === 0) {
+                box.innerHTML = `
+                    <div class="p-4 rounded-2xl bg-cream border border-sage-100 text-xs text-earth-500">No comments yet. Sign in to start the first eco discussion thread!</div>
+                    <div class="p-4 rounded-2xl bg-sage-50/60 border border-sage-100 h-16"></div>
+                    <div class="p-4 rounded-2xl bg-cream border border-sage-100 h-16"></div>
+                `;
+                return;
+            }
+            box.innerHTML = preview.map(x => `
+                <div class="p-4 rounded-2xl bg-cream border border-sage-100">
+                    <div class="flex justify-between text-[11px] mb-1">
+                        <span class="font-semibold text-sage-700">${escapeHTML(x.threadTitle)}</span>
+                        <span class="text-earth-500">${formatDate(x.comment.createdAt)}</span>
+                    </div>
+                    <p class="text-xs text-sage-900 mb-1">${escapeHTML(x.comment.body)}</p>
+                    <span class="text-[11px] text-earth-500">— <strong>${escapeHTML(x.comment.author)}</strong></span>
+                </div>
+            `).join("");
+        }
+
+        // Render Discussions (Switches cleanly between Guest Blur, Threads List, and Thread Detail)
+        function renderDiscussions() {
+            const isGuest = !currentSession;
+            document.getElementById("guest-discussions-view").classList.toggle("hidden", !isGuest);
+            document.getElementById("auth-discussions-view").classList.toggle("hidden", isGuest);
+            if (isGuest) {
+                renderGuestPreview();
+                return;
+            }
+
+            const showDetail = Boolean(activeThreadId && loadData().threads.some(t => t.id === activeThreadId));
+            document.getElementById("threads-list-view").classList.toggle("hidden", showDetail);
+            document.getElementById("thread-detail-view").classList.toggle("hidden", !showDetail);
+
+            if (showDetail) renderThreadDetail();
+            else renderThreadsList();
+        }
+
+        function renderThreadsList() {
+            const isOwner = currentSession.role === "owner";
+            document.getElementById("btn-new-thread").classList.toggle("hidden", !isOwner);
+            document.getElementById("winner-create-banner").classList.toggle("hidden", !hasMostInfoAward());
+
+            const query = (document.getElementById("thread-search-input").value || "").trim().toLowerCase();
+            const threads = loadData().threads.filter(t =>
+                !query || t.title.toLowerCase().includes(query) || t.desc.toLowerCase().includes(query)
+            );
+            const container = document.getElementById("threads-container");
+
+            if (threads.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-white rounded-3xl p-10 text-center border border-sage-200/80 shadow-soft">
+                        <p class="font-serif text-lg font-bold text-sage-900 mb-1">No discussion threads yet</p>
+                        <p class="text-xs text-earth-500">${isOwner ? "Click \"+ New Thread\" above to create your first separate discussion thread." : "Check back soon for the first eco thread from Alia B. (Owner)."}</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = threads.map(t => {
+                const awardBadge = t.awards.mostInfo
+                    ? `<span class="text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900">🏆 Winner: ${escapeHTML(t.awards.mostInfo.author)}</span>`
+                    : `<span class="text-[10px] font-medium px-2.5 py-0.5 rounded-full bg-sage-100 text-sage-700">Open for Awards</span>`;
+                return `
+                <article onclick="openThreadDetail('${t.id}')" class="bg-white rounded-3xl p-5 sm:p-6 shadow-soft border border-sage-200/70 hover:border-sage-400 transition-all cursor-pointer group">
+                    <div class="flex flex-wrap items-start justify-between gap-2 mb-2">
+                        <h3 class="font-serif text-xl font-bold text-sage-900 group-hover:text-sage-700 transition-colors">${escapeHTML(t.title)}</h3>
+                        ${awardBadge}
+                    </div>
+                    <p class="text-xs text-earth-800 leading-relaxed mb-4 line-clamp-2">${escapeHTML(t.desc)}</p>
+                    <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-sage-100 text-[11px] text-earth-500">
+                        <div class="flex items-center gap-2">
+                            <span class="px-2 py-0.5 rounded-full ${t.isOwnerAuthor ? "bg-earth-100 text-earth-800 font-semibold" : "bg-sage-50 text-sage-800 font-medium"}">
+                                ${escapeHTML(t.author)}${t.isOwnerAuthor ? " (Owner)" : ""}
+                            </span>
+                            <span>${formatDate(t.createdAt)}</span>
+                        </div>
+                        <span class="font-semibold text-sage-700">${t.comments.length} ${t.comments.length === 1 ? "comment" : "comments"} &rarr;</span>
+                    </div>
+                </article>`;
+            }).join("");
+        }
+
+        function renderThreadDetail() {
+            const data = loadData();
+            const t = data.threads.find(x => x.id === activeThreadId);
+            if (!t) { closeThreadDetail(); return; }
+
+            const isOwner = currentSession.role === "owner";
+            const isEffortWinner = !isOwner && t.awards.effort.some(w => w.author.toLowerCase() === currentSession.nickname.toLowerCase());
+
+            document.getElementById("thread-detail-owner-actions").innerHTML = isOwner ? `
+                <button onclick="openThreadModal('${t.id}')" class="px-3 py-1.5 rounded-xl bg-white border border-sage-200 hover:bg-sage-50 text-sage-800 text-xs font-semibold cursor-pointer">Edit Thread</button>
+                <button onclick="deleteThread('${t.id}')" class="px-3 py-1.5 rounded-xl bg-white border border-red-200 hover:bg-red-50 text-red-600 text-xs font-semibold cursor-pointer">Delete Thread</button>
+            ` : "";
+
+            document.getElementById("thread-detail-header").innerHTML = `
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${t.isOwnerAuthor ? "bg-earth-100 text-earth-800" : "bg-sage-100 text-sage-800"}">
+                        Started by ${escapeHTML(t.author)}${t.isOwnerAuthor ? " (Owner)" : ""}
+                    </span>
+                    <span class="text-[11px] text-earth-500">${formatDate(t.createdAt)}</span>
+                </div>
+                <h2 class="font-serif text-2xl font-bold text-sage-900 mb-2">${escapeHTML(t.title)}</h2>
+                <p class="text-sm text-earth-800 leading-relaxed whitespace-pre-line">${escapeHTML(t.desc)}</p>
+            `;
+
+            document.getElementById("thread-detail-comment-count").textContent = `${t.comments.length} ${t.comments.length === 1 ? "comment" : "comments"}`;
+
+            const listEl = document.getElementById("thread-comments-list");
+            const sorted = [...t.comments].sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0));
+
+            if (sorted.length === 0) {
+                listEl.innerHTML = `<p class="text-xs text-earth-500 italic py-4 text-center">No comments in this thread yet. Be the first to contribute!</p>`;
+                return;
+            }
+
+            listEl.innerHTML = sorted.map(c => {
+                const isMost = t.awards.mostInfo?.commentId === c.id;
+                const isEff = t.awards.effort.some(w => w.commentId === c.id);
+                return `
+                <div class="p-4 rounded-2xl ${c.pinned ? "bg-sage-50 border-sage-300" : "bg-cream border-sage-100"} border space-y-2.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <span class="text-xs font-semibold text-sage-900">${escapeHTML(c.author)}${c.isOwner ? " (Owner)" : ""}</span>
+                            <span class="text-[10px] text-earth-500">${formatDate(c.createdAt)}</span>
+                            ${c.pinned ? `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-sage-200 text-sage-900">Pinned</span>` : ""}
+                            ${isMost ? `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900">🏆 Most Informative</span>` : ""}
+                            ${isEff ? `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-900">🌟 Appreciated Effort</span>` : ""}
+                        </div>
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <button onclick="toggleReplyForm('${c.id}')" class="text-[11px] font-medium px-2 py-0.5 rounded-lg bg-white border border-sage-200 text-sage-700 hover:bg-sage-50 cursor-pointer">Reply</button>
+                            ${(isOwner || isEffortWinner) ? `<button onclick="togglePinComment('${t.id}','${c.id}')" class="text-[11px] font-medium px-2 py-0.5 rounded-lg bg-white border border-sage-200 text-sage-700 hover:bg-sage-50 cursor-pointer">${c.pinned ? "Unpin" : "Pin"}</button>` : ""}
+                            ${isOwner ? `
+                                <button onclick="assignMostInfo('${t.id}','${c.id}')" class="text-[11px] px-2 py-0.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 hover:bg-amber-100 cursor-pointer" title="Award Most Informative Content">🏆</button>
+                                <button onclick="assignEffort('${t.id}','${c.id}')" class="text-[11px] px-2 py-0.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 hover:bg-emerald-100 cursor-pointer" title="Award Highly Appreciated Effort">🌟</button>
+                                <button onclick="deleteComment('${t.id}','${c.id}')" class="text-[11px] font-medium px-2 py-0.5 rounded-lg bg-white border border-red-200 text-red-600 hover:bg-red-50 cursor-pointer">Delete</button>
+                                ${!c.isOwner ? `<button onclick="restrictUser('${escapeHTML(c.author)}')" class="text-[11px] font-medium px-2 py-0.5 rounded-lg bg-white border border-red-200 text-red-700 hover:bg-red-50 cursor-pointer">Restrict</button>` : ""}
+                            ` : ""}
+                        </div>
+                    </div>
+                    <p class="text-xs sm:text-sm text-sage-900 leading-relaxed whitespace-pre-line">${escapeHTML(c.body)}</p>
+
+                    <!-- Nested Replies -->
+                    ${c.replies?.length ? `
+                    <div class="pl-4 border-l-2 border-sage-200 space-y-2 mt-2">
+                        ${c.replies.map(r => `
+                            <div class="text-xs bg-white/90 rounded-xl p-3 border border-sage-100 flex items-start justify-between gap-2">
+                                <div>
+                                    <span class="font-semibold text-sage-900">${escapeHTML(r.author)}${r.isOwner ? " (Owner)" : ""}</span>
+                                    <span class="text-[10px] text-earth-500 ml-1">${formatDate(r.createdAt)}</span>
+                                    <p class="text-earth-800 mt-1 whitespace-pre-line">${escapeHTML(r.body)}</p>
+                                </div>
+                                ${isOwner ? `<button onclick="deleteReply('${t.id}','${c.id}','${r.id}')" class="text-[10px] font-semibold text-red-600 hover:underline shrink-0 cursor-pointer">Delete</button>` : ""}
+                            </div>
+                        `).join("")}
+                    </div>` : ""}
+
+                    <!-- Reply Form -->
+                    <div id="reply-form-wrap-${c.id}" class="hidden pt-2">
+                        <div id="reply-err-${c.id}" class="hidden mb-1.5 p-2 rounded-xl bg-red-50 border border-red-200 text-red-800 text-[11px] font-medium"></div>
+                        <form onsubmit="submitReply(event, '${t.id}', '${c.id}')" class="space-y-1.5">
+                            <textarea id="reply-input-${c.id}" rows="2" maxlength="1000" oninput="updateCounter('reply-input-${c.id}','reply-cnt-${c.id}')" placeholder="Write an eco-focused reply..." class="w-full px-3 py-2 rounded-xl bg-white border border-sage-200 text-xs focus:outline-none focus:ring-2 focus:ring-sage-500 resize-none"></textarea>
+                            <div class="flex items-center justify-between">
+                                <span id="reply-cnt-${c.id}" class="text-[10px] text-earth-500">0 / 1000</span>
+                                <button type="submit" class="px-3 py-1 rounded-xl bg-sage-700 hover:bg-sage-800 text-cream text-[11px] font-semibold cursor-pointer">Post Reply</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>`;
+            }).join("");
+        }
+
+        // Thread-Scoped Comments, Replies & Awards (enabled for both Owner & signed-in writers)
+        function submitComment(e) {
+            e.preventDefault();
+            if (!currentSession || !activeThreadId) return;
+            const input = document.getElementById("thread-comment-input");
+            const errEl = document.getElementById("thread-comment-error");
+            const body = input.value.trim();
+            const err = validateContent(body);
+            if (err) {
+                errEl.textContent = err;
+                errEl.classList.remove("hidden");
+                return;
+            }
+            const data = loadData();
+            const t = data.threads.find(x => x.id === activeThreadId);
+            if (!t) return;
+            t.comments.push({
+                id: uid(),
+                author: currentSession.nickname,
+                isOwner: currentSession.role === "owner",
+                body,
+                pinned: false,
+                createdAt: new Date().toISOString(),
+                replies: []
+            });
+            saveData(data);
+            input.value = "";
+            updateCounter("thread-comment-input", "thread-comment-counter");
+            errEl.classList.add("hidden");
+            showToast("Comment posted to thread");
+            renderThreadDetail();
+        }
+        function toggleReplyForm(commentId) {
+            document.getElementById(`reply-form-wrap-${commentId}`).classList.toggle("hidden");
+        }
+        function submitReply(e, threadId, commentId) {
+            e.preventDefault();
+            if (!currentSession) return;
+            const input = document.getElementById(`reply-input-${commentId}`);
+            const errEl = document.getElementById(`reply-err-${commentId}`);
+            const body = input.value.trim();
+            const err = validateContent(body);
+            if (err) {
+                errEl.textContent = err;
+                errEl.classList.remove("hidden");
+                return;
+            }
+            const data = loadData();
+            const c = data.threads.find(x => x.id === threadId)?.comments.find(x => x.id === commentId);
+            if (!c) return;
+            c.replies.push({
+                id: uid(),
+                author: currentSession.nickname,
+                isOwner: currentSession.role === "owner",
+                body,
+                createdAt: new Date().toISOString()
+            });
+            saveData(data);
+            showToast("Reply posted");
+            renderThreadDetail();
+        }
+        function deleteComment(threadId, commentId) {
+            if (!currentSession || currentSession.role !== "owner") return;
+            const data = loadData();
+            const t = data.threads.find(x => x.id === threadId);
+            if (!t) return;
+            t.comments = t.comments.filter(c => c.id !== commentId);
+            saveData(data);
+            showToast("Comment deleted");
+            renderThreadDetail();
+            renderWinnersBoard();
+        }
+        function deleteReply(threadId, commentId, replyId) {
+            if (!currentSession || currentSession.role !== "owner") return;
+            const data = loadData();
+            const c = data.threads.find(x => x.id === threadId)?.comments.find(x => x.id === commentId);
+            if (!c) return;
+            c.replies = c.replies.filter(r => r.id !== replyId);
+            saveData(data);
+            showToast("Reply deleted");
+            renderThreadDetail();
+        }
+        function togglePinComment(threadId, commentId) {
+            if (!currentSession) return;
+            const data = loadData();
+            const t = data.threads.find(x => x.id === threadId);
+            const c = t?.comments.find(x => x.id === commentId);
+            if (!c) return;
+
+            if (currentSession.role === "owner") {
+                c.pinned = !c.pinned;
+                saveData(data);
+                renderThreadDetail();
+                return;
+            }
+            const isEffortWinner = t.awards.effort.some(w => w.author.toLowerCase() === currentSession.nickname.toLowerCase());
+            if (isEffortWinner) {
+                const key = currentSession.nickname.toLowerCase();
+                if (t.effortPins[key] && t.effortPins[key] !== commentId) {
+                    const prev = t.comments.find(x => x.id === t.effortPins[key]);
+                    if (prev) prev.pinned = false;
+                }
+                if (t.effortPins[key] === commentId) {
+                    c.pinned = false;
+                    delete t.effortPins[key];
+                } else {
+                    c.pinned = true;
+                    t.effortPins[key] = commentId;
+                }
+                saveData(data);
+                showToast("Pin updated");
+                renderThreadDetail();
+            }
+        }
+        function assignMostInfo(threadId, commentId) {
+            if (!currentSession || currentSession.role !== "owner") return;
+            const data = loadData();
+            const t = data.threads.find(x => x.id === threadId);
+            const c = t?.comments.find(x => x.id === commentId);
+            if (!c) return;
+            t.awards.mostInfo = { commentId, author: c.author };
+            c.pinned = true;
+            saveData(data);
+            showToast(`Awarded Most Informative Content to ${c.author}`);
+            renderThreadDetail();
+            renderWinnersBoard();
+        }
+        function assignEffort(threadId, commentId) {
+            if (!currentSession || currentSession.role !== "owner") return;
+            const data = loadData();
+            const t = data.threads.find(x => x.id === threadId);
+            const c = t?.comments.find(x => x.id === commentId);
+            if (!c) return;
+            if (t.awards.effort.some(w => w.commentId === commentId)) {
+                t.awards.effort = t.awards.effort.filter(w => w.commentId !== commentId);
+            } else {
+                if (t.awards.effort.length >= 3) {
+                    showToast("Maximum 3 Highly Appreciated Effort winners per thread.");
+                    return;
+                }
+                t.awards.effort.push({ commentId, author: c.author });
+            }
+            saveData(data);
+            showToast("Updated Effort awards");
+            renderThreadDetail();
+            renderWinnersBoard();
+        }
+
+        // Topic Winners Board
+        function renderWinnersBoard() {
+            const box = document.getElementById("winners-board-container");
+            const threads = loadData().threads;
+            if (threads.length === 0) {
+                box.innerHTML = `<div class="bg-white rounded-3xl p-8 text-center border border-sage-200/80 text-xs text-earth-500">No threads or award winners yet.</div>`;
+                return;
+            }
+            box.innerHTML = threads.map(t => `
+                <article class="bg-white rounded-3xl p-5 shadow-soft border border-sage-200/70 space-y-3">
+                    <h3 class="font-serif text-lg font-bold text-sage-900">${escapeHTML(t.title)}</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                        <div class="p-3 rounded-2xl bg-amber-50/70 border border-amber-200">
+                            <div class="font-semibold text-amber-900 mb-1">🏆 Most Informative Content</div>
+                            <div class="text-earth-800">${t.awards.mostInfo ? escapeHTML(t.awards.mostInfo.author) : "Not assigned yet"}</div>
+                        </div>
+                        <div class="p-3 rounded-2xl bg-sage-50 border border-sage-200">
+                            <div class="font-semibold text-sage-900 mb-1">🌟 Highly Appreciated Effort</div>
+                            <div class="text-earth-800">${t.awards.effort.length ? t.awards.effort.map(w => escapeHTML(w.author)).join(", ") : "None assigned yet"}</div>
+                        </div>
+                    </div>
+                </article>
+            `).join("");
+        }
+
+        // Private Per-User Sticky Notes (Add, Edit, Color-Code, Delete)
+        function getStickyKey() {
+            if (!currentSession) return null;
+            return currentSession.role === "owner" ? "OWNER" : `${currentSession.nickname.toLowerCase()}::${currentSession.pin}`;
+        }
+        function toggleStickyDrawer(forceState) {
+            const drawer = document.getElementById("sticky-notes-drawer");
+            if (!currentSession) { drawer.classList.add("hidden"); return; }
+            const open = typeof forceState === "boolean" ? forceState : drawer.classList.contains("hidden");
+            drawer.classList.toggle("hidden", !open);
+            if (open) renderStickyNotes();
+        }
+        function selectStickyColor(color) {
+            selectedStickyColor = color;
+            document.querySelectorAll(".sticky-color-btn").forEach(btn => {
+                btn.classList.toggle("ring-2", btn.dataset.scolor === color);
+                btn.classList.toggle("ring-sage-700", btn.dataset.scolor === color);
+            });
+        }
+        function resetStickyForm() {
+            document.getElementById("sticky-edit-id").value = "";
+            document.getElementById("sticky-input").value = "";
+            document.getElementById("sticky-submit-btn").textContent = "Add Note";
+            document.getElementById("sticky-cancel-edit").classList.add("hidden");
+        }
+        function editStickyNote(id) {
+            const note = (loadData().stickyNotes[getStickyKey()] || []).find(n => n.id === id);
+            if (!note) return;
+            document.getElementById("sticky-edit-id").value = note.id;
+            document.getElementById("sticky-input").value = note.text;
+            selectStickyColor(note.color || "sage");
+            document.getElementById("sticky-submit-btn").textContent = "Save";
+            document.getElementById("sticky-cancel-edit").classList.remove("hidden");
+        }
+        document.getElementById("sticky-form").addEventListener("submit", e => {
+            e.preventDefault();
+            const key = getStickyKey();
+            const editId = document.getElementById("sticky-edit-id").value;
+            const text = document.getElementById("sticky-input").value.trim();
+            if (!key || !text) return;
+            const data = loadData();
+            if (!data.stickyNotes[key]) data.stickyNotes[key] = [];
+            if (editId) {
+                const n = data.stickyNotes[key].find(x => x.id === editId);
+                if (n) { n.text = text; n.color = selectedStickyColor; n.updatedAt = new Date().toISOString(); }
+            } else {
+                data.stickyNotes[key].unshift({ id: uid(), text, color: selectedStickyColor, updatedAt: new Date().toISOString() });
+            }
+            saveData(data);
+            resetStickyForm();
+            renderStickyNotes();
+        });
+        function deleteStickyNote(id) {
+            const key = getStickyKey();
+            if (!key) return;
+            const data = loadData();
+            data.stickyNotes[key] = (data.stickyNotes[key] || []).filter(n => n.id !== id);
+            saveData(data);
+            renderStickyNotes();
+        }
+        function renderStickyNotes() {
+            const list = loadData().stickyNotes[getStickyKey()] || [];
+            const box = document.getElementById("sticky-notes-list");
+            if (list.length === 0) {
+                box.innerHTML = `<p class="text-[11px] text-earth-500 text-center py-6">No private notes yet.</p>`;
+                return;
+            }
+            const colors = {
+                sage: "bg-sage-100 border-sage-200",
+                cream: "bg-cream-warm border-earth-200",
+                terracotta: "bg-terracotta-50 border-terracotta-200",
+                sky: "bg-sky-50 border-sky-200"
+            };
+            box.innerHTML = list.map(n => `
+                <div class="p-3 rounded-2xl border ${colors[n.color] || colors.sage} space-y-2 text-xs text-sage-900">
+                    <p class="whitespace-pre-line leading-relaxed">${escapeHTML(n.text)}</p>
+                    <div class="flex items-center justify-end gap-2.5 pt-1 border-t border-black/5 text-[10px] font-semibold">
+                        <button onclick="editStickyNote('${n.id}')" class="text-sage-700 hover:underline cursor-pointer">Edit</button>
+                        <button onclick="deleteStickyNote('${n.id}')" class="text-red-600 hover:underline cursor-pointer">Delete</button>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        // Refresh App
+        function refreshAll() {
+            if (currentSession && currentSession.role === "user" && isRestricted(currentSession.nickname)) {
+                saveSession(null);
+                showToast("Access restricted by Owner.");
+            }
+            renderHeader();
+            renderAnnouncements();
+            renderDiscussions();
+            renderWinnersBoard();
+        }
+
+        // Init
+        window.onload = () => {
+            currentSession = loadSession();
+            selectStickyColor("sage");
+            switchTab("discussions");
+            refreshAll();
+        };
+    </script>
+</body>
+</html>

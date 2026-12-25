@@ -150,20 +150,23 @@
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
                                 </svg>
                             </div>
-                            <h3 class="font-serif text-2xl font-bold text-sage-900 mb-1">Join Eco vibes</h3>
-                            <p class="text-xs text-earth-700 mb-4 leading-relaxed">Sign in with your Eco-Nickname and a 4-digit PIN to browse separate discussion threads, post comments & replies, and access your private Sticky Notes.</p>
+                            <h3 id="guest-signin-title" class="font-serif text-2xl font-bold text-sage-900 mb-1">Join Eco vibes</h3>
+                            <p id="guest-signin-subtitle" class="text-xs text-earth-700 mb-4 leading-relaxed">Sign in with your Eco-Nickname and a 4-digit PIN to browse separate discussion threads, post comments & replies, and access your private Sticky Notes.</p>
 
                             <div id="guest-signin-error" class="hidden mb-3 p-2.5 rounded-xl bg-red-50 border border-red-200 text-red-800 text-xs font-medium text-left"></div>
 
                             <form id="guest-signin-form" class="space-y-2.5 text-left">
                                 <input id="guest-signin-nickname" type="text" maxlength="24" placeholder="Eco-Nickname (e.g., GreenFern)" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-sage-200 text-sm text-sage-900 placeholder:text-earth-500/70 focus:outline-none focus:ring-2 focus:ring-sage-500">
                                 <input id="guest-signin-pin" type="password" inputmode="numeric" maxlength="4" placeholder="4-Digit PIN" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-sage-200 text-sm tracking-[0.25em] font-semibold text-sage-900 placeholder:tracking-normal placeholder:font-normal placeholder:text-earth-500/70 focus:outline-none focus:ring-2 focus:ring-sage-500">
-                                <button type="submit" class="w-full py-2.5 rounded-xl bg-sage-700 hover:bg-sage-800 text-cream text-sm font-semibold shadow-sm transition-colors cursor-pointer">
+                                <button id="guest-signin-submit" type="submit" class="w-full py-2.5 rounded-xl bg-sage-700 hover:bg-sage-800 text-cream text-sm font-semibold shadow-sm transition-colors cursor-pointer">
                                     Sign In / Create Account
                                 </button>
                             </form>
 
-                            <div class="mt-4 pt-3.5 border-t border-sage-100 flex items-center justify-center">
+                            <div class="mt-4 pt-3.5 border-t border-sage-100 flex items-center justify-center gap-4">
+                                <button id="guest-switch-account-btn" onclick="switchAccount()" class="hidden text-xs font-medium text-sage-700 hover:text-sage-900 underline underline-offset-2 cursor-pointer">
+                                    Use another account
+                                </button>
                                 <button onclick="openOwnerModal()" class="text-xs font-semibold text-earth-700 hover:text-sage-900 underline underline-offset-2 cursor-pointer">
                                     Owner Entry (Alia B.)
                                 </button>
@@ -315,18 +318,22 @@
     <div id="signin-modal" class="hidden fixed inset-0 z-50 bg-sage-900/40 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="w-full max-w-sm bg-white rounded-3xl p-6 shadow-card border border-sage-200">
             <div class="flex items-center justify-between mb-4">
-                <h3 class="font-serif text-xl font-bold text-sage-900">Sign In / Join</h3>
+                <h3 id="signin-modal-title" class="font-serif text-xl font-bold text-sage-900">Sign In / Join</h3>
                 <button onclick="closeModal('signin-modal')" class="text-earth-500 hover:text-sage-900 text-xl leading-none cursor-pointer">&times;</button>
             </div>
+            <p id="signin-modal-subtitle" class="hidden text-xs text-earth-600 mb-3"></p>
             <div id="signin-error" class="hidden mb-3 p-2.5 rounded-xl bg-red-50 border border-red-200 text-red-800 text-xs font-medium"></div>
             <form id="signin-form" class="space-y-3">
                 <input id="signin-nickname" type="text" maxlength="24" placeholder="Eco-Nickname" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-sage-200 text-sm focus:outline-none focus:ring-2 focus:ring-sage-500">
                 <input id="signin-pin" type="password" inputmode="numeric" maxlength="4" placeholder="4-Digit PIN" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-sage-200 text-sm tracking-[0.25em] font-semibold focus:outline-none focus:ring-2 focus:ring-sage-500">
-                <button type="submit" class="w-full py-2.5 rounded-xl bg-sage-700 hover:bg-sage-800 text-cream text-sm font-semibold cursor-pointer">
+                <button id="signin-modal-submit" type="submit" class="w-full py-2.5 rounded-xl bg-sage-700 hover:bg-sage-800 text-cream text-sm font-semibold cursor-pointer">
                     Continue
                 </button>
             </form>
-            <div class="mt-4 pt-3 border-t border-sage-100 text-center">
+            <div class="mt-4 pt-3 border-t border-sage-100 text-center flex items-center justify-center gap-4">
+                <button id="modal-switch-account-btn" onclick="switchAccount()" class="hidden text-xs font-medium text-sage-700 hover:text-sage-900 underline underline-offset-2 cursor-pointer">
+                    Use another account
+                </button>
                 <button onclick="closeModal('signin-modal'); openOwnerModal();" class="text-xs font-semibold text-earth-700 hover:text-sage-900 underline underline-offset-2 cursor-pointer">
                     Owner Entry (Alia B.)
                 </button>
@@ -428,6 +435,7 @@
         // Fresh v7 Storage Keys (Zero fake/pre-populated data)
         const STORAGE_KEY = "ecovibes_v7_data";
         const SESSION_KEY = "ecovibes_v7_session";
+        const LAST_USER_KEY = "ecovibes_v7_last_user";
 
         // Strict Moderation Rules
         const PROFANITY_LIST = [
@@ -489,6 +497,75 @@
             currentSession = session;
             if (session) localStorage.setItem(SESSION_KEY, JSON.stringify(session));
             else localStorage.removeItem(SESSION_KEY);
+        }
+        function getLastUser() {
+            try {
+                return localStorage.getItem(LAST_USER_KEY) || "";
+            } catch {
+                return "";
+            }
+        }
+        function setLastUser(nickname) {
+            try {
+                if (nickname) localStorage.setItem(LAST_USER_KEY, nickname);
+                else localStorage.removeItem(LAST_USER_KEY);
+            } catch {}
+        }
+        function updateSignInUI() {
+            const lastUser = getLastUser();
+            const isReturning = Boolean(lastUser);
+
+            // Guest overlay sign-in form
+            const guestTitle = document.getElementById("guest-signin-title");
+            const guestSub = document.getElementById("guest-signin-subtitle");
+            const guestNick = document.getElementById("guest-signin-nickname");
+            const guestSubmit = document.getElementById("guest-signin-submit");
+            const guestSwitch = document.getElementById("guest-switch-account-btn");
+            if (isReturning) {
+                guestTitle.textContent = `Welcome back, ${lastUser}`;
+                guestSub.textContent = "Enter your 4-digit PIN to log back into Eco vibes.";
+                guestNick.value = lastUser;
+                guestNick.classList.add("hidden");
+                guestSubmit.textContent = "Log In with PIN";
+                guestSwitch.classList.remove("hidden");
+            } else {
+                guestTitle.textContent = "Join Eco vibes";
+                guestSub.textContent = "Sign in with your Eco-Nickname and a 4-digit PIN to browse separate discussion threads, post comments & replies, and access your private Sticky Notes.";
+                guestNick.value = "";
+                guestNick.classList.remove("hidden");
+                guestSubmit.textContent = "Sign In / Create Account";
+                guestSwitch.classList.add("hidden");
+            }
+
+            // Modal sign-in form
+            const modalTitle = document.getElementById("signin-modal-title");
+            const modalSub = document.getElementById("signin-modal-subtitle");
+            const modalNick = document.getElementById("signin-nickname");
+            const modalSubmit = document.getElementById("signin-modal-submit");
+            const modalSwitch = document.getElementById("modal-switch-account-btn");
+            if (isReturning) {
+                modalTitle.textContent = `Welcome back, ${lastUser}`;
+                modalSub.textContent = "Enter your 4-digit PIN to continue.";
+                modalSub.classList.remove("hidden");
+                modalNick.value = lastUser;
+                modalNick.classList.add("hidden");
+                modalSubmit.textContent = "Log In with PIN";
+                modalSwitch.classList.remove("hidden");
+            } else {
+                modalTitle.textContent = "Sign In / Join";
+                modalSub.textContent = "";
+                modalSub.classList.add("hidden");
+                modalNick.value = "";
+                modalNick.classList.remove("hidden");
+                modalSubmit.textContent = "Continue";
+                modalSwitch.classList.add("hidden");
+            }
+        }
+        function switchAccount() {
+            setLastUser("");
+            document.getElementById("guest-signin-error").classList.add("hidden");
+            document.getElementById("signin-error").classList.add("hidden");
+            updateSignInUI();
         }
 
         // Utilities
@@ -632,10 +709,12 @@
                     return false;
                 }
                 saveSession({ role: "user", nickname: data.users[key].nickname, pin });
+                setLastUser(data.users[key].nickname);
             } else {
                 data.users[key] = { nickname, pin };
                 saveData(data);
                 saveSession({ role: "user", nickname, pin });
+                setLastUser(nickname);
             }
             errEl.classList.add("hidden");
             showToast(`Welcome, ${currentSession.nickname}!`);
@@ -1337,6 +1416,7 @@
                 saveSession(null);
                 showToast("Access restricted by Owner.");
             }
+            updateSignInUI();
             renderHeader();
             renderAnnouncements();
             renderDiscussions();

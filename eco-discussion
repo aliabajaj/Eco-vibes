@@ -98,7 +98,7 @@
                 </button>
             </nav>
 
-            <!-- Right Controls (Sticky Notes toggle, Owner Tools, User Badge, Sign Out) -->
+            <!-- Right Controls -->
             <div id="header-controls" class="flex items-center gap-1.5 sm:gap-2 shrink-0"></div>
         </div>
     </header>
@@ -133,7 +133,6 @@
             <!-- GUEST VIEW (Not Signed In): Latest 3-4 Comments + Frosted Glass Blur Overlay -->
             <div id="guest-discussions-view" class="hidden">
                 <div class="relative rounded-3xl overflow-hidden border border-sage-200/80 bg-white shadow-soft min-h-[430px]">
-                    <!-- Preview Content Behind Blur -->
                     <div class="p-5 sm:p-6 space-y-3.5 select-none pointer-events-none">
                         <div class="flex items-center justify-between">
                             <h3 class="font-serif text-lg font-bold text-sage-900">Latest Community Comments</h3>
@@ -142,7 +141,6 @@
                         <div id="guest-preview-comments" class="space-y-3"></div>
                     </div>
 
-                    <!-- Frosted Glass Blur Overlay with Sign-In / Owner Entry Card -->
                     <div class="absolute inset-0 backdrop-blur-md bg-cream/65 flex items-center justify-center p-4 sm:p-6 z-10">
                         <div class="w-full max-w-md bg-white/95 rounded-3xl p-6 sm:p-7 shadow-card border border-sage-200/90 text-center">
                             <div class="w-12 h-12 mx-auto mb-3 rounded-2xl bg-sage-100 text-sage-700 flex items-center justify-center">
@@ -151,7 +149,7 @@
                                 </svg>
                             </div>
                             <h3 id="guest-signin-title" class="font-serif text-2xl font-bold text-sage-900 mb-1">Join Eco vibes</h3>
-                            <p id="guest-signin-subtitle" class="text-xs text-earth-700 mb-4 leading-relaxed">Sign in with your Eco-Nickname and a 4-digit PIN to browse separate discussion threads, post comments & replies, and access your private Sticky Notes.</p>
+                            <p id="guest-signin-subtitle" class="text-xs text-earth-700 mb-4 leading-relaxed">Sign in with your Eco-Nickname and a 4-digit PIN to browse separate discussion threads, post comments &amp; replies, and access your private Sticky Notes.</p>
 
                             <div id="guest-signin-error" class="hidden mb-3 p-2.5 rounded-xl bg-red-50 border border-red-200 text-red-800 text-xs font-medium text-left"></div>
 
@@ -164,9 +162,6 @@
                             </form>
 
                             <div class="mt-4 pt-3.5 border-t border-sage-100 flex items-center justify-center gap-4">
-                                <button id="guest-switch-account-btn" onclick="switchAccount()" class="hidden text-xs font-medium text-sage-700 hover:text-sage-900 underline underline-offset-2 cursor-pointer">
-                                    Use another account
-                                </button>
                                 <button onclick="openOwnerModal()" class="text-xs font-semibold text-earth-700 hover:text-sage-900 underline underline-offset-2 cursor-pointer">
                                     Owner Entry (Alia B.)
                                 </button>
@@ -176,12 +171,10 @@
                 </div>
             </div>
 
-            <!-- AUTHENTICATED VIEW (Signed-In User & Owner) -->
+            <!-- AUTHENTICATED VIEW -->
             <div id="auth-discussions-view" class="hidden space-y-5">
-
                 <!-- THREADS LIST VIEW -->
                 <div id="threads-list-view" class="space-y-5">
-                    <!-- Search Bar + Create Thread Button -->
                     <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
                         <div class="relative flex-1">
                             <svg class="w-4 h-4 text-sage-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -194,7 +187,6 @@
                         </button>
                     </div>
 
-                    <!-- Winner Privilege Banner / Create Next Discussion Thread -->
                     <div id="winner-create-banner" class="hidden bg-amber-50/90 rounded-3xl p-4 sm:p-5 border border-amber-200 shadow-soft flex flex-wrap items-center justify-between gap-3">
                         <div class="flex items-center gap-3">
                             <span class="text-2xl">🏆</span>
@@ -208,7 +200,6 @@
                         </button>
                     </div>
 
-                    <!-- Threads Grid -->
                     <div id="threads-container" class="grid grid-cols-1 gap-4"></div>
                 </div>
 
@@ -221,10 +212,8 @@
                         <div id="thread-detail-owner-actions" class="flex items-center gap-2"></div>
                     </div>
 
-                    <!-- Thread Header Card -->
                     <div id="thread-detail-header" class="bg-white rounded-3xl p-5 sm:p-6 shadow-soft border border-sage-200/70"></div>
 
-                    <!-- Comments Card -->
                     <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-soft border border-sage-200/70 space-y-5">
                         <div class="flex items-center justify-between border-b border-sage-100 pb-3">
                             <h3 class="font-serif text-lg font-bold text-sage-900">Thread Discussion</h3>
@@ -233,7 +222,6 @@
 
                         <div id="thread-comments-list" class="space-y-3.5"></div>
 
-                        <!-- Comment Composer for Active Thread -->
                         <form id="thread-comment-form" onsubmit="submitComment(event)" class="pt-4 border-t border-sage-100 space-y-2">
                             <label class="block text-xs font-semibold text-sage-800">Add a comment to this thread <span class="font-normal text-earth-500">(open to Owner &amp; all signed-in writers)</span></label>
                             <div id="thread-comment-error" class="hidden p-2.5 rounded-xl bg-red-50 border border-red-200 text-red-800 text-xs font-medium"></div>
@@ -253,7 +241,7 @@
         <!-- TAB 2: TOPIC WINNERS BOARD -->
         <section id="view-winners" class="hidden space-y-6">
             <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-soft border border-sage-200/70">
-                <h2 class="font-serif text-lg font-bold text-sage-900 mb-3">Awards & Privileges Guide</h2>
+                <h2 class="font-serif text-lg font-bold text-sage-900 mb-3">Awards &amp; Privileges Guide</h2>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div class="p-4 rounded-2xl bg-amber-50/80 border border-amber-200">
                         <div class="flex items-center gap-2 mb-1.5">
@@ -278,7 +266,7 @@
 
     <!-- Footer -->
     <footer class="py-6 text-center text-[11px] text-earth-500 border-t border-sage-200/60 mt-10">
-        Eco vibes &middot; Separate eco-discussion threads kept respectful, clean, and environment-focused.
+        Eco vibes &middot; Live worldwide eco-discussion threads kept respectful, clean, and environment-focused.
     </footer>
 
     <!-- Collapsible Side Drawer: Private Per-User Sticky Notes -->
@@ -293,7 +281,7 @@
             <button onclick="toggleStickyDrawer(false)" class="text-cream/80 hover:text-cream text-xl leading-none cursor-pointer">&times;</button>
         </div>
         <div class="p-4 border-b border-sage-100 bg-cream-soft">
-            <p class="text-[11px] text-earth-500 mb-2">Strictly private to your account on this device.</p>
+            <p class="text-[11px] text-earth-500 mb-2">Strictly private to your account. Nobody else can see these notes.</p>
             <form id="sticky-form" class="space-y-2.5">
                 <input id="sticky-edit-id" type="hidden">
                 <textarea id="sticky-input" rows="3" placeholder="Write a private note..." class="w-full px-3 py-2 rounded-xl bg-white border border-sage-200 text-xs text-sage-900 focus:outline-none focus:ring-2 focus:ring-sage-500 resize-none"></textarea>
@@ -321,7 +309,6 @@
                 <h3 id="signin-modal-title" class="font-serif text-xl font-bold text-sage-900">Sign In / Join</h3>
                 <button onclick="closeModal('signin-modal')" class="text-earth-500 hover:text-sage-900 text-xl leading-none cursor-pointer">&times;</button>
             </div>
-            <p id="signin-modal-subtitle" class="hidden text-xs text-earth-600 mb-3"></p>
             <div id="signin-error" class="hidden mb-3 p-2.5 rounded-xl bg-red-50 border border-red-200 text-red-800 text-xs font-medium"></div>
             <form id="signin-form" class="space-y-3">
                 <input id="signin-nickname" type="text" maxlength="24" placeholder="Eco-Nickname" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-sage-200 text-sm focus:outline-none focus:ring-2 focus:ring-sage-500">
@@ -331,9 +318,6 @@
                 </button>
             </form>
             <div class="mt-4 pt-3 border-t border-sage-100 text-center flex items-center justify-center gap-4">
-                <button id="modal-switch-account-btn" onclick="switchAccount()" class="hidden text-xs font-medium text-sage-700 hover:text-sage-900 underline underline-offset-2 cursor-pointer">
-                    Use another account
-                </button>
                 <button onclick="closeModal('signin-modal'); openOwnerModal();" class="text-xs font-semibold text-earth-700 hover:text-sage-900 underline underline-offset-2 cursor-pointer">
                     Owner Entry (Alia B.)
                 </button>
@@ -359,30 +343,59 @@
         </div>
     </div>
 
-    <!-- MODAL: Owner Tools / Manage Users & Restrictions -->
+    <!-- MODAL: Owner Tools (Members List + Restrictions + Export/Import) -->
     <div id="owner-tools-modal" class="hidden fixed inset-0 z-50 bg-sage-900/40 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="w-full max-w-md bg-white rounded-3xl p-6 shadow-card border border-sage-200 space-y-4">
+        <div class="w-full max-w-lg bg-white rounded-3xl p-6 shadow-card border border-sage-200 space-y-5 max-h-[90vh] overflow-y-auto">
             <div class="flex items-center justify-between">
                 <div>
-                    <h3 class="font-serif text-xl font-bold text-sage-900">Manage Users / Restrictions</h3>
-                    <p class="text-[11px] text-earth-500">Restrict (ban) or unrestrict any Eco-Nickname.</p>
+                    <h3 class="font-serif text-xl font-bold text-sage-900">Owner Tools</h3>
+                    <p class="text-[11px] text-earth-500">View all members, manage restrictions, and export/import forum data.</p>
                 </div>
                 <button onclick="closeModal('owner-tools-modal')" class="text-earth-500 hover:text-sage-900 text-xl leading-none cursor-pointer">&times;</button>
             </div>
-            <form id="restrict-user-form" class="flex gap-2">
-                <input id="restrict-nickname-input" type="text" maxlength="24" placeholder="Enter Eco-Nickname..." class="flex-1 px-3.5 py-2 rounded-xl bg-cream border border-sage-200 text-xs text-sage-900 focus:outline-none focus:ring-2 focus:ring-sage-500">
-                <button type="submit" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-semibold cursor-pointer shrink-0">
-                    Restrict
-                </button>
-            </form>
+
+            <!-- Export / Import Backup -->
+            <div class="p-4 rounded-2xl bg-sage-50 border border-sage-200 space-y-2.5">
+                <h4 class="text-xs font-semibold text-sage-900">Export / Import Forum Data</h4>
+                <p class="text-[11px] text-earth-600">Download a backup JSON of all public forum data (announcements, threads, comments, awards, members) or import one to restore.</p>
+                <div class="flex flex-wrap gap-2">
+                    <button type="button" onclick="exportForumData()" class="px-3.5 py-2 rounded-xl bg-sage-700 hover:bg-sage-800 text-cream text-xs font-semibold cursor-pointer">
+                        Export JSON
+                    </button>
+                    <label class="px-3.5 py-2 rounded-xl bg-white border border-sage-300 hover:bg-sage-100 text-sage-800 text-xs font-semibold cursor-pointer">
+                        Import JSON
+                        <input id="import-json-input" type="file" accept=".json,application/json" onchange="importForumData(event)" class="hidden">
+                    </label>
+                </div>
+            </div>
+
+            <!-- Logged-In Members List (Everyone who ever signed in) -->
             <div class="space-y-2">
-                <h4 class="text-xs font-semibold text-sage-800">Currently Restricted</h4>
-                <div id="restricted-users-list" class="flex flex-wrap gap-2"></div>
+                <div class="flex items-center justify-between">
+                    <h4 class="text-xs font-semibold text-sage-800">All Logged-In Members</h4>
+                    <span id="members-count-badge" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-sage-100 text-sage-800">0</span>
+                </div>
+                <div id="members-list-container" class="flex flex-wrap gap-2 max-h-36 overflow-y-auto p-3 rounded-2xl bg-cream border border-sage-100"></div>
+            </div>
+
+            <!-- Restrict Users -->
+            <div class="space-y-2.5">
+                <h4 class="text-xs font-semibold text-sage-800">Restrict / Unrestrict Users</h4>
+                <form id="restrict-user-form" class="flex gap-2">
+                    <input id="restrict-nickname-input" type="text" maxlength="24" placeholder="Enter Eco-Nickname..." class="flex-1 px-3.5 py-2 rounded-xl bg-cream border border-sage-200 text-xs text-sage-900 focus:outline-none focus:ring-2 focus:ring-sage-500">
+                    <button type="submit" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-semibold cursor-pointer shrink-0">
+                        Restrict
+                    </button>
+                </form>
+                <div class="space-y-1.5">
+                    <span class="text-[11px] font-medium text-earth-500">Currently Restricted:</span>
+                    <div id="restricted-users-list" class="flex flex-wrap gap-2"></div>
+                </div>
             </div>
         </div>
     </div>
 
-    <!-- MODAL: Announcement Composer (Owner Only) -->
+    <!-- MODAL: Announcement Composer -->
     <div id="announcement-modal" class="hidden fixed inset-0 z-50 bg-sage-900/40 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="w-full max-w-md bg-white rounded-3xl p-6 shadow-card border border-sage-200">
             <div class="flex items-center justify-between mb-4">
@@ -401,7 +414,7 @@
         </div>
     </div>
 
-    <!-- MODAL: Create / Edit Thread (Owner or Most Informative Content Winner) -->
+    <!-- MODAL: Create / Edit Thread -->
     <div id="thread-modal" class="hidden fixed inset-0 z-50 bg-sage-900/40 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="w-full max-w-md bg-white rounded-3xl p-6 shadow-card border border-sage-200">
             <div class="flex items-center justify-between mb-4">
@@ -427,17 +440,16 @@
     <!-- Toast Notification -->
     <div id="toast" class="hidden fixed top-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-2xl bg-sage-900 text-cream text-xs font-semibold shadow-card"></div>
 
-    <script>
-        // Secret Owner Code
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Secret Owner Code (Unchanged)
         const OWNER_CODE = "vibeseco-K&A";
         const OWNER_NAME = "Alia B.";
 
-        // Fresh v7 Storage Keys (Zero fake/pre-populated data)
-        const STORAGE_KEY = "ecovibes_v7_data";
-        const SESSION_KEY = "ecovibes_v7_session";
-        const LAST_USER_KEY = "ecovibes_v7_last_user";
-
-        // Strict Moderation Rules
+        // Moderation Rules
         const PROFANITY_LIST = [
             "fuck", "shit", "bitch", "asshole", "bastard", "damn", "dick", "piss",
             "slut", "whore", "idiot", "stupid", "moron", "retard", "kill yourself", "kys"
@@ -453,119 +465,97 @@
             "article request", "make an article", "cover an article", "please write an article"
         ];
 
+        // Global App State (synced in real time with Firestore)
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        let db = null;
+        let auth = null;
+        let fbUser = null;
+
+        let publicState = {
+            users: {},          // { [lowercaseNick]: { nickname, pin, lastSeen } }
+            announcements: [],  // [{ id, title, body, createdAt }]
+            threads: [],        // [{ id, title, desc, author, isOwnerAuthor, createdAt, awards, effortPins, comments }]
+            restricted: []      // [nickname, ...]
+        };
+        let privateNotes = [];  // Current user's personal sticky notes (NEVER shared)
         let currentSession = null;
         let activeTab = "discussions";
         let activeThreadId = null;
         let selectedStickyColor = "sage";
         let toastTimer = null;
+        let unsubPublic = null;
+        let unsubNotes = null;
 
-        // Data Helpers
-        function getDefaultData() {
-            return {
-                users: {},          // { [lowercaseNick]: { nickname, pin } }
-                announcements: [],  // [{ id, title, body, createdAt }]
-                threads: [],        // [{ id, title, desc, author, isOwnerAuthor, createdAt, awards: { mostInfo: null, effort: [] }, effortPins: {}, comments: [] }]
-                restricted: [],     // [nickname, ...]
-                stickyNotes: {}     // { ["nick::pin" | "OWNER"]: [{ id, text, color, updatedAt }] }
-            };
+        // Firestore Path Helpers (Strict Rule 1)
+        function getPublicDocRef() {
+            return doc(db, 'artifacts', appId, 'public', 'data', 'forum_state', 'main');
         }
-        function loadData() {
+        function getPrivateNotesDocRef() {
+            if (!fbUser || !currentSession) return null;
+            const safeKey = currentSession.role === 'owner'
+                ? 'OWNER_NOTES'
+                : `USER_${currentSession.nickname.toLowerCase().replace(/[^a-z0-9]/g, '_')}_${currentSession.pin}`;
+            return doc(db, 'artifacts', appId, 'users', fbUser.uid, 'sticky_notes', safeKey);
+        }
+
+        async function savePublicState() {
+            if (!fbUser || !db) {
+                showToast("Connecting to cloud database...");
+                return;
+            }
             try {
-                const raw = localStorage.getItem(STORAGE_KEY);
-                if (!raw) {
-                    const fresh = getDefaultData();
-                    localStorage.setItem(STORAGE_KEY, JSON.stringify(fresh));
-                    return fresh;
+                await setDoc(getPublicDocRef(), publicState);
+            } catch (err) {
+                console.error("Error saving public state:", err);
+                showToast("Could not sync change. Please retry.");
+            }
+        }
+
+        async function savePrivateNotes() {
+            if (!fbUser || !db || !currentSession) return;
+            try {
+                const ref = getPrivateNotesDocRef();
+                if (ref) await setDoc(ref, { notes: privateNotes });
+            } catch (err) {
+                console.error("Error saving private notes:", err);
+                showToast("Could not save private note.");
+            }
+        }
+
+        function subscribePublicState() {
+            if (!fbUser || !db) return;
+            if (unsubPublic) unsubPublic();
+            unsubPublic = onSnapshot(getPublicDocRef(), (snap) => {
+                if (snap.exists()) {
+                    const d = snap.data() || {};
+                    publicState = {
+                        users: d.users || {},
+                        announcements: Array.isArray(d.announcements) ? d.announcements : [],
+                        threads: Array.isArray(d.threads) ? d.threads : [],
+                        restricted: Array.isArray(d.restricted) ? d.restricted : []
+                    };
                 }
-                return { ...getDefaultData(), ...JSON.parse(raw) };
-            } catch {
-                return getDefaultData();
-            }
+                refreshAll();
+            }, (err) => {
+                console.error("Public snapshot error:", err);
+            });
         }
-        function saveData(data) {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-        }
-        function loadSession() {
-            try {
-                const raw = localStorage.getItem(SESSION_KEY);
-                return raw ? JSON.parse(raw) : null;
-            } catch {
-                return null;
-            }
-        }
-        function saveSession(session) {
-            currentSession = session;
-            if (session) localStorage.setItem(SESSION_KEY, JSON.stringify(session));
-            else localStorage.removeItem(SESSION_KEY);
-        }
-        function getLastUser() {
-            try {
-                return localStorage.getItem(LAST_USER_KEY) || "";
-            } catch {
-                return "";
-            }
-        }
-        function setLastUser(nickname) {
-            try {
-                if (nickname) localStorage.setItem(LAST_USER_KEY, nickname);
-                else localStorage.removeItem(LAST_USER_KEY);
-            } catch {}
-        }
-        function updateSignInUI() {
-            const lastUser = getLastUser();
-            const isReturning = Boolean(lastUser);
 
-            // Guest overlay sign-in form
-            const guestTitle = document.getElementById("guest-signin-title");
-            const guestSub = document.getElementById("guest-signin-subtitle");
-            const guestNick = document.getElementById("guest-signin-nickname");
-            const guestSubmit = document.getElementById("guest-signin-submit");
-            const guestSwitch = document.getElementById("guest-switch-account-btn");
-            if (isReturning) {
-                guestTitle.textContent = `Welcome back, ${lastUser}`;
-                guestSub.textContent = "Enter your 4-digit PIN to log back into Eco vibes.";
-                guestNick.value = lastUser;
-                guestNick.classList.add("hidden");
-                guestSubmit.textContent = "Log In with PIN";
-                guestSwitch.classList.remove("hidden");
-            } else {
-                guestTitle.textContent = "Join Eco vibes";
-                guestSub.textContent = "Sign in with your Eco-Nickname and a 4-digit PIN to browse separate discussion threads, post comments & replies, and access your private Sticky Notes.";
-                guestNick.value = "";
-                guestNick.classList.remove("hidden");
-                guestSubmit.textContent = "Sign In / Create Account";
-                guestSwitch.classList.add("hidden");
+        function subscribePrivateNotes() {
+            if (unsubNotes) { unsubNotes(); unsubNotes = null; }
+            privateNotes = [];
+            if (!fbUser || !db || !currentSession) {
+                renderStickyNotes();
+                return;
             }
-
-            // Modal sign-in form
-            const modalTitle = document.getElementById("signin-modal-title");
-            const modalSub = document.getElementById("signin-modal-subtitle");
-            const modalNick = document.getElementById("signin-nickname");
-            const modalSubmit = document.getElementById("signin-modal-submit");
-            const modalSwitch = document.getElementById("modal-switch-account-btn");
-            if (isReturning) {
-                modalTitle.textContent = `Welcome back, ${lastUser}`;
-                modalSub.textContent = "Enter your 4-digit PIN to continue.";
-                modalSub.classList.remove("hidden");
-                modalNick.value = lastUser;
-                modalNick.classList.add("hidden");
-                modalSubmit.textContent = "Log In with PIN";
-                modalSwitch.classList.remove("hidden");
-            } else {
-                modalTitle.textContent = "Sign In / Join";
-                modalSub.textContent = "";
-                modalSub.classList.add("hidden");
-                modalNick.value = "";
-                modalNick.classList.remove("hidden");
-                modalSubmit.textContent = "Continue";
-                modalSwitch.classList.add("hidden");
-            }
-        }
-        function switchAccount() {
-            setLastUser("");
-            document.getElementById("guest-signin-error").classList.add("hidden");
-            document.getElementById("signin-error").classList.add("hidden");
-            updateSignInUI();
+            const ref = getPrivateNotesDocRef();
+            if (!ref) return;
+            unsubNotes = onSnapshot(ref, (snap) => {
+                privateNotes = (snap.exists() && Array.isArray(snap.data()?.notes)) ? snap.data().notes : [];
+                renderStickyNotes();
+            }, (err) => {
+                console.error("Private notes snapshot error:", err);
+            });
         }
 
         // Utilities
@@ -596,12 +586,10 @@
             if (el && c) c.textContent = `${el.value.length} / 1000`;
         }
 
-        // Strict Real-Time Moderation
         function validateContent(text) {
             const clean = (text || "").trim();
             if (!clean) return "Please enter some text before submitting.";
             if (clean.length > 1000) return "Content exceeds the 1,000-character hard limit.";
-
             const lower = clean.toLowerCase();
             if (PROFANITY_LIST.some(w => lower.includes(w))) {
                 return "Inappropriate or harmful language detected. Please keep Eco vibes respectful.";
@@ -617,23 +605,22 @@
 
         function isRestricted(nickname) {
             if (!nickname) return false;
-            return loadData().restricted.some(n => n.toLowerCase() === nickname.trim().toLowerCase());
+            return publicState.restricted.some(n => n.toLowerCase() === nickname.trim().toLowerCase());
         }
         function hasMostInfoAward() {
             if (!currentSession || currentSession.role === "owner") return false;
-            return loadData().threads.some(t => t.awards.mostInfo && t.awards.mostInfo.author.toLowerCase() === currentSession.nickname.toLowerCase());
+            return publicState.threads.some(t => t.awards?.mostInfo && t.awards.mostInfo.author.toLowerCase() === currentSession.nickname.toLowerCase());
         }
         function canCreateThread() {
             return currentSession && (currentSession.role === "owner" || hasMostInfoAward());
         }
 
-        // Navigation Tabs
+        // Tabs
         function switchTab(tab) {
             activeTab = tab;
             const isDisc = tab === "discussions";
             document.getElementById("view-discussions").classList.toggle("hidden", !isDisc);
             document.getElementById("view-winners").classList.toggle("hidden", isDisc);
-
             const tDisc = document.getElementById("tab-discussions");
             const tWin = document.getElementById("tab-winners");
             if (isDisc) {
@@ -645,7 +632,7 @@
             }
         }
 
-        // Header Rendering
+        // Header
         function renderHeader() {
             const box = document.getElementById("header-controls");
             if (!currentSession) {
@@ -677,8 +664,8 @@
             }
         }
 
-        // Auth Logic
-        function handleUserSignIn(nickname, pin, errEl) {
+        // Auth (Records EVERY logged-in user into publicState.users so the Owner always sees them)
+        async function handleUserSignIn(nickname, pin, errEl) {
             if (nickname.length < 2) {
                 errEl.textContent = "Please enter an Eco-Nickname (at least 2 characters).";
                 errEl.classList.remove("hidden");
@@ -700,31 +687,30 @@
                 return false;
             }
 
-            const data = loadData();
             const key = nickname.toLowerCase();
-            if (data.users[key]) {
-                if (data.users[key].pin !== pin) {
+            if (publicState.users[key]) {
+                if (publicState.users[key].pin !== pin) {
                     errEl.textContent = "Incorrect PIN for this Eco-Nickname.";
                     errEl.classList.remove("hidden");
                     return false;
                 }
-                saveSession({ role: "user", nickname: data.users[key].nickname, pin });
-                setLastUser(data.users[key].nickname);
+                publicState.users[key].lastSeen = new Date().toISOString();
+                currentSession = { role: "user", nickname: publicState.users[key].nickname, pin };
             } else {
-                data.users[key] = { nickname, pin };
-                saveData(data);
-                saveSession({ role: "user", nickname, pin });
-                setLastUser(nickname);
+                publicState.users[key] = { nickname, pin, lastSeen: new Date().toISOString() };
+                currentSession = { role: "user", nickname, pin };
             }
+            await savePublicState();
+            subscribePrivateNotes();
             errEl.classList.add("hidden");
             showToast(`Welcome, ${currentSession.nickname}!`);
             refreshAll();
             return true;
         }
 
-        document.getElementById("signin-form").addEventListener("submit", e => {
+        document.getElementById("signin-form").addEventListener("submit", async e => {
             e.preventDefault();
-            if (handleUserSignIn(
+            if (await handleUserSignIn(
                 document.getElementById("signin-nickname").value.trim(),
                 document.getElementById("signin-pin").value.trim(),
                 document.getElementById("signin-error")
@@ -734,9 +720,9 @@
             }
         });
 
-        document.getElementById("guest-signin-form").addEventListener("submit", e => {
+        document.getElementById("guest-signin-form").addEventListener("submit", async e => {
             e.preventDefault();
-            if (handleUserSignIn(
+            if (await handleUserSignIn(
                 document.getElementById("guest-signin-nickname").value.trim(),
                 document.getElementById("guest-signin-pin").value.trim(),
                 document.getElementById("guest-signin-error")
@@ -762,7 +748,8 @@
                 return;
             }
             err.classList.add("hidden");
-            saveSession({ role: "owner", nickname: OWNER_NAME, pin: "OWNER" });
+            currentSession = { role: "owner", nickname: OWNER_NAME, pin: "OWNER" };
+            subscribePrivateNotes();
             closeModal("owner-modal");
             showToast("Signed in as Alia B. (Owner)");
             refreshAll();
@@ -771,44 +758,66 @@
         function signOut() {
             activeThreadId = null;
             toggleStickyDrawer(false);
-            saveSession(null);
+            currentSession = null;
+            if (unsubNotes) { unsubNotes(); unsubNotes = null; }
+            privateNotes = [];
             showToast("Signed out");
             refreshAll();
         }
 
-        // Owner Tools / Restrictions
+        // Owner Tools: Members List, Restrictions, Export / Import
         function openOwnerTools() {
+            renderMembersList();
             renderRestrictions();
             openModal("owner-tools-modal");
         }
-        function restrictUser(nickname) {
+
+        function renderMembersList() {
+            const members = Object.values(publicState.users || {});
+            document.getElementById("members-count-badge").textContent = members.length;
+            const el = document.getElementById("members-list-container");
+            if (members.length === 0) {
+                el.innerHTML = `<span class="text-[11px] text-earth-500">No members have logged in yet.</span>`;
+                return;
+            }
+            el.innerHTML = members
+                .sort((a, b) => (a.nickname || "").localeCompare(b.nickname || ""))
+                .map(m => `
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white border border-sage-200 text-xs font-medium text-sage-900 shadow-sm">
+                        ${escapeHTML(m.nickname)}
+                        ${isRestricted(m.nickname) ? `<span class="text-[9px] font-bold text-red-600">(Restricted)</span>` : ""}
+                    </span>
+                `).join("");
+        }
+
+        async function restrictUser(nickname) {
             if (!currentSession || currentSession.role !== "owner") return;
             const clean = nickname.trim();
             if (!clean || clean.toLowerCase() === OWNER_NAME.toLowerCase()) return;
-            const data = loadData();
-            if (!data.restricted.some(n => n.toLowerCase() === clean.toLowerCase())) {
-                data.restricted.push(clean);
-                saveData(data);
+            if (!publicState.restricted.some(n => n.toLowerCase() === clean.toLowerCase())) {
+                publicState.restricted.push(clean);
+                await savePublicState();
                 showToast(`Restricted ${clean}`);
             }
             renderRestrictions();
+            renderMembersList();
         }
-        function unrestrictUser(nickname) {
+        async function unrestrictUser(nickname) {
             if (!currentSession || currentSession.role !== "owner") return;
-            const data = loadData();
-            data.restricted = data.restricted.filter(n => n.toLowerCase() !== nickname.toLowerCase());
-            saveData(data);
+            publicState.restricted = publicState.restricted.filter(n => n.toLowerCase() !== nickname.toLowerCase());
+            await savePublicState();
             showToast(`Unrestricted ${nickname}`);
             renderRestrictions();
+            renderMembersList();
         }
-        document.getElementById("restrict-user-form").addEventListener("submit", e => {
+        document.getElementById("restrict-user-form").addEventListener("submit", async e => {
             e.preventDefault();
             const inp = document.getElementById("restrict-nickname-input");
-            restrictUser(inp.value);
+            await restrictUser(inp.value);
             inp.value = "";
         });
         function renderRestrictions() {
-            const list = loadData().restricted;
+            const list = publicState.restricted;
             const el = document.getElementById("restricted-users-list");
             if (list.length === 0) {
                 el.innerHTML = `<span class="text-[11px] text-earth-500">No restricted users right now.</span>`;
@@ -822,12 +831,52 @@
             `).join("");
         }
 
-        // Announcements (Owner CRUD)
+        function exportForumData() {
+            if (!currentSession || currentSession.role !== "owner") return;
+            const blob = new Blob([JSON.stringify(publicState, null, 2)], { type: "application/json" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = `ecovibes-backup-${new Date().toISOString().slice(0, 10)}.json`;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            URL.revokeObjectURL(url);
+            showToast("Forum backup exported!");
+        }
+
+        function importForumData(event) {
+            if (!currentSession || currentSession.role !== "owner") return;
+            const file = event.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = async (e) => {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    if (!parsed || typeof parsed !== "object") throw new Error("Invalid JSON");
+                    publicState = {
+                        users: parsed.users || {},
+                        announcements: Array.isArray(parsed.announcements) ? parsed.announcements : [],
+                        threads: Array.isArray(parsed.threads) ? parsed.threads : [],
+                        restricted: Array.isArray(parsed.restricted) ? parsed.restricted : []
+                    };
+                    await savePublicState();
+                    showToast("Forum backup imported & synced worldwide!");
+                    renderMembersList();
+                    renderRestrictions();
+                } catch (err) {
+                    showToast("Invalid backup JSON file.");
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = "";
+        }
+
+        // Announcements
         function openAnnouncementModal(editId = "") {
-            const data = loadData();
             document.getElementById("announcement-edit-id").value = editId;
             if (editId) {
-                const a = data.announcements.find(x => x.id === editId);
+                const a = publicState.announcements.find(x => x.id === editId);
                 if (!a) return;
                 document.getElementById("announcement-modal-title").textContent = "Edit Announcement";
                 document.getElementById("announcement-title-input").value = a.title;
@@ -839,44 +888,41 @@
             }
             openModal("announcement-modal");
         }
-        document.getElementById("announcement-form").addEventListener("submit", e => {
+        document.getElementById("announcement-form").addEventListener("submit", async e => {
             e.preventDefault();
             if (!currentSession || currentSession.role !== "owner") return;
             const editId = document.getElementById("announcement-edit-id").value;
             const title = document.getElementById("announcement-title-input").value.trim();
             const body = document.getElementById("announcement-body-input").value.trim();
             if (!title || !body) return;
-            const data = loadData();
             if (editId) {
-                const a = data.announcements.find(x => x.id === editId);
+                const a = publicState.announcements.find(x => x.id === editId);
                 if (a) { a.title = title; a.body = body; }
                 showToast("Announcement updated");
             } else {
-                data.announcements.unshift({ id: uid(), title, body, createdAt: new Date().toISOString() });
+                publicState.announcements.unshift({ id: uid(), title, body, createdAt: new Date().toISOString() });
                 showToast("Announcement published");
             }
-            saveData(data);
+            await savePublicState();
             closeModal("announcement-modal");
             renderAnnouncements();
         });
-        function deleteAnnouncement(id) {
+        async function deleteAnnouncement(id) {
             if (!currentSession || currentSession.role !== "owner") return;
-            const data = loadData();
-            data.announcements = data.announcements.filter(a => a.id !== id);
-            saveData(data);
+            publicState.announcements = publicState.announcements.filter(a => a.id !== id);
+            await savePublicState();
             showToast("Announcement deleted");
             renderAnnouncements();
         }
         function renderAnnouncements() {
-            const data = loadData();
             const isOwner = currentSession && currentSession.role === "owner";
             document.getElementById("btn-new-announcement").classList.toggle("hidden", !isOwner);
             const box = document.getElementById("announcements-container");
-            if (data.announcements.length === 0) {
+            if (publicState.announcements.length === 0) {
                 box.innerHTML = `<p class="text-xs text-earth-500 col-span-2">${isOwner ? "No announcements yet. Click \"+ New Announcement\" to post your first update." : "No official announcements yet."}</p>`;
                 return;
             }
-            const list = currentSession ? data.announcements : data.announcements.slice(0, 1);
+            const list = currentSession ? publicState.announcements : publicState.announcements.slice(0, 1);
             box.innerHTML = list.map(a => `
                 <article class="p-4 rounded-2xl bg-cream border border-sage-200/80 flex flex-col justify-between gap-2">
                     <div>
@@ -895,13 +941,13 @@
             `).join("");
         }
 
-        // Separate Discussion Threads CRUD
+        // Threads
         function openThreadModal(editId = "") {
             if (!canCreateThread()) return;
             document.getElementById("thread-modal-error").classList.add("hidden");
             document.getElementById("thread-edit-id").value = editId;
             if (editId) {
-                const t = loadData().threads.find(x => x.id === editId);
+                const t = publicState.threads.find(x => x.id === editId);
                 if (!t) return;
                 document.getElementById("thread-modal-title").textContent = "Edit Discussion Thread";
                 document.getElementById("thread-submit-btn").textContent = "Save Changes";
@@ -916,7 +962,7 @@
             updateCounter("thread-desc-input", "thread-desc-counter");
             openModal("thread-modal");
         }
-        document.getElementById("thread-form").addEventListener("submit", e => {
+        document.getElementById("thread-form").addEventListener("submit", async e => {
             e.preventDefault();
             if (!canCreateThread()) return;
             const editId = document.getElementById("thread-edit-id").value;
@@ -929,13 +975,12 @@
                 errEl.classList.remove("hidden");
                 return;
             }
-            const data = loadData();
             if (editId && currentSession.role === "owner") {
-                const t = data.threads.find(x => x.id === editId);
+                const t = publicState.threads.find(x => x.id === editId);
                 if (t) { t.title = title; t.desc = desc; }
                 showToast("Thread updated");
             } else {
-                data.threads.unshift({
+                publicState.threads.unshift({
                     id: uid(), title, desc,
                     author: currentSession.nickname,
                     isOwnerAuthor: currentSession.role === "owner",
@@ -946,17 +991,16 @@
                 });
                 showToast("Discussion thread created!");
             }
-            saveData(data);
+            await savePublicState();
             closeModal("thread-modal");
             renderDiscussions();
             renderWinnersBoard();
         });
-        function deleteThread(threadId) {
+        async function deleteThread(threadId) {
             if (!currentSession || currentSession.role !== "owner") return;
-            const data = loadData();
-            data.threads = data.threads.filter(t => t.id !== threadId);
-            saveData(data);
+            publicState.threads = publicState.threads.filter(t => t.id !== threadId);
             if (activeThreadId === threadId) activeThreadId = null;
+            await savePublicState();
             showToast("Thread deleted");
             renderDiscussions();
             renderWinnersBoard();
@@ -971,15 +1015,12 @@
             renderDiscussions();
         }
 
-        // Guest Preview (latest 3-4 comments across threads behind blur)
         function renderGuestPreview() {
             const box = document.getElementById("guest-preview-comments");
-            const data = loadData();
             const all = [];
-            data.threads.forEach(t => t.comments.forEach(c => all.push({ threadTitle: t.title, comment: c })));
+            publicState.threads.forEach(t => (t.comments || []).forEach(c => all.push({ threadTitle: t.title, comment: c })));
             all.sort((a, b) => new Date(b.comment.createdAt) - new Date(a.comment.createdAt));
             const preview = all.slice(0, 4);
-
             if (preview.length === 0) {
                 box.innerHTML = `
                     <div class="p-4 rounded-2xl bg-cream border border-sage-100 text-xs text-earth-500">No comments yet. Sign in to start the first eco discussion thread!</div>
@@ -1000,7 +1041,6 @@
             `).join("");
         }
 
-        // Render Discussions (Switches cleanly between Guest Blur, Threads List, and Thread Detail)
         function renderDiscussions() {
             const isGuest = !currentSession;
             document.getElementById("guest-discussions-view").classList.toggle("hidden", !isGuest);
@@ -1009,11 +1049,9 @@
                 renderGuestPreview();
                 return;
             }
-
-            const showDetail = Boolean(activeThreadId && loadData().threads.some(t => t.id === activeThreadId));
+            const showDetail = Boolean(activeThreadId && publicState.threads.some(t => t.id === activeThreadId));
             document.getElementById("threads-list-view").classList.toggle("hidden", showDetail);
             document.getElementById("thread-detail-view").classList.toggle("hidden", !showDetail);
-
             if (showDetail) renderThreadDetail();
             else renderThreadsList();
         }
@@ -1022,13 +1060,11 @@
             const isOwner = currentSession.role === "owner";
             document.getElementById("btn-new-thread").classList.toggle("hidden", !isOwner);
             document.getElementById("winner-create-banner").classList.toggle("hidden", !hasMostInfoAward());
-
             const query = (document.getElementById("thread-search-input").value || "").trim().toLowerCase();
-            const threads = loadData().threads.filter(t =>
+            const threads = publicState.threads.filter(t =>
                 !query || t.title.toLowerCase().includes(query) || t.desc.toLowerCase().includes(query)
             );
             const container = document.getElementById("threads-container");
-
             if (threads.length === 0) {
                 container.innerHTML = `
                     <div class="bg-white rounded-3xl p-10 text-center border border-sage-200/80 shadow-soft">
@@ -1038,9 +1074,8 @@
                 `;
                 return;
             }
-
             container.innerHTML = threads.map(t => {
-                const awardBadge = t.awards.mostInfo
+                const awardBadge = t.awards?.mostInfo
                     ? `<span class="text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900">🏆 Winner: ${escapeHTML(t.awards.mostInfo.author)}</span>`
                     : `<span class="text-[10px] font-medium px-2.5 py-0.5 rounded-full bg-sage-100 text-sage-700">Open for Awards</span>`;
                 return `
@@ -1057,19 +1092,18 @@
                             </span>
                             <span>${formatDate(t.createdAt)}</span>
                         </div>
-                        <span class="font-semibold text-sage-700">${t.comments.length} ${t.comments.length === 1 ? "comment" : "comments"} &rarr;</span>
+                        <span class="font-semibold text-sage-700">${(t.comments || []).length} ${(t.comments || []).length === 1 ? "comment" : "comments"} &rarr;</span>
                     </div>
                 </article>`;
             }).join("");
         }
 
         function renderThreadDetail() {
-            const data = loadData();
-            const t = data.threads.find(x => x.id === activeThreadId);
+            const t = publicState.threads.find(x => x.id === activeThreadId);
             if (!t) { closeThreadDetail(); return; }
-
             const isOwner = currentSession.role === "owner";
-            const isEffortWinner = !isOwner && t.awards.effort.some(w => w.author.toLowerCase() === currentSession.nickname.toLowerCase());
+            const effortArr = t.awards?.effort || [];
+            const isEffortWinner = !isOwner && effortArr.some(w => w.author.toLowerCase() === currentSession.nickname.toLowerCase());
 
             document.getElementById("thread-detail-owner-actions").innerHTML = isOwner ? `
                 <button onclick="openThreadModal('${t.id}')" class="px-3 py-1.5 rounded-xl bg-white border border-sage-200 hover:bg-sage-50 text-sage-800 text-xs font-semibold cursor-pointer">Edit Thread</button>
@@ -1087,10 +1121,11 @@
                 <p class="text-sm text-earth-800 leading-relaxed whitespace-pre-line">${escapeHTML(t.desc)}</p>
             `;
 
-            document.getElementById("thread-detail-comment-count").textContent = `${t.comments.length} ${t.comments.length === 1 ? "comment" : "comments"}`;
+            const comments = t.comments || [];
+            document.getElementById("thread-detail-comment-count").textContent = `${comments.length} ${comments.length === 1 ? "comment" : "comments"}`;
 
             const listEl = document.getElementById("thread-comments-list");
-            const sorted = [...t.comments].sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0));
+            const sorted = [...comments].sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0));
 
             if (sorted.length === 0) {
                 listEl.innerHTML = `<p class="text-xs text-earth-500 italic py-4 text-center">No comments in this thread yet. Be the first to contribute!</p>`;
@@ -1098,8 +1133,8 @@
             }
 
             listEl.innerHTML = sorted.map(c => {
-                const isMost = t.awards.mostInfo?.commentId === c.id;
-                const isEff = t.awards.effort.some(w => w.commentId === c.id);
+                const isMost = t.awards?.mostInfo?.commentId === c.id;
+                const isEff = effortArr.some(w => w.commentId === c.id);
                 return `
                 <div class="p-4 rounded-2xl ${c.pinned ? "bg-sage-50 border-sage-300" : "bg-cream border-sage-100"} border space-y-2.5">
                     <div class="flex flex-wrap items-center justify-between gap-2">
@@ -1123,7 +1158,6 @@
                     </div>
                     <p class="text-xs sm:text-sm text-sage-900 leading-relaxed whitespace-pre-line">${escapeHTML(c.body)}</p>
 
-                    <!-- Nested Replies -->
                     ${c.replies?.length ? `
                     <div class="pl-4 border-l-2 border-sage-200 space-y-2 mt-2">
                         ${c.replies.map(r => `
@@ -1138,7 +1172,6 @@
                         `).join("")}
                     </div>` : ""}
 
-                    <!-- Reply Form -->
                     <div id="reply-form-wrap-${c.id}" class="hidden pt-2">
                         <div id="reply-err-${c.id}" class="hidden mb-1.5 p-2 rounded-xl bg-red-50 border border-red-200 text-red-800 text-[11px] font-medium"></div>
                         <form onsubmit="submitReply(event, '${t.id}', '${c.id}')" class="space-y-1.5">
@@ -1153,8 +1186,8 @@
             }).join("");
         }
 
-        // Thread-Scoped Comments, Replies & Awards (enabled for both Owner & signed-in writers)
-        function submitComment(e) {
+        // Comments, Replies, Pins & Awards
+        async function submitComment(e) {
             e.preventDefault();
             if (!currentSession || !activeThreadId) return;
             const input = document.getElementById("thread-comment-input");
@@ -1166,9 +1199,9 @@
                 errEl.classList.remove("hidden");
                 return;
             }
-            const data = loadData();
-            const t = data.threads.find(x => x.id === activeThreadId);
+            const t = publicState.threads.find(x => x.id === activeThreadId);
             if (!t) return;
+            if (!t.comments) t.comments = [];
             t.comments.push({
                 id: uid(),
                 author: currentSession.nickname,
@@ -1178,17 +1211,17 @@
                 createdAt: new Date().toISOString(),
                 replies: []
             });
-            saveData(data);
+            await savePublicState();
             input.value = "";
             updateCounter("thread-comment-input", "thread-comment-counter");
             errEl.classList.add("hidden");
-            showToast("Comment posted to thread");
+            showToast("Comment posted worldwide!");
             renderThreadDetail();
         }
         function toggleReplyForm(commentId) {
             document.getElementById(`reply-form-wrap-${commentId}`).classList.toggle("hidden");
         }
-        function submitReply(e, threadId, commentId) {
+        async function submitReply(e, threadId, commentId) {
             e.preventDefault();
             if (!currentSession) return;
             const input = document.getElementById(`reply-input-${commentId}`);
@@ -1200,9 +1233,9 @@
                 errEl.classList.remove("hidden");
                 return;
             }
-            const data = loadData();
-            const c = data.threads.find(x => x.id === threadId)?.comments.find(x => x.id === commentId);
+            const c = publicState.threads.find(x => x.id === threadId)?.comments?.find(x => x.id === commentId);
             if (!c) return;
+            if (!c.replies) c.replies = [];
             c.replies.push({
                 id: uid(),
                 author: currentSession.nickname,
@@ -1210,46 +1243,45 @@
                 body,
                 createdAt: new Date().toISOString()
             });
-            saveData(data);
-            showToast("Reply posted");
+            await savePublicState();
+            showToast("Reply posted worldwide!");
             renderThreadDetail();
         }
-        function deleteComment(threadId, commentId) {
+        async function deleteComment(threadId, commentId) {
             if (!currentSession || currentSession.role !== "owner") return;
-            const data = loadData();
-            const t = data.threads.find(x => x.id === threadId);
+            const t = publicState.threads.find(x => x.id === threadId);
             if (!t) return;
-            t.comments = t.comments.filter(c => c.id !== commentId);
-            saveData(data);
+            t.comments = (t.comments || []).filter(c => c.id !== commentId);
+            await savePublicState();
             showToast("Comment deleted");
             renderThreadDetail();
             renderWinnersBoard();
         }
-        function deleteReply(threadId, commentId, replyId) {
+        async function deleteReply(threadId, commentId, replyId) {
             if (!currentSession || currentSession.role !== "owner") return;
-            const data = loadData();
-            const c = data.threads.find(x => x.id === threadId)?.comments.find(x => x.id === commentId);
+            const c = publicState.threads.find(x => x.id === threadId)?.comments?.find(x => x.id === commentId);
             if (!c) return;
-            c.replies = c.replies.filter(r => r.id !== replyId);
-            saveData(data);
+            c.replies = (c.replies || []).filter(r => r.id !== replyId);
+            await savePublicState();
             showToast("Reply deleted");
             renderThreadDetail();
         }
-        function togglePinComment(threadId, commentId) {
+        async function togglePinComment(threadId, commentId) {
             if (!currentSession) return;
-            const data = loadData();
-            const t = data.threads.find(x => x.id === threadId);
-            const c = t?.comments.find(x => x.id === commentId);
+            const t = publicState.threads.find(x => x.id === threadId);
+            const c = t?.comments?.find(x => x.id === commentId);
             if (!c) return;
 
             if (currentSession.role === "owner") {
                 c.pinned = !c.pinned;
-                saveData(data);
+                await savePublicState();
                 renderThreadDetail();
                 return;
             }
-            const isEffortWinner = t.awards.effort.some(w => w.author.toLowerCase() === currentSession.nickname.toLowerCase());
+            const effortArr = t.awards?.effort || [];
+            const isEffortWinner = effortArr.some(w => w.author.toLowerCase() === currentSession.nickname.toLowerCase());
             if (isEffortWinner) {
+                if (!t.effortPins) t.effortPins = {};
                 const key = currentSession.nickname.toLowerCase();
                 if (t.effortPins[key] && t.effortPins[key] !== commentId) {
                     const prev = t.comments.find(x => x.id === t.effortPins[key]);
@@ -1262,30 +1294,31 @@
                     c.pinned = true;
                     t.effortPins[key] = commentId;
                 }
-                saveData(data);
+                await savePublicState();
                 showToast("Pin updated");
                 renderThreadDetail();
             }
         }
-        function assignMostInfo(threadId, commentId) {
+        async function assignMostInfo(threadId, commentId) {
             if (!currentSession || currentSession.role !== "owner") return;
-            const data = loadData();
-            const t = data.threads.find(x => x.id === threadId);
-            const c = t?.comments.find(x => x.id === commentId);
+            const t = publicState.threads.find(x => x.id === threadId);
+            const c = t?.comments?.find(x => x.id === commentId);
             if (!c) return;
+            if (!t.awards) t.awards = { mostInfo: null, effort: [] };
             t.awards.mostInfo = { commentId, author: c.author };
             c.pinned = true;
-            saveData(data);
+            await savePublicState();
             showToast(`Awarded Most Informative Content to ${c.author}`);
             renderThreadDetail();
             renderWinnersBoard();
         }
-        function assignEffort(threadId, commentId) {
+        async function assignEffort(threadId, commentId) {
             if (!currentSession || currentSession.role !== "owner") return;
-            const data = loadData();
-            const t = data.threads.find(x => x.id === threadId);
-            const c = t?.comments.find(x => x.id === commentId);
+            const t = publicState.threads.find(x => x.id === threadId);
+            const c = t?.comments?.find(x => x.id === commentId);
             if (!c) return;
+            if (!t.awards) t.awards = { mostInfo: null, effort: [] };
+            if (!t.awards.effort) t.awards.effort = [];
             if (t.awards.effort.some(w => w.commentId === commentId)) {
                 t.awards.effort = t.awards.effort.filter(w => w.commentId !== commentId);
             } else {
@@ -1295,7 +1328,7 @@
                 }
                 t.awards.effort.push({ commentId, author: c.author });
             }
-            saveData(data);
+            await savePublicState();
             showToast("Updated Effort awards");
             renderThreadDetail();
             renderWinnersBoard();
@@ -1304,7 +1337,7 @@
         // Topic Winners Board
         function renderWinnersBoard() {
             const box = document.getElementById("winners-board-container");
-            const threads = loadData().threads;
+            const threads = publicState.threads;
             if (threads.length === 0) {
                 box.innerHTML = `<div class="bg-white rounded-3xl p-8 text-center border border-sage-200/80 text-xs text-earth-500">No threads or award winners yet.</div>`;
                 return;
@@ -1315,22 +1348,18 @@
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                         <div class="p-3 rounded-2xl bg-amber-50/70 border border-amber-200">
                             <div class="font-semibold text-amber-900 mb-1">🏆 Most Informative Content</div>
-                            <div class="text-earth-800">${t.awards.mostInfo ? escapeHTML(t.awards.mostInfo.author) : "Not assigned yet"}</div>
+                            <div class="text-earth-800">${t.awards?.mostInfo ? escapeHTML(t.awards.mostInfo.author) : "Not assigned yet"}</div>
                         </div>
                         <div class="p-3 rounded-2xl bg-sage-50 border border-sage-200">
                             <div class="font-semibold text-sage-900 mb-1">🌟 Highly Appreciated Effort</div>
-                            <div class="text-earth-800">${t.awards.effort.length ? t.awards.effort.map(w => escapeHTML(w.author)).join(", ") : "None assigned yet"}</div>
+                            <div class="text-earth-800">${t.awards?.effort?.length ? t.awards.effort.map(w => escapeHTML(w.author)).join(", ") : "None assigned yet"}</div>
                         </div>
                     </div>
                 </article>
             `).join("");
         }
 
-        // Private Per-User Sticky Notes (Add, Edit, Color-Code, Delete)
-        function getStickyKey() {
-            if (!currentSession) return null;
-            return currentSession.role === "owner" ? "OWNER" : `${currentSession.nickname.toLowerCase()}::${currentSession.pin}`;
-        }
+        // Strictly Private Sticky Notes
         function toggleStickyDrawer(forceState) {
             const drawer = document.getElementById("sticky-notes-drawer");
             if (!currentSession) { drawer.classList.add("hidden"); return; }
@@ -1352,7 +1381,7 @@
             document.getElementById("sticky-cancel-edit").classList.add("hidden");
         }
         function editStickyNote(id) {
-            const note = (loadData().stickyNotes[getStickyKey()] || []).find(n => n.id === id);
+            const note = privateNotes.find(n => n.id === id);
             if (!note) return;
             document.getElementById("sticky-edit-id").value = note.id;
             document.getElementById("sticky-input").value = note.text;
@@ -1360,36 +1389,31 @@
             document.getElementById("sticky-submit-btn").textContent = "Save";
             document.getElementById("sticky-cancel-edit").classList.remove("hidden");
         }
-        document.getElementById("sticky-form").addEventListener("submit", e => {
+        document.getElementById("sticky-form").addEventListener("submit", async e => {
             e.preventDefault();
-            const key = getStickyKey();
+            if (!currentSession) return;
             const editId = document.getElementById("sticky-edit-id").value;
             const text = document.getElementById("sticky-input").value.trim();
-            if (!key || !text) return;
-            const data = loadData();
-            if (!data.stickyNotes[key]) data.stickyNotes[key] = [];
+            if (!text) return;
             if (editId) {
-                const n = data.stickyNotes[key].find(x => x.id === editId);
+                const n = privateNotes.find(x => x.id === editId);
                 if (n) { n.text = text; n.color = selectedStickyColor; n.updatedAt = new Date().toISOString(); }
             } else {
-                data.stickyNotes[key].unshift({ id: uid(), text, color: selectedStickyColor, updatedAt: new Date().toISOString() });
+                privateNotes.unshift({ id: uid(), text, color: selectedStickyColor, updatedAt: new Date().toISOString() });
             }
-            saveData(data);
+            await savePrivateNotes();
             resetStickyForm();
             renderStickyNotes();
         });
-        function deleteStickyNote(id) {
-            const key = getStickyKey();
-            if (!key) return;
-            const data = loadData();
-            data.stickyNotes[key] = (data.stickyNotes[key] || []).filter(n => n.id !== id);
-            saveData(data);
+        async function deleteStickyNote(id) {
+            privateNotes = privateNotes.filter(n => n.id !== id);
+            await savePrivateNotes();
             renderStickyNotes();
         }
         function renderStickyNotes() {
-            const list = loadData().stickyNotes[getStickyKey()] || [];
             const box = document.getElementById("sticky-notes-list");
-            if (list.length === 0) {
+            if (!box) return;
+            if (privateNotes.length === 0) {
                 box.innerHTML = `<p class="text-[11px] text-earth-500 text-center py-6">No private notes yet.</p>`;
                 return;
             }
@@ -1399,7 +1423,7 @@
                 terracotta: "bg-terracotta-50 border-terracotta-200",
                 sky: "bg-sky-50 border-sky-200"
             };
-            box.innerHTML = list.map(n => `
+            box.innerHTML = privateNotes.map(n => `
                 <div class="p-3 rounded-2xl border ${colors[n.color] || colors.sage} space-y-2 text-xs text-sage-900">
                     <p class="whitespace-pre-line leading-relaxed">${escapeHTML(n.text)}</p>
                     <div class="flex items-center justify-end gap-2.5 pt-1 border-t border-black/5 text-[10px] font-semibold">
@@ -1410,26 +1434,56 @@
             `).join("");
         }
 
-        // Refresh App
         function refreshAll() {
             if (currentSession && currentSession.role === "user" && isRestricted(currentSession.nickname)) {
-                saveSession(null);
+                currentSession = null;
                 showToast("Access restricted by Owner.");
             }
-            updateSignInUI();
             renderHeader();
             renderAnnouncements();
             renderDiscussions();
             renderWinnersBoard();
         }
 
-        // Init
-        window.onload = () => {
-            currentSession = loadSession();
+        // Expose functions to inline HTML handlers
+        Object.assign(window, {
+            switchTab, openModal, closeModal, updateCounter,
+            openOwnerModal, signOut, openOwnerTools, restrictUser, unrestrictUser,
+            exportForumData, importForumData,
+            openAnnouncementModal, deleteAnnouncement,
+            openThreadModal, deleteThread, openThreadDetail, closeThreadDetail,
+            submitComment, toggleReplyForm, submitReply, deleteComment, deleteReply,
+            togglePinComment, assignMostInfo, assignEffort,
+            toggleStickyDrawer, selectStickyColor, resetStickyForm, editStickyNote, deleteStickyNote,
+            renderThreadsList
+        });
+
+        // Boot Firebase & Authenticate
+        async function boot() {
             selectStickyColor("sage");
             switchTab("discussions");
             refreshAll();
-        };
+
+            try {
+                const firebaseConfig = JSON.parse(__firebase_config);
+                const app = initializeApp(firebaseConfig);
+                db = getFirestore(app);
+                auth = getAuth(app);
+
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+                fbUser = auth.currentUser;
+                subscribePublicState();
+            } catch (err) {
+                console.error("Initialization error:", err);
+                showToast("Cloud sync unavailable in this preview.");
+            }
+        }
+
+        window.onload = boot;
     </script>
 </body>
 </html>

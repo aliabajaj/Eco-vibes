@@ -84,6 +84,12 @@
         ::-webkit-scrollbar-thumb:hover {
             background: #2e6f40;
         }
+
+        /* Strict Guest Lock styling */
+        .guest-locked {
+            cursor: not-allowed !important;
+            opacity: 0.75;
+        }
     </style>
 </head>
 <body class="relative min-h-screen antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
@@ -124,8 +130,8 @@
 
         <!-- Navigation Bar -->
         <header class="sticky top-0 z-50 border-b border-emerald-500/10 bg-[#050b07]/80 backdrop-blur-md">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-                <a href="#" class="flex items-center gap-3 group">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+                <a href="#" class="flex items-center gap-3 group shrink-0">
                     <div class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center group-hover:bg-emerald-500/25 transition">
                         <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 009-9c0-4.97-4.03-9-9-9S3 7.03 3 12a9 9 0 009 9zm0 0v-6m0 0c-2-1-3-3-3-5 2 0 4 1 5 3m-2 2c2-1 3-3 3-5-2 0-4 1-5 3"/>
@@ -134,18 +140,27 @@
                     <span class="text-xl font-bold tracking-tight text-white">Prithvi <span class="text-emerald-400">Pulse</span></span>
                 </a>
 
-                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+                <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-300">
                     <a href="index.html" class="hover:text-emerald-400 transition">Eco Vibes Home</a>
                     <a href="articles.html" class="hover:text-emerald-400 transition">Articles</a>
                     <a href="#calculator" class="hover:text-emerald-400 transition">Water Calculator</a>
                     <a href="#paper-impact" class="hover:text-emerald-400 transition">Paper & Trees</a>
+                    <a href="#whiteboard" class="hover:text-emerald-400 transition">Whiteboard</a>
                     <a href="#waste" class="hover:text-emerald-400 transition">Waste Guide</a>
                     <a href="#solutions" class="hover:text-emerald-400 transition">Take Action</a>
                 </nav>
 
-                <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-950/60 border border-emerald-500/20 text-xs text-emerald-300">
-                    <span class="w-2 h-2 rounded-full bg-emerald-400 pulse-dot"></span>
-                    <span>Live Monitor</span>
+                <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+                    <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-950/60 border border-emerald-500/20 text-xs text-emerald-300">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 pulse-dot"></span>
+                        <span>Live Monitor</span>
+                    </div>
+                    <!-- Auth Area -->
+                    <div id="pp-auth-nav" class="flex items-center gap-2">
+                        <button type="button" id="pp-open-auth-btn" class="px-3.5 py-1.5 rounded-full bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/30 text-xs font-semibold text-emerald-200 transition cursor-pointer">
+                            Sign In
+                        </button>
+                    </div>
                 </div>
             </div>
         </header>
@@ -332,6 +347,119 @@
             </div>
         </section>
 
+        <!-- SECTION 2.5: Interactive Per-User Eco Whiteboard -->
+        <section id="whiteboard" class="py-12 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto w-full">
+            <div class="glass-card rounded-3xl p-5 sm:p-8 shadow-2xl shadow-emerald-950/40">
+                <!-- Header -->
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 border-b border-emerald-500/15 pb-5">
+                    <div>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-white flex items-center gap-3">
+                            <span class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-emerald-400">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10"/>
+                                </svg>
+                            </span>
+                            Eco Whiteboard
+                        </h2>
+                        <p class="text-slate-400 text-sm mt-1">Sketch eco-ideas, plans, or notes on your personal board. Auto-saved exclusively to your account.</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span id="wb-owner-badge" class="px-3 py-1.5 rounded-full bg-emerald-950/70 border border-emerald-500/20 text-xs text-emerald-300 font-medium">
+                            Preview Mode (Locked)
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Toolbar -->
+                <div id="wb-toolbar" class="space-y-3 mb-4">
+                    <!-- Row 1: Drawing Tools -->
+                    <div class="flex flex-wrap items-center gap-2 bg-[#050b07]/80 border border-emerald-500/15 rounded-2xl p-2">
+                        <button type="button" data-tool="pen" class="wb-tool-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-600 text-white transition cursor-pointer" title="Pen">Pen</button>
+                        <button type="button" data-tool="highlighter" class="wb-tool-btn px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-300 hover:bg-emerald-500/15 transition cursor-pointer" title="Highlighter">Highlighter</button>
+                        <button type="button" data-tool="eraser" class="wb-tool-btn px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-300 hover:bg-emerald-500/15 transition cursor-pointer" title="Eraser">Eraser</button>
+                        <span class="w-px h-5 bg-emerald-500/20 mx-0.5 hidden sm:inline-block"></span>
+                        <button type="button" data-tool="line" class="wb-tool-btn px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-300 hover:bg-emerald-500/15 transition cursor-pointer" title="Line">Line</button>
+                        <button type="button" data-tool="rect" class="wb-tool-btn px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-300 hover:bg-emerald-500/15 transition cursor-pointer" title="Rectangle">Rect</button>
+                        <button type="button" data-tool="circle" class="wb-tool-btn px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-300 hover:bg-emerald-500/15 transition cursor-pointer" title="Circle">Circle</button>
+                        <button type="button" data-tool="text" class="wb-tool-btn px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-300 hover:bg-emerald-500/15 transition cursor-pointer" title="Text (click canvas)">Text</button>
+                    </div>
+
+                    <!-- Row 2: Colors, Size, Background & Actions -->
+                    <div class="flex flex-wrap items-center justify-between gap-3 bg-[#050b07]/80 border border-emerald-500/15 rounded-2xl p-2.5">
+                        <!-- Colors -->
+                        <div class="flex items-center gap-1.5">
+                            <span class="text-[11px] text-slate-400 mr-1 hidden sm:inline">Color:</span>
+                            <button type="button" data-color="#4ade80" class="wb-color-btn w-6 h-6 rounded-full bg-emerald-400 ring-2 ring-white/80 cursor-pointer" title="Emerald"></button>
+                            <button type="button" data-color="#22d3ee" class="wb-color-btn w-6 h-6 rounded-full bg-cyan-400 ring-1 ring-white/20 cursor-pointer" title="Cyan"></button>
+                            <button type="button" data-color="#fbbf24" class="wb-color-btn w-6 h-6 rounded-full bg-amber-400 ring-1 ring-white/20 cursor-pointer" title="Amber"></button>
+                            <button type="button" data-color="#fb7185" class="wb-color-btn w-6 h-6 rounded-full bg-rose-400 ring-1 ring-white/20 cursor-pointer" title="Rose"></button>
+                            <button type="button" data-color="#ffffff" class="wb-color-btn w-6 h-6 rounded-full bg-white ring-1 ring-white/20 cursor-pointer" title="White"></button>
+                            <button type="button" data-color="#94a3b8" class="wb-color-btn w-6 h-6 rounded-full bg-slate-400 ring-1 ring-white/20 cursor-pointer" title="Slate"></button>
+                            <input type="color" id="wb-color-picker" value="#4ade80" class="w-7 h-7 rounded-lg bg-transparent border border-emerald-500/30 cursor-pointer" title="Custom Color">
+                        </div>
+
+                        <!-- Brush Size -->
+                        <div class="flex items-center gap-2">
+                            <label for="wb-brush-size" class="text-[11px] text-slate-400">Size:</label>
+                            <input type="range" id="wb-brush-size" min="1" max="32" value="4" class="w-24 accent-emerald-400 cursor-pointer">
+                            <span id="wb-size-indicator" class="text-[11px] font-semibold text-emerald-300 w-8 text-right">4px</span>
+                        </div>
+
+                        <!-- Background Style -->
+                        <div class="flex items-center gap-2">
+                            <label for="wb-bg-select" class="text-[11px] text-slate-400 hidden sm:inline">Grid:</label>
+                            <select id="wb-bg-select" class="rounded-lg bg-[#0a140d] border border-emerald-500/30 text-white text-xs px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-emerald-400 cursor-pointer">
+                                <option value="solid">Dark Solid</option>
+                                <option value="dots">Dot Grid</option>
+                                <option value="grid">Square Grid</option>
+                                <option value="lined">Lined</option>
+                            </select>
+                        </div>
+
+                        <!-- Actions -->
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <button type="button" id="wb-undo-btn" class="px-2.5 py-1.5 rounded-lg bg-[#0a140d] hover:bg-emerald-500/15 border border-emerald-500/25 text-xs text-slate-200 transition cursor-pointer" title="Undo">Undo</button>
+                            <button type="button" id="wb-redo-btn" class="px-2.5 py-1.5 rounded-lg bg-[#0a140d] hover:bg-emerald-500/15 border border-emerald-500/25 text-xs text-slate-200 transition cursor-pointer" title="Redo">Redo</button>
+                            <button type="button" id="wb-clear-btn" class="px-2.5 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-xs text-rose-200 transition cursor-pointer" title="Clear Board">Clear</button>
+                            <button type="button" id="wb-download-btn" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-semibold text-white transition cursor-pointer" title="Download PNG">Download PNG</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Canvas Container -->
+                <div id="wb-canvas-wrap" class="relative w-full h-[380px] sm:h-[480px] rounded-2xl overflow-hidden border border-emerald-500/25 bg-[#050b07] touch-none select-none">
+                    <canvas id="wb-canvas" class="w-full h-full block"></canvas>
+
+                    <!-- Inline Text Input for Text Tool -->
+                    <input
+                        id="wb-text-input"
+                        type="text"
+                        placeholder="Type & press Enter..."
+                        class="hidden absolute z-20 px-2.5 py-1 rounded-lg bg-[#0a140d]/95 border border-emerald-400 text-white text-sm focus:outline-none shadow-lg min-w-[160px]"
+                    >
+
+                    <!-- Clear Confirmation Bar (Inline, no native confirm) -->
+                    <div id="wb-clear-confirm" class="hidden absolute top-3 right-3 z-30 flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#0a140d]/95 border border-rose-500/40 shadow-xl text-xs">
+                        <span class="text-rose-200 font-medium">Clear entire board?</span>
+                        <button type="button" id="wb-clear-yes" class="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-semibold cursor-pointer">Yes</button>
+                        <button type="button" id="wb-clear-no" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 cursor-pointer">Cancel</button>
+                    </div>
+
+                    <!-- Subtle Lock Overlay for Guests -->
+                    <div id="wb-lock-overlay" class="absolute inset-0 z-10 flex flex-col items-center justify-center bg-[#050b07]/55 backdrop-blur-[2px] text-center p-6 cursor-pointer">
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center mb-3 text-emerald-300">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/>
+                            </svg>
+                        </div>
+                        <p class="text-white font-semibold text-base mb-1">Your Personal Eco Whiteboard</p>
+                        <p class="text-slate-300 text-xs max-w-xs mb-4">Sign in or create a free account to draw, sketch ideas, and save your own private whiteboard.</p>
+                        <span class="px-4 py-2 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold shadow-lg transition">Sign In / Sign Up to Unlock</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- SECTION 3: Waste Disposal Categories -->
         <section id="waste" class="py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
             <div class="text-center max-w-2xl mx-auto mb-10">
@@ -468,11 +596,134 @@
                     <span>•</span>
                     <span>For a greener, cleaner Earth.</span>
                 </div>
-                <div>
-                    Part of <a href="index.html" class="text-emerald-400 hover:underline">Eco Vibes</a> • Built with awareness & sustainability in mind.
+                <div class="flex flex-wrap items-center justify-center gap-3">
+                    <span>Part of <a href="index.html" class="text-emerald-400 hover:underline">Eco Vibes</a> • Built with awareness & sustainability in mind.</span>
+                    <button
+                        type="button"
+                        id="pp-open-owner-btn"
+                        class="px-3 py-1 rounded-lg bg-emerald-950/70 hover:bg-emerald-900/60 border border-emerald-500/25 text-emerald-300 text-xs font-semibold transition cursor-pointer"
+                    >
+                        Owner Access
+                    </button>
                 </div>
             </div>
         </footer>
+    </div>
+
+    <!-- Auth Modal (Sign In / Sign Up / Forgot Password) -->
+    <div id="pp-auth-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="w-full max-w-md rounded-2xl bg-[#0a140d] border border-emerald-500/30 p-6 shadow-2xl text-slate-200 relative">
+            <button type="button" id="pp-auth-close" class="absolute top-4 right-4 text-slate-400 hover:text-white text-xl leading-none cursor-pointer">&times;</button>
+            <h3 id="pp-auth-title" class="text-xl font-bold text-white mb-1">Sign In to Continue</h3>
+            <p id="pp-auth-subtitle" class="text-xs text-slate-400 mb-5">Create a free account with an Eco-Nickname to unlock calculators, type values, and save your progress.</p>
+
+            <div class="flex gap-2 mb-4 bg-[#050b07] p-1 rounded-xl border border-emerald-500/15">
+                <button type="button" data-mode="signin" class="pp-tab flex-1 py-2 text-xs font-semibold rounded-lg bg-emerald-600 text-white cursor-pointer">Sign In</button>
+                <button type="button" data-mode="signup" class="pp-tab flex-1 py-2 text-xs font-semibold rounded-lg text-slate-400 hover:text-white cursor-pointer">Sign Up</button>
+            </div>
+
+            <div id="pp-auth-msg" class="hidden mb-3 p-2.5 rounded-lg text-xs"></div>
+
+            <form id="pp-auth-form" class="space-y-3">
+                <div>
+                    <label for="pp-email" class="block text-xs text-slate-300 mb-1">Email ID</label>
+                    <input id="pp-email" type="email" required placeholder="you@example.com" class="w-full rounded-xl bg-[#050b07] border border-emerald-500/30 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-emerald-400">
+                </div>
+
+                <div id="pp-nick-group" class="hidden">
+                    <label for="pp-nickname" class="block text-xs text-slate-300 mb-1">Eco-Nickname</label>
+                    <div class="flex gap-2">
+                        <input id="pp-nickname" type="text" placeholder="e.g. SolarSurfer42" class="flex-1 rounded-xl bg-[#050b07] border border-emerald-500/30 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-emerald-400">
+                        <button type="button" id="pp-gen-nick" class="px-3 py-2 rounded-xl bg-emerald-500/15 border border-emerald-400/30 text-xs text-emerald-300 hover:bg-emerald-500/25 whitespace-nowrap cursor-pointer">Generate Random</button>
+                    </div>
+                </div>
+
+                <div id="pp-pw-group">
+                    <label for="pp-password" class="block text-xs text-slate-300 mb-1">Password</label>
+                    <div class="relative">
+                        <input id="pp-password" type="password" minlength="8" placeholder="Min. 8 characters" class="w-full rounded-xl bg-[#050b07] border border-emerald-500/30 px-3.5 py-2.5 pr-14 text-sm text-white focus:outline-none focus:ring-2 focus:ring-emerald-400">
+                        <button type="button" id="pp-toggle-pw" class="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-emerald-400 hover:text-emerald-300 cursor-pointer">Show</button>
+                    </div>
+                </div>
+
+                <button type="submit" id="pp-auth-submit" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-semibold text-sm transition cursor-pointer">Sign In</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Owner Access & Admin Dashboard Modal -->
+    <div id="pp-owner-modal" class="fixed inset-0 z-[110] hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4">
+        <div class="w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-2xl bg-[#0a140d] border border-emerald-500/30 p-6 shadow-2xl text-slate-200 relative">
+            <button type="button" id="pp-owner-close" class="absolute top-4 right-4 text-slate-400 hover:text-white text-xl leading-none cursor-pointer">&times;</button>
+
+            <!-- Gate: Secret Entry Code -->
+            <div id="pp-owner-gate" class="max-w-sm mx-auto py-6">
+                <h3 class="text-xl font-bold text-white mb-1">Owner Access Portal</h3>
+                <p class="text-xs text-slate-400 mb-4">Enter your secret Owner Entry Code to unlock full owner controls and the Admin Dashboard.</p>
+                <div id="pp-owner-msg" class="hidden mb-3 p-2.5 rounded-lg text-xs bg-rose-500/15 border border-rose-500/30 text-rose-300"></div>
+                <form id="pp-owner-form" class="space-y-3">
+                    <input id="pp-owner-code" type="password" required placeholder="Owner Entry Code" class="w-full rounded-xl bg-[#050b07] border border-emerald-500/30 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-emerald-400">
+                    <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm cursor-pointer">Verify & Enter</button>
+                </form>
+            </div>
+
+            <!-- Admin Dashboard -->
+            <div id="pp-owner-dash" class="hidden">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-5 border-b border-emerald-500/15 pb-4">
+                    <div>
+                        <h3 class="text-xl font-bold text-white">Owner Admin Dashboard</h3>
+                        <p class="text-xs text-slate-400">Signed in as <span class="text-emerald-300 font-semibold">Alia B. (Owner)</span> • Full user & history management.</p>
+                    </div>
+                    <button type="button" id="pp-owner-logout" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-200 cursor-pointer">Lock Portal</button>
+                </div>
+
+                <!-- Dashboard Tabs -->
+                <div class="flex gap-2 mb-4 bg-[#050b07] p-1 rounded-xl border border-emerald-500/15">
+                    <button type="button" id="pp-tab-users" class="flex-1 py-2 px-3 text-xs font-semibold rounded-lg bg-emerald-600 text-white transition cursor-pointer">Registered Users & Moderation</button>
+                    <button type="button" id="pp-tab-history" class="flex-1 py-2 px-3 text-xs font-semibold rounded-lg text-slate-400 hover:text-white transition cursor-pointer">All Sign-Ins History</button>
+                </div>
+
+                <!-- Tab 1: Registered Users & Moderation -->
+                <div id="pp-panel-users">
+                    <div class="flex flex-wrap gap-3 mb-4">
+                        <input id="pp-admin-search" type="text" placeholder="Search nickname or email..." class="flex-1 min-w-[180px] rounded-xl bg-[#050b07] border border-emerald-500/30 px-3 py-2 text-xs text-white focus:outline-none focus:ring-2 focus:ring-emerald-400">
+                        <select id="pp-admin-filter" class="rounded-xl bg-[#050b07] border border-emerald-500/30 px-3 py-2 text-xs text-white focus:outline-none focus:ring-2 focus:ring-emerald-400">
+                            <option value="all">All Statuses</option>
+                            <option value="active">Active</option>
+                            <option value="muted">Muted (Read-Only)</option>
+                            <option value="suspended">Suspended</option>
+                            <option value="banned">Banned</option>
+                        </select>
+                    </div>
+                    <div id="pp-admin-users" class="space-y-3"></div>
+                </div>
+
+                <!-- Tab 2: All Sign-Ins History -->
+                <div id="pp-panel-history" class="hidden">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <span id="pp-history-total" class="text-xs font-semibold text-emerald-300">Total Unique People Ever Signed In: 0</span>
+                        <span id="pp-history-used-count" class="text-[11px] text-slate-400"></span>
+                    </div>
+                    <div class="flex flex-wrap gap-3 mb-4">
+                        <input id="pp-history-search" type="text" placeholder="Search nickname, email, or status..." class="flex-1 min-w-[180px] rounded-xl bg-[#050b07] border border-emerald-500/30 px-3 py-2 text-xs text-white focus:outline-none focus:ring-2 focus:ring-emerald-400">
+                        <select id="pp-history-usage-filter" class="rounded-xl bg-[#050b07] border border-emerald-500/30 px-3 py-2 text-xs text-white focus:outline-none focus:ring-2 focus:ring-emerald-400">
+                            <option value="all">All Usage</option>
+                            <option value="used">Used Calculators</option>
+                            <option value="never">Never Used</option>
+                        </select>
+                        <select id="pp-history-status-filter" class="rounded-xl bg-[#050b07] border border-emerald-500/30 px-3 py-2 text-xs text-white focus:outline-none focus:ring-2 focus:ring-emerald-400">
+                            <option value="all">All Statuses</option>
+                            <option value="owner">Owner</option>
+                            <option value="active">Active</option>
+                            <option value="muted">Muted (Read-Only)</option>
+                            <option value="suspended">Suspended</option>
+                            <option value="banned">Banned</option>
+                        </select>
+                    </div>
+                    <div id="pp-admin-history" class="space-y-2.5"></div>
+                </div>
+            </div>
+        </div>
     </div>
 
     <!-- JavaScript Application Logic -->
@@ -572,11 +823,967 @@
             });
         });
 
-        // Initialize on page load
+        // Initialize calculator preview values on load
         window.addEventListener('DOMContentLoaded', () => {
             calculateWaterFootprint();
             calculatePaperImpact();
         });
+
+        // ==========================================
+        // 3. Auth, Strict Guest Lock & Owner Admin System
+        // ==========================================
+        (function () {
+            const STORAGE_USERS = 'pp_users_v1';
+            const STORAGE_SESSION = 'pp_session_v1';
+            const STORAGE_ADMIN_SESSION = 'pp_admin_session_v1';
+            const STORAGE_SIGNIN_HISTORY = 'pp_signin_history_v1';
+            const STORAGE_OWNER_LIMIT = 'pp_owner_limit_v1';
+            const EXPECTED_OWNER = atob('dmliZXNlY28tSyZB');
+            const OWNER_DISPLAY_NAME = 'Alia B. (Owner)';
+            const OWNER_SESSION = { isOwner: true, id: 'owner_alia', email: 'owner@prithvipulse.local', nickname: OWNER_DISPLAY_NAME, status: 'active' };
+
+            const ECO_ADJECTIVES = ['Solar', 'Urban', 'Moss', 'River', 'Cedar', 'Cloud', 'Fern', 'Wind', 'Terra', 'Dew', 'Breeze', 'Willow', 'Oak', 'Coral', 'Leaf'];
+            const ECO_NOUNS = ['Surfer', 'Forager', 'Keeper', 'Walker', 'Sprout', 'Scout', 'Ranger', 'Gardener', 'Guardian', 'Nomad', 'Drifter', 'Weaver', 'Spark', 'Seeker', 'Pulse'];
+
+            let pendingTarget = null;
+            let authMode = 'signin';
+            let adminTab = 'users';
+
+            function escHtml(str) {
+                return String(str || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+            }
+
+            function loadUsers() {
+                try { return JSON.parse(localStorage.getItem(STORAGE_USERS) || '[]'); }
+                catch { return []; }
+            }
+            function saveUsers(users) {
+                localStorage.setItem(STORAGE_USERS, JSON.stringify(users));
+            }
+            function loadSigninHistory() {
+                try { return JSON.parse(localStorage.getItem(STORAGE_SIGNIN_HISTORY) || '[]'); }
+                catch { return []; }
+            }
+            function saveSigninHistory(history) {
+                localStorage.setItem(STORAGE_SIGNIN_HISTORY, JSON.stringify(history));
+            }
+
+            function recordSigninEvent(entry) {
+                const history = loadSigninHistory();
+                const now = new Date().toISOString();
+                const emailKey = (entry.email || '').toLowerCase();
+                let rec = history.find(h => (entry.id && h.id === entry.id) || (emailKey && h.email === emailKey));
+                if (rec) {
+                    rec.nickname = entry.nickname || rec.nickname;
+                    rec.lastSigninAt = now;
+                    rec.signinCount = (rec.signinCount || 1) + 1;
+                    if (entry.isOwner) rec.isOwner = true;
+                } else {
+                    history.unshift({
+                        id: entry.id || ('hist_' + Date.now()),
+                        email: emailKey,
+                        nickname: entry.nickname || 'Unknown',
+                        isOwner: Boolean(entry.isOwner),
+                        firstSigninAt: now,
+                        lastSigninAt: now,
+                        signinCount: 1,
+                        hasUsedCalculator: false
+                    });
+                }
+                saveSigninHistory(history);
+            }
+
+            function markCalculatorUsed() {
+                const user = getSession();
+                if (!user) return;
+                const emailKey = (user.email || '').toLowerCase();
+                const history = loadSigninHistory();
+                const rec = history.find(h => h.id === user.id || (emailKey && h.email === emailKey));
+                if (rec && !rec.hasUsedCalculator) {
+                    rec.hasUsedCalculator = true;
+                    saveSigninHistory(history);
+                }
+                if (!user.isOwner) {
+                    const users = loadUsers();
+                    const u = users.find(x => x.id === user.id);
+                    if (u) {
+                        u.hasUsedCalculator = true;
+                        u.lastActive = new Date().toISOString();
+                        saveUsers(users);
+                    }
+                }
+            }
+
+            function isOwnerSignedIn() {
+                return localStorage.getItem(STORAGE_ADMIN_SESSION) === 'true';
+            }
+
+            function getSession() {
+                try {
+                    if (isOwnerSignedIn()) {
+                        return OWNER_SESSION;
+                    }
+                    const s = JSON.parse(localStorage.getItem(STORAGE_SESSION) || 'null');
+                    if (!s) return null;
+                    if (s.isOwner) {
+                        localStorage.setItem(STORAGE_ADMIN_SESSION, 'true');
+                        return OWNER_SESSION;
+                    }
+                    const users = loadUsers();
+                    const u = users.find(x => x.id === s.userId);
+                    if (!u) return null;
+
+                    // Auto-expire mutes/suspensions
+                    if ((u.status === 'muted' || u.status === 'suspended') && u.statusExpiry && new Date(u.statusExpiry) <= new Date()) {
+                        u.status = 'active';
+                        u.statusExpiry = null;
+                        saveUsers(users);
+                    }
+
+                    // Immediately invalidate session if suspended or banned
+                    if (u.status === 'banned' || u.status === 'suspended') {
+                        localStorage.removeItem(STORAGE_SESSION);
+                        return null;
+                    }
+                    return u;
+                } catch {
+                    return null;
+                }
+            }
+
+            async function hashPassword(pw, salt) {
+                const enc = new TextEncoder();
+                const data = enc.encode(salt + ':' + pw);
+                const buf = await crypto.subtle.digest('SHA-256', data);
+                return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+            }
+
+            function randomNickname() {
+                const a = ECO_ADJECTIVES[Math.floor(Math.random() * ECO_ADJECTIVES.length)];
+                const n = ECO_NOUNS[Math.floor(Math.random() * ECO_NOUNS.length)];
+                const num = Math.floor(10 + Math.random() * 89);
+                return a + n + num;
+            }
+
+            // Strict Lock State
+            const LOCKED_SELECTOR = '#billAmount, #currency, #calculateBtn, #paperPages, #calcPaperBtn, .preset-pages-btn, #wb-canvas, #wb-toolbar button, #wb-toolbar input, #wb-toolbar select, #wb-lock-overlay';
+            const authNav = document.getElementById('pp-auth-nav');
+            let wbSyncUser = () => {};
+
+            function applyLockState() {
+                const user = getSession();
+                const isLocked = !user;
+
+                document.querySelectorAll(LOCKED_SELECTOR).forEach(el => {
+                    if (el.tagName === 'INPUT') {
+                        el.readOnly = isLocked;
+                        el.setAttribute('aria-readonly', String(isLocked));
+                    }
+                    if (el.tagName === 'SELECT') {
+                        el.disabled = isLocked;
+                    }
+                    el.classList.toggle('guest-locked', isLocked);
+                });
+
+                const wbLockOverlay = document.getElementById('wb-lock-overlay');
+                const wbBadge = document.getElementById('wb-owner-badge');
+                if (wbLockOverlay) wbLockOverlay.classList.toggle('hidden', !isLocked);
+                if (wbBadge) {
+                    wbBadge.textContent = user ? `${user.nickname}'s Board` : 'Preview Mode (Locked)';
+                }
+                wbSyncUser();
+
+                if (user && user.isOwner) {
+                    authNav.innerHTML = `
+                        <span class="hidden sm:inline text-xs text-emerald-300 font-semibold">${OWNER_DISPLAY_NAME}</span>
+                        <button type="button" id="pp-reopen-dash-btn" class="px-2.5 py-1.5 rounded-full bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/30 text-xs font-semibold text-emerald-200 transition cursor-pointer">Dashboard</button>
+                        <button type="button" id="pp-logout-btn" class="px-3 py-1.5 rounded-full bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-xs font-medium text-rose-200 transition cursor-pointer">Log Out</button>
+                    `;
+                    document.getElementById('pp-reopen-dash-btn').onclick = openOwnerModal;
+                    document.getElementById('pp-logout-btn').onclick = () => {
+                        localStorage.removeItem(STORAGE_SESSION);
+                        localStorage.removeItem(STORAGE_ADMIN_SESSION);
+                        applyLockState();
+                    };
+                } else if (user) {
+                    authNav.innerHTML = `
+                        <span class="hidden sm:inline text-xs text-emerald-300 font-medium">${escHtml(user.nickname)}</span>
+                        <button type="button" id="pp-logout-btn" class="px-3 py-1.5 rounded-full bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-xs font-medium text-rose-200 transition cursor-pointer">Log Out</button>
+                    `;
+                    document.getElementById('pp-logout-btn').onclick = () => {
+                        localStorage.removeItem(STORAGE_SESSION);
+                        applyLockState();
+                    };
+                } else {
+                    authNav.innerHTML = `
+                        <button type="button" id="pp-open-auth-btn" class="px-3.5 py-1.5 rounded-full bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/30 text-xs font-semibold text-emerald-200 transition cursor-pointer">Sign In</button>
+                    `;
+                    document.getElementById('pp-open-auth-btn').onclick = () => openAuthModal('signin');
+                }
+            }
+
+            // Capture-phase strict blocking for guests
+            function blockIfGuest(e) {
+                if (getSession()) return;
+                const target = e.target && e.target.closest ? e.target.closest(LOCKED_SELECTOR) : null;
+                if (!target) return;
+                e.preventDefault();
+                e.stopPropagation();
+                e.stopImmediatePropagation();
+                if (typeof target.blur === 'function') target.blur();
+                pendingTarget = target;
+                openAuthModal('signup');
+            }
+
+            ['keydown', 'keypress', 'beforeinput', 'paste', 'input', 'mousedown', 'click', 'focus'].forEach(evt => {
+                document.addEventListener(evt, blockIfGuest, true);
+            });
+
+            // Auth Modal Controls
+            const authModal = document.getElementById('pp-auth-modal');
+            const authMsg = document.getElementById('pp-auth-msg');
+            const nickGroup = document.getElementById('pp-nick-group');
+            const pwGroup = document.getElementById('pp-pw-group');
+            const pwInput = document.getElementById('pp-password');
+            const authSubmit = document.getElementById('pp-auth-submit');
+            const authTitle = document.getElementById('pp-auth-title');
+
+            function showMsg(el, text, isError) {
+                el.textContent = text;
+                el.className = 'mb-3 p-2.5 rounded-lg text-xs border ' + (isError
+                    ? 'bg-rose-500/15 border-rose-500/30 text-rose-300'
+                    : 'bg-emerald-500/15 border-emerald-500/30 text-emerald-300');
+                el.classList.remove('hidden');
+            }
+
+            function setAuthMode(mode) {
+                authMode = mode;
+                authMsg.classList.add('hidden');
+                document.querySelectorAll('.pp-tab').forEach(btn => {
+                    const active = btn.dataset.mode === mode;
+                    btn.className = 'pp-tab flex-1 py-2 text-xs font-semibold rounded-lg cursor-pointer ' + (active ? 'bg-emerald-600 text-white' : 'text-slate-400 hover:text-white');
+                });
+                if (mode === 'signup') {
+                    nickGroup.classList.remove('hidden');
+                    pwGroup.classList.remove('hidden');
+                    authTitle.textContent = 'Create Free Account';
+                    authSubmit.textContent = 'Sign Up & Unlock';
+                } else {
+                    nickGroup.classList.add('hidden');
+                    pwGroup.classList.remove('hidden');
+                    authTitle.textContent = 'Sign In to Continue';
+                    authSubmit.textContent = 'Sign In';
+                }
+            }
+
+            function openAuthModal(mode = 'signin') {
+                setAuthMode(mode);
+                authModal.classList.remove('hidden');
+                authModal.classList.add('flex');
+            }
+
+            function closeAuthModal() {
+                authModal.classList.add('hidden');
+                authModal.classList.remove('flex');
+            }
+
+            document.getElementById('pp-auth-close').onclick = closeAuthModal;
+            document.querySelectorAll('.pp-tab').forEach(b => { b.onclick = () => setAuthMode(b.dataset.mode); });
+            document.getElementById('pp-gen-nick').onclick = () => {
+                document.getElementById('pp-nickname').value = randomNickname();
+            };
+            document.getElementById('pp-toggle-pw').onclick = (e) => {
+                const isPw = pwInput.type === 'password';
+                pwInput.type = isPw ? 'text' : 'password';
+                e.target.textContent = isPw ? 'Hide' : 'Show';
+            };
+
+            document.getElementById('pp-auth-form').onsubmit = async (e) => {
+                e.preventDefault();
+                const email = document.getElementById('pp-email').value.trim().toLowerCase();
+                const password = pwInput.value;
+                const users = loadUsers();
+
+                if (authMode === 'signup') {
+                    const nickname = document.getElementById('pp-nickname').value.trim();
+                    if (!nickname) return showMsg(authMsg, 'Please enter an Eco-Nickname or click Generate Random.', true);
+                    if (password.length < 8) return showMsg(authMsg, 'Password must be at least 8 characters.', true);
+                    const existing = users.find(u => u.email === email);
+                    if (existing) {
+                        return showMsg(authMsg, existing.status === 'banned' ? 'This email is permanently banned.' : 'Email is already registered. Please sign in.', true);
+                    }
+                    const salt = crypto.randomUUID ? crypto.randomUUID() : String(Date.now() + Math.random());
+                    const passwordHash = await hashPassword(password, salt);
+                    const newUser = {
+                        id: crypto.randomUUID ? crypto.randomUUID() : 'u_' + Date.now(),
+                        email,
+                        nickname,
+                        salt,
+                        passwordHash,
+                        status: 'active',
+                        statusExpiry: null,
+                        adminNote: '',
+                        hasUsedCalculator: false,
+                        createdAt: new Date().toISOString(),
+                        lastActive: new Date().toISOString()
+                    };
+                    users.push(newUser);
+                    saveUsers(users);
+                    recordSigninEvent({ id: newUser.id, email: newUser.email, nickname: newUser.nickname, isOwner: false });
+                    localStorage.setItem(STORAGE_SESSION, JSON.stringify({ userId: newUser.id }));
+                    applyLockState();
+                    closeAuthModal();
+                    if (pendingTarget) {
+                        const target = pendingTarget;
+                        pendingTarget = null;
+                        setTimeout(() => { if (typeof target.focus === 'function') target.focus(); }, 60);
+                    }
+                    return;
+                }
+
+                // Sign In
+                const user = users.find(u => u.email === email);
+                if (!user) return showMsg(authMsg, 'Invalid email or password.', true);
+                const hash = await hashPassword(password, user.salt);
+                if (hash !== user.passwordHash) return showMsg(authMsg, 'Invalid email or password.', true);
+                if (user.status === 'banned') return showMsg(authMsg, 'Your account has been permanently banned.', true);
+                if (user.status === 'suspended') {
+                    const until = user.statusExpiry ? new Date(user.statusExpiry).toLocaleDateString('en-IN') : 'further notice';
+                    return showMsg(authMsg, `Your account is suspended until ${until}.`, true);
+                }
+                user.lastActive = new Date().toISOString();
+                saveUsers(users);
+                recordSigninEvent({ id: user.id, email: user.email, nickname: user.nickname, isOwner: false });
+                localStorage.setItem(STORAGE_SESSION, JSON.stringify({ userId: user.id }));
+                applyLockState();
+                closeAuthModal();
+                if (pendingTarget) {
+                    const target = pendingTarget;
+                    pendingTarget = null;
+                    setTimeout(() => { if (typeof target.focus === 'function') target.focus(); }, 60);
+                }
+            };
+
+            // Owner Access & Admin Dashboard
+            const ownerModal = document.getElementById('pp-owner-modal');
+            const ownerGate = document.getElementById('pp-owner-gate');
+            const ownerDash = document.getElementById('pp-owner-dash');
+            const ownerMsg = document.getElementById('pp-owner-msg');
+
+            function openOwnerModal() {
+                ownerModal.classList.remove('hidden');
+                ownerModal.classList.add('flex');
+                const hasAdmin = isOwnerSignedIn();
+                ownerGate.classList.toggle('hidden', hasAdmin);
+                ownerDash.classList.toggle('hidden', !hasAdmin);
+                if (hasAdmin) setAdminTab(adminTab);
+            }
+
+            function setAdminTab(tab) {
+                adminTab = tab;
+                const isUsers = tab === 'users';
+                document.getElementById('pp-panel-users').classList.toggle('hidden', !isUsers);
+                document.getElementById('pp-panel-history').classList.toggle('hidden', isUsers);
+                document.getElementById('pp-tab-users').className = 'flex-1 py-2 px-3 text-xs font-semibold rounded-lg transition cursor-pointer ' + (isUsers ? 'bg-emerald-600 text-white' : 'text-slate-400 hover:text-white');
+                document.getElementById('pp-tab-history').className = 'flex-1 py-2 px-3 text-xs font-semibold rounded-lg transition cursor-pointer ' + (!isUsers ? 'bg-emerald-600 text-white' : 'text-slate-400 hover:text-white');
+                if (isUsers) renderAdminUsers();
+                else renderSigninHistory();
+            }
+
+            document.getElementById('pp-open-owner-btn').onclick = openOwnerModal;
+            document.getElementById('pp-owner-close').onclick = () => {
+                ownerModal.classList.add('hidden');
+                ownerModal.classList.remove('flex');
+            };
+            document.getElementById('pp-owner-logout').onclick = () => {
+                localStorage.removeItem(STORAGE_ADMIN_SESSION);
+                localStorage.removeItem(STORAGE_SESSION);
+                ownerGate.classList.remove('hidden');
+                ownerDash.classList.add('hidden');
+                ownerModal.classList.add('hidden');
+                ownerModal.classList.remove('flex');
+                applyLockState();
+            };
+
+            document.getElementById('pp-owner-form').onsubmit = (e) => {
+                e.preventDefault();
+                const limit = JSON.parse(localStorage.getItem(STORAGE_OWNER_LIMIT) || '{"fails":0,"until":0}');
+                if (limit.until > Date.now()) {
+                    const mins = Math.ceil((limit.until - Date.now()) / 60000);
+                    ownerMsg.textContent = `Too many failed attempts. Try again in ${mins} min.`;
+                    ownerMsg.classList.remove('hidden');
+                    return;
+                }
+                const code = document.getElementById('pp-owner-code').value;
+                if (code !== EXPECTED_OWNER) {
+                    limit.fails += 1;
+                    if (limit.fails >= 5) {
+                        limit.until = Date.now() + 15 * 60 * 1000;
+                        limit.fails = 0;
+                        ownerMsg.textContent = 'Too many failed attempts. Portal locked for 15 minutes.';
+                    } else {
+                        ownerMsg.textContent = `Invalid owner entry code. (${5 - limit.fails} attempts left)`;
+                    }
+                    localStorage.setItem(STORAGE_OWNER_LIMIT, JSON.stringify(limit));
+                    ownerMsg.classList.remove('hidden');
+                    return;
+                }
+                localStorage.removeItem(STORAGE_OWNER_LIMIT);
+                ownerMsg.classList.add('hidden');
+                document.getElementById('pp-owner-code').value = '';
+                localStorage.setItem(STORAGE_ADMIN_SESSION, 'true');
+                localStorage.setItem(STORAGE_SESSION, JSON.stringify({ isOwner: true, userId: 'owner_alia' }));
+                recordSigninEvent({ id: 'owner_alia', email: 'owner@prithvipulse.local', nickname: OWNER_DISPLAY_NAME, isOwner: true });
+                applyLockState();
+                ownerGate.classList.add('hidden');
+                ownerDash.classList.remove('hidden');
+                setAdminTab(adminTab);
+            };
+
+            function renderAdminUsers() {
+                const listEl = document.getElementById('pp-admin-users');
+                const q = (document.getElementById('pp-admin-search').value || '').trim().toLowerCase();
+                const filter = document.getElementById('pp-admin-filter').value;
+                const users = loadUsers().filter(u => {
+                    const matchQ = !q || u.nickname.toLowerCase().includes(q) || u.email.toLowerCase().includes(q);
+                    const matchS = filter === 'all' || u.status === filter;
+                    return matchQ && matchS;
+                });
+
+                if (!users.length) {
+                    listEl.innerHTML = '<div class="text-xs text-slate-500 text-center py-8">No matching registered users found.</div>';
+                    return;
+                }
+
+                listEl.innerHTML = users.map(u => `
+                    <div class="rounded-xl bg-[#050b07] border border-emerald-500/20 p-4 text-xs space-y-3" data-uid="${escHtml(u.id)}">
+                        <div class="flex flex-wrap justify-between gap-2">
+                            <div>
+                                <span class="font-bold text-white text-sm">${escHtml(u.nickname)}</span>
+                                <span class="text-slate-400 ml-2">${escHtml(u.email)}</span>
+                            </div>
+                            <div class="text-slate-500">
+                                Joined: ${new Date(u.createdAt).toLocaleDateString('en-IN')} • Active: ${new Date(u.lastActive).toLocaleDateString('en-IN')}
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                            <select class="pp-u-status rounded-lg bg-[#0a140d] border border-emerald-500/30 px-2.5 py-1.5 text-white">
+                                <option value="active" ${u.status === 'active' ? 'selected' : ''}>Active (Full Access)</option>
+                                <option value="muted" ${u.status === 'muted' ? 'selected' : ''}>Muted (Read-Only)</option>
+                                <option value="suspended" ${u.status === 'suspended' ? 'selected' : ''}>Suspended</option>
+                                <option value="banned" ${u.status === 'banned' ? 'selected' : ''}>Banned</option>
+                            </select>
+                            <input type="date" class="pp-u-expiry rounded-lg bg-[#0a140d] border border-emerald-500/30 px-2.5 py-1.5 text-white" value="${u.statusExpiry ? u.statusExpiry.slice(0,10) : ''}" title="Optional auto-expiry date">
+                            <input type="text" class="pp-u-note rounded-lg bg-[#0a140d] border border-emerald-500/30 px-2.5 py-1.5 text-white" placeholder="Private admin reason note..." value="${escHtml(u.adminNote || '')}">
+                        </div>
+                        <div class="flex justify-end">
+                            <button type="button" class="pp-u-save px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold cursor-pointer">Save Changes</button>
+                        </div>
+                    </div>
+                `).join('');
+
+                listEl.querySelectorAll('.pp-u-save').forEach(btn => {
+                    btn.onclick = () => {
+                        const card = btn.closest('[data-uid]');
+                        const id = card.dataset.uid;
+                        const all = loadUsers();
+                        const u = all.find(x => x.id === id);
+                        if (!u) return;
+                        u.status = card.querySelector('.pp-u-status').value;
+                        const exp = card.querySelector('.pp-u-expiry').value;
+                        u.statusExpiry = (u.status === 'muted' || u.status === 'suspended') && exp ? new Date(exp).toISOString() : null;
+                        u.adminNote = card.querySelector('.pp-u-note').value;
+                        saveUsers(all);
+                        btn.textContent = 'Saved!';
+                        setTimeout(() => { btn.textContent = 'Save Changes'; }, 1200);
+                        applyLockState();
+                    };
+                });
+            }
+
+            function renderSigninHistory() {
+                const listEl = document.getElementById('pp-admin-history');
+                const totalEl = document.getElementById('pp-history-total');
+                const usedCountEl = document.getElementById('pp-history-used-count');
+                const q = (document.getElementById('pp-history-search').value || '').trim().toLowerCase();
+                const usageFilter = document.getElementById('pp-history-usage-filter').value;
+                const statusFilter = document.getElementById('pp-history-status-filter').value;
+
+                const users = loadUsers();
+                const history = loadSigninHistory();
+
+                const mergedMap = new Map();
+                history.forEach(h => {
+                    const key = h.id || h.email;
+                    mergedMap.set(key, {
+                        id: h.id,
+                        email: h.email || '',
+                        nickname: h.nickname || 'Unknown',
+                        isOwner: Boolean(h.isOwner),
+                        firstSigninAt: h.firstSigninAt,
+                        lastSigninAt: h.lastSigninAt,
+                        signinCount: h.signinCount || 1,
+                        hasUsedCalculator: Boolean(h.hasUsedCalculator),
+                        status: h.isOwner ? 'owner' : 'active'
+                    });
+                });
+
+                users.forEach(u => {
+                    const existing = mergedMap.get(u.id) || Array.from(mergedMap.values()).find(x => x.email && x.email === u.email);
+                    if (existing) {
+                        existing.nickname = u.nickname || existing.nickname;
+                        existing.email = u.email || existing.email;
+                        existing.status = u.status || 'active';
+                        existing.hasUsedCalculator = existing.hasUsedCalculator || Boolean(u.hasUsedCalculator);
+                        if (!existing.firstSigninAt) existing.firstSigninAt = u.createdAt;
+                        if (!existing.lastSigninAt) existing.lastSigninAt = u.lastActive || u.createdAt;
+                    } else {
+                        mergedMap.set(u.id, {
+                            id: u.id,
+                            email: u.email,
+                            nickname: u.nickname,
+                            isOwner: false,
+                            firstSigninAt: u.createdAt,
+                            lastSigninAt: u.lastActive || u.createdAt,
+                            signinCount: 1,
+                            hasUsedCalculator: Boolean(u.hasUsedCalculator),
+                            status: u.status || 'active'
+                        });
+                    }
+                });
+
+                const allRecords = Array.from(mergedMap.values()).sort((a, b) => new Date(b.lastSigninAt) - new Date(a.lastSigninAt));
+                const usedTotal = allRecords.filter(r => r.hasUsedCalculator).length;
+                totalEl.textContent = `Total Unique People Ever Signed In: ${allRecords.length}`;
+                usedCountEl.textContent = `Used Calculators: ${usedTotal} • Never Used: ${allRecords.length - usedTotal}`;
+
+                const filtered = allRecords.filter(r => {
+                    const matchQ = !q ||
+                        r.nickname.toLowerCase().includes(q) ||
+                        r.email.toLowerCase().includes(q) ||
+                        r.status.toLowerCase().includes(q);
+                    const matchUsage = usageFilter === 'all' ||
+                        (usageFilter === 'used' && r.hasUsedCalculator) ||
+                        (usageFilter === 'never' && !r.hasUsedCalculator);
+                    const matchStatus = statusFilter === 'all' || r.status === statusFilter;
+                    return matchQ && matchUsage && matchStatus;
+                });
+
+                if (!filtered.length) {
+                    listEl.innerHTML = '<div class="text-xs text-slate-500 text-center py-8">No sign-in records match your search.</div>';
+                    return;
+                }
+
+                const statusBadgeMap = {
+                    owner: 'bg-purple-500/20 border-purple-400/30 text-purple-200',
+                    active: 'bg-emerald-500/15 border-emerald-400/30 text-emerald-300',
+                    muted: 'bg-amber-500/15 border-amber-400/30 text-amber-300',
+                    suspended: 'bg-orange-500/15 border-orange-400/30 text-orange-300',
+                    banned: 'bg-rose-500/15 border-rose-400/30 text-rose-300'
+                };
+
+                listEl.innerHTML = filtered.map(r => `
+                    <div class="rounded-xl bg-[#050b07] border border-emerald-500/20 p-3.5 text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                        <div class="space-y-1">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="font-bold text-white text-sm">${escHtml(r.nickname)}</span>
+                                <span class="px-2 py-0.5 rounded-full border text-[10px] font-semibold uppercase ${statusBadgeMap[r.status] || statusBadgeMap.active}">${escHtml(r.status)}</span>
+                                <span class="px-2 py-0.5 rounded-full border text-[10px] font-semibold ${r.hasUsedCalculator ? 'bg-cyan-500/15 border-cyan-400/30 text-cyan-300' : 'bg-slate-800 border-slate-600/40 text-slate-400'}">${r.hasUsedCalculator ? 'Used Calculators' : 'Never Used'}</span>
+                            </div>
+                            <div class="text-slate-400">${escHtml(r.email)}</div>
+                        </div>
+                        <div class="text-[11px] text-slate-400 sm:text-right space-y-0.5">
+                            <div>Sign-Ins: <span class="text-white font-semibold">${r.signinCount}</span></div>
+                            <div>First: ${r.firstSigninAt ? new Date(r.firstSigninAt).toLocaleString('en-IN') : '—'}</div>
+                            <div>Last: ${r.lastSigninAt ? new Date(r.lastSigninAt).toLocaleString('en-IN') : '—'}</div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            document.getElementById('pp-admin-search').oninput = renderAdminUsers;
+            document.getElementById('pp-admin-filter').onchange = renderAdminUsers;
+            document.getElementById('pp-tab-users').onclick = () => setAdminTab('users');
+            document.getElementById('pp-tab-history').onclick = () => setAdminTab('history');
+            document.getElementById('pp-history-search').oninput = renderSigninHistory;
+            document.getElementById('pp-history-usage-filter').onchange = renderSigninHistory;
+            document.getElementById('pp-history-status-filter').onchange = renderSigninHistory;
+
+            // Track calculator usage automatically for signed-in users
+            ['#billAmount', '#currency', '#calculateBtn', '#paperPages', '#calcPaperBtn'].forEach(sel => {
+                const el = document.querySelector(sel);
+                if (!el) return;
+                el.addEventListener('input', markCalculatorUsed);
+                el.addEventListener('change', markCalculatorUsed);
+                el.addEventListener('click', markCalculatorUsed);
+            });
+            document.querySelectorAll('.preset-pages-btn').forEach(btn => {
+                btn.addEventListener('click', markCalculatorUsed);
+            });
+
+            // ==========================================
+            // 4. Interactive Per-User Eco Whiteboard
+            // ==========================================
+            const wbWrap = document.getElementById('wb-canvas-wrap');
+            const wbCanvas = document.getElementById('wb-canvas');
+            const wbCtx = wbCanvas ? wbCanvas.getContext('2d') : null;
+            const wbTextInput = document.getElementById('wb-text-input');
+            const wbColorPicker = document.getElementById('wb-color-picker');
+            const wbBrushSlider = document.getElementById('wb-brush-size');
+            const wbSizeIndicator = document.getElementById('wb-size-indicator');
+            const wbBgSelect = document.getElementById('wb-bg-select');
+            const wbClearConfirm = document.getElementById('wb-clear-confirm');
+
+            let wbTool = 'pen';
+            let wbColor = '#4ade80';
+            let wbSize = 4;
+            let wbBg = 'solid';
+            let wbDrawing = false;
+            let wbStartX = 0, wbStartY = 0;
+            let wbSnapshot = null;
+            let wbUndoStack = [];
+            let wbRedoStack = [];
+            let wbCurrentKey = null;
+            let wbPendingTextPos = null;
+            const WB_MAX_HISTORY = 25;
+
+            function wbStorageKey(user) {
+                if (!user) return null;
+                return 'pp_whiteboard_v1_' + (user.isOwner ? 'owner_alia' : user.id);
+            }
+
+            function wbApplyBgStyle(style) {
+                wbBg = style || 'solid';
+                if (!wbWrap) return;
+                if (wbBg === 'dots') {
+                    wbWrap.style.backgroundColor = '#050b07';
+                    wbWrap.style.backgroundImage = 'radial-gradient(rgba(74, 222, 128, 0.22) 1.25px, transparent 1.25px)';
+                    wbWrap.style.backgroundSize = '24px 24px';
+                } else if (wbBg === 'grid') {
+                    wbWrap.style.backgroundColor = '#050b07';
+                    wbWrap.style.backgroundImage = 'linear-gradient(to right, rgba(74, 222, 128, 0.12) 1px, transparent 1px), linear-gradient(to bottom, rgba(74, 222, 128, 0.12) 1px, transparent 1px)';
+                    wbWrap.style.backgroundSize = '28px 28px';
+                } else if (wbBg === 'lined') {
+                    wbWrap.style.backgroundColor = '#050b07';
+                    wbWrap.style.backgroundImage = 'linear-gradient(to bottom, transparent 27px, rgba(74, 222, 128, 0.15) 28px)';
+                    wbWrap.style.backgroundSize = '100% 28px';
+                } else {
+                    wbWrap.style.backgroundColor = '#050b07';
+                    wbWrap.style.backgroundImage = 'none';
+                    wbWrap.style.backgroundSize = 'auto';
+                }
+            }
+
+            function wbResizeCanvas() {
+                if (!wbCanvas || !wbWrap || !wbCtx) return;
+                const rect = wbWrap.getBoundingClientRect();
+                const w = Math.max(1, Math.floor(rect.width));
+                const h = Math.max(1, Math.floor(rect.height));
+                if (wbCanvas.width === w && wbCanvas.height === h) return;
+                const prev = wbCanvas.width > 0 && wbCanvas.height > 0 ? wbCanvas.toDataURL('image/png') : null;
+                wbCanvas.width = w;
+                wbCanvas.height = h;
+                if (prev) {
+                    const img = new Image();
+                    img.onload = () => wbCtx.drawImage(img, 0, 0);
+                    img.src = prev;
+                }
+            }
+
+            function wbSave() {
+                if (!wbCurrentKey || !wbCanvas) return;
+                try {
+                    const payload = { bg: wbBg, data: wbCanvas.toDataURL('image/png') };
+                    localStorage.setItem(wbCurrentKey, JSON.stringify(payload));
+                } catch {}
+            }
+
+            function wbPushHistory() {
+                if (!wbCanvas) return;
+                try {
+                    wbUndoStack.push(wbCanvas.toDataURL('image/png'));
+                    if (wbUndoStack.length > WB_MAX_HISTORY) wbUndoStack.shift();
+                    wbRedoStack = [];
+                } catch {}
+            }
+
+            function wbLoadForUser(user) {
+                if (!wbCanvas || !wbCtx) return;
+                wbResizeCanvas();
+                wbCtx.clearRect(0, 0, wbCanvas.width, wbCanvas.height);
+                wbUndoStack = [];
+                wbRedoStack = [];
+                const key = wbStorageKey(user);
+                wbCurrentKey = key;
+                if (!key) {
+                    wbBgSelect.value = 'dots';
+                    wbApplyBgStyle('dots');
+                    return;
+                }
+                try {
+                    const raw = localStorage.getItem(key);
+                    if (raw) {
+                        const saved = JSON.parse(raw);
+                        wbBgSelect.value = saved.bg || 'solid';
+                        wbApplyBgStyle(saved.bg || 'solid');
+                        if (saved.data) {
+                            const img = new Image();
+                            img.onload = () => {
+                                wbCtx.clearRect(0, 0, wbCanvas.width, wbCanvas.height);
+                                wbCtx.drawImage(img, 0, 0, wbCanvas.width, wbCanvas.height);
+                            };
+                            img.src = saved.data;
+                        }
+                    } else {
+                        wbBgSelect.value = 'solid';
+                        wbApplyBgStyle('solid');
+                    }
+                } catch {
+                    wbBgSelect.value = 'solid';
+                    wbApplyBgStyle('solid');
+                }
+            }
+
+            wbSyncUser = () => {
+                const user = getSession();
+                const nextKey = wbStorageKey(user);
+                if (nextKey !== wbCurrentKey) {
+                    wbLoadForUser(user);
+                }
+            };
+
+            function wbGetPoint(e) {
+                const rect = wbCanvas.getBoundingClientRect();
+                const touch = e.touches && e.touches[0] ? e.touches[0] : (e.changedTouches && e.changedTouches[0] ? e.changedTouches[0] : null);
+                const clientX = touch ? touch.clientX : e.clientX;
+                const clientY = touch ? touch.clientY : e.clientY;
+                return { x: clientX - rect.left, y: clientY - rect.top };
+            }
+
+            function wbCommitText() {
+                if (!wbTextInput || !wbPendingTextPos || !wbCtx) return;
+                const val = wbTextInput.value.trim();
+                if (val) {
+                    wbPushHistory();
+                    wbCtx.save();
+                    wbCtx.globalCompositeOperation = 'source-over';
+                    wbCtx.globalAlpha = 1;
+                    wbCtx.fillStyle = wbColor;
+                    wbCtx.font = `600 ${Math.max(14, wbSize * 3)}px Inter, sans-serif`;
+                    wbCtx.fillText(val, wbPendingTextPos.x, wbPendingTextPos.y);
+                    wbCtx.restore();
+                    wbSave();
+                }
+                wbTextInput.value = '';
+                wbTextInput.classList.add('hidden');
+                wbPendingTextPos = null;
+            }
+
+            function wbStartDraw(e) {
+                if (!getSession() || !wbCtx) return;
+                if (e.cancelable) e.preventDefault();
+                const pt = wbGetPoint(e);
+
+                if (wbTool === 'text') {
+                    if (wbPendingTextPos) wbCommitText();
+                    wbPendingTextPos = { x: pt.x, y: pt.y };
+                    wbTextInput.style.left = Math.min(pt.x, wbCanvas.width - 170) + 'px';
+                    wbTextInput.style.top = Math.max(8, pt.y - 24) + 'px';
+                    wbTextInput.classList.remove('hidden');
+                    wbTextInput.focus();
+                    return;
+                }
+
+                wbDrawing = true;
+                wbStartX = pt.x;
+                wbStartY = pt.y;
+                wbPushHistory();
+
+                if (wbTool === 'line' || wbTool === 'rect' || wbTool === 'circle') {
+                    wbSnapshot = wbCtx.getImageData(0, 0, wbCanvas.width, wbCanvas.height);
+                } else {
+                    wbCtx.save();
+                    wbCtx.beginPath();
+                    wbCtx.moveTo(pt.x, pt.y);
+                }
+            }
+
+            function wbMoveDraw(e) {
+                if (!wbDrawing || !getSession() || !wbCtx) return;
+                if (e.cancelable) e.preventDefault();
+                const pt = wbGetPoint(e);
+
+                if (wbTool === 'line' || wbTool === 'rect' || wbTool === 'circle') {
+                    if (wbSnapshot) wbCtx.putImageData(wbSnapshot, 0, 0);
+                    wbCtx.save();
+                    wbCtx.globalCompositeOperation = 'source-over';
+                    wbCtx.globalAlpha = 1;
+                    wbCtx.strokeStyle = wbColor;
+                    wbCtx.lineWidth = wbSize;
+                    wbCtx.lineCap = 'round';
+                    wbCtx.lineJoin = 'round';
+                    wbCtx.beginPath();
+                    if (wbTool === 'line') {
+                        wbCtx.moveTo(wbStartX, wbStartY);
+                        wbCtx.lineTo(pt.x, pt.y);
+                    } else if (wbTool === 'rect') {
+                        wbCtx.strokeRect(wbStartX, wbStartY, pt.x - wbStartX, pt.y - wbStartY);
+                    } else if (wbTool === 'circle') {
+                        const r = Math.hypot(pt.x - wbStartX, pt.y - wbStartY);
+                        wbCtx.arc(wbStartX, wbStartY, r, 0, Math.PI * 2);
+                    }
+                    wbCtx.stroke();
+                    wbCtx.restore();
+                } else {
+                    wbCtx.lineCap = 'round';
+                    wbCtx.lineJoin = 'round';
+                    if (wbTool === 'eraser') {
+                        wbCtx.globalCompositeOperation = 'destination-out';
+                        wbCtx.globalAlpha = 1;
+                        wbCtx.lineWidth = Math.max(8, wbSize * 2);
+                    } else if (wbTool === 'highlighter') {
+                        wbCtx.globalCompositeOperation = 'source-over';
+                        wbCtx.globalAlpha = 0.28;
+                        wbCtx.strokeStyle = wbColor;
+                        wbCtx.lineWidth = Math.max(10, wbSize * 2.5);
+                    } else {
+                        wbCtx.globalCompositeOperation = 'source-over';
+                        wbCtx.globalAlpha = 1;
+                        wbCtx.strokeStyle = wbColor;
+                        wbCtx.lineWidth = wbSize;
+                    }
+                    wbCtx.lineTo(pt.x, pt.y);
+                    wbCtx.stroke();
+                }
+            }
+
+            function wbEndDraw() {
+                if (!wbDrawing) return;
+                wbDrawing = false;
+                wbSnapshot = null;
+                if (wbCtx) {
+                    wbCtx.closePath();
+                    wbCtx.restore();
+                }
+                wbSave();
+            }
+
+            if (wbCanvas) {
+                wbCanvas.addEventListener('mousedown', wbStartDraw);
+                wbCanvas.addEventListener('mousemove', wbMoveDraw);
+                window.addEventListener('mouseup', wbEndDraw);
+                wbCanvas.addEventListener('touchstart', wbStartDraw, { passive: false });
+                wbCanvas.addEventListener('touchmove', wbMoveDraw, { passive: false });
+                window.addEventListener('touchend', wbEndDraw);
+                window.addEventListener('resize', wbResizeCanvas);
+            }
+
+            if (wbTextInput) {
+                wbTextInput.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter') { e.preventDefault(); wbCommitText(); }
+                    if (e.key === 'Escape') { wbTextInput.value = ''; wbTextInput.classList.add('hidden'); wbPendingTextPos = null; }
+                });
+                wbTextInput.addEventListener('blur', wbCommitText);
+            }
+
+            document.querySelectorAll('.wb-tool-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    wbTool = btn.dataset.tool;
+                    document.querySelectorAll('.wb-tool-btn').forEach(b => {
+                        const active = b === btn;
+                        b.className = 'wb-tool-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer ' +
+                            (active ? 'bg-emerald-600 text-white' : 'text-slate-300 hover:bg-emerald-500/15');
+                    });
+                });
+            });
+
+            document.querySelectorAll('.wb-color-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    wbColor = btn.dataset.color;
+                    wbColorPicker.value = wbColor;
+                    document.querySelectorAll('.wb-color-btn').forEach(b => {
+                        b.classList.toggle('ring-2', b === btn);
+                        b.classList.toggle('ring-white/80', b === btn);
+                        b.classList.toggle('ring-1', b !== btn);
+                        b.classList.toggle('ring-white/20', b !== btn);
+                    });
+                });
+            });
+
+            if (wbColorPicker) {
+                wbColorPicker.addEventListener('input', (e) => { wbColor = e.target.value; });
+            }
+            if (wbBrushSlider) {
+                wbBrushSlider.addEventListener('input', (e) => {
+                    wbSize = parseInt(e.target.value, 10) || 4;
+                    wbSizeIndicator.textContent = wbSize + 'px';
+                });
+            }
+            if (wbBgSelect) {
+                wbBgSelect.addEventListener('change', (e) => {
+                    wbApplyBgStyle(e.target.value);
+                    wbSave();
+                });
+            }
+
+            document.getElementById('wb-undo-btn').onclick = () => {
+                if (!wbUndoStack.length || !wbCtx) return;
+                wbRedoStack.push(wbCanvas.toDataURL('image/png'));
+                const prev = wbUndoStack.pop();
+                const img = new Image();
+                img.onload = () => {
+                    wbCtx.clearRect(0, 0, wbCanvas.width, wbCanvas.height);
+                    wbCtx.drawImage(img, 0, 0, wbCanvas.width, wbCanvas.height);
+                    wbSave();
+                };
+                img.src = prev;
+            };
+
+            document.getElementById('wb-redo-btn').onclick = () => {
+                if (!wbRedoStack.length || !wbCtx) return;
+                wbUndoStack.push(wbCanvas.toDataURL('image/png'));
+                const next = wbRedoStack.pop();
+                const img = new Image();
+                img.onload = () => {
+                    wbCtx.clearRect(0, 0, wbCanvas.width, wbCanvas.height);
+                    wbCtx.drawImage(img, 0, 0, wbCanvas.width, wbCanvas.height);
+                    wbSave();
+                };
+                img.src = next;
+            };
+
+            document.getElementById('wb-clear-btn').onclick = () => {
+                wbClearConfirm.classList.remove('hidden');
+            };
+            document.getElementById('wb-clear-no').onclick = () => {
+                wbClearConfirm.classList.add('hidden');
+            };
+            document.getElementById('wb-clear-yes').onclick = () => {
+                wbClearConfirm.classList.add('hidden');
+                if (!wbCtx) return;
+                wbPushHistory();
+                wbCtx.clearRect(0, 0, wbCanvas.width, wbCanvas.height);
+                wbSave();
+            };
+
+            document.getElementById('wb-download-btn').onclick = () => {
+                if (!wbCanvas) return;
+                const exportCanvas = document.createElement('canvas');
+                exportCanvas.width = wbCanvas.width;
+                exportCanvas.height = wbCanvas.height;
+                const ex = exportCanvas.getContext('2d');
+                ex.fillStyle = '#050b07';
+                ex.fillRect(0, 0, exportCanvas.width, exportCanvas.height);
+                ex.drawImage(wbCanvas, 0, 0);
+                const link = document.createElement('a');
+                link.download = 'prithvi-pulse-whiteboard.png';
+                link.href = exportCanvas.toDataURL('image/png');
+                link.click();
+            };
+
+            // Apply lock immediately on load
+            applyLockState();
+        })();
     </script>
 </body>
 </html>
